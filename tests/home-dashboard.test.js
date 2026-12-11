@@ -1,0 +1,34 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.join(__dirname, '..');
+const read = name => fs.readFileSync(path.join(root, name), 'utf8');
+const index = read('index.html');
+const dashboard = read('36-home-dashboard.js');
+const theme = read('forge-home-dashboard.css');
+const worker = read('sw.js');
+
+test('home dashboard script and stylesheet are loaded and cached', () => {
+  assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
+  assert.match(index, /36-home-dashboard\.js/);
+  assert.match(worker, /forge-static-v35/);
+  assert.ok(worker.includes('./forge-home-dashboard.css'));
+  assert.ok(worker.includes('./36-home-dashboard.js'));
+});
+
+test('home dashboard keeps existing workout and rest-day controls intact', () => {
+  for (const id of ['homeMiniCal','homeMiniCalGrid','todayLogBtn','weeklyRestDaySelect','weeklyRestDayApply','homeWeeklySplit','waterCount','cardioThisWeek']) {
+    assert.ok(index.includes('id="'+id+'"'), 'missing '+id);
+  }
+  assert.match(dashboard,/homeWeeklySplit/);
+  assert.match(dashboard,/renderHomeWeeklySplit/);
+});
+
+test('home dashboard replaces stale timetable with explicit current nutrition targets', () => {
+  assert.match(dashboard,/forge-home-legacy-meal-timeline/);
+  assert.match(dashboard,/1,700–1,900/);
+  assert.match(dashboard,/180g/);
+  assert.match(theme,/forge-home-nutrition-card/);
+  assert.match(theme,/forge-home-weekly-card/);
+});
