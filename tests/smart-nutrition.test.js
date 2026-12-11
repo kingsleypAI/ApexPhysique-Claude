@@ -8,15 +8,13 @@ const main = fs.readFileSync(path.join(__dirname, '..', '02-main-features.js'), 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
 
-test('planned meal shortcuts match the agreed daily calorie and protein range', () => {
+test('dinner shortcuts provide high-protein chicken and lean beef options', () => {
   const mealSection = nutrition.split('var MEALS=[')[1].split('];')[0];
   const meals = [...mealSection.matchAll(/\{id:'[^']+',name:'[^']+',kcal:(\d+),protein:(\d+)/g)]
     .map(m => ({ kcal: Number(m[1]), protein: Number(m[2]) }));
-  assert.equal(meals.length, 4);
-  assert.equal(meals.reduce((s, m) => s + m.kcal, 0), 1871);
-  assert.equal(meals.reduce((s, m) => s + m.protein, 0), 188);
-  assert.ok(meals.reduce((s, m) => s + m.kcal, 0) >= 1700);
-  assert.ok(meals.reduce((s, m) => s + m.kcal, 0) <= 1900);
+  assert.equal(meals.length, 2);
+  assert.deepEqual(meals, [{ kcal: 600, protein: 65 }, { kcal: 650, protein: 62 }]);
+  assert.ok(meals.every(m => m.protein >= 60));
 });
 
 test('nutrition shortcuts write to the existing food-log key and preserve unrelated entries', () => {

@@ -173,25 +173,34 @@ test('home weekly split renders the live A/B session and movable rest-day assign
 });
 
 
-test('Aldi one-shop meal plan keeps the food budget, portions and no-supplement rules visible', () => {
+test('dinner-first Aldi plan includes lean beef, existing protein powder and weekly date-aware shops', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const nutrition = html.slice(html.indexOf('<!-- ===== NUTRITION ===== -->'), html.indexOf('<!-- ===== RECIPES ===== -->'));
   const recipes = html.slice(html.indexOf('<!-- ===== RECIPES ===== -->'), html.indexOf('<!-- ===== SHOPPING ===== -->'));
   const shopping = html.slice(html.indexOf('<!-- ===== SHOPPING ===== -->'), html.indexOf('<!-- ===== TIMER ===== -->'));
-  const rotation = fs.readFileSync(path.join(__dirname, '..', '27-meal-rotation.js'), 'utf8');
+  const tracker = fs.readFileSync(path.join(__dirname, '..', '33-shopping-budget.js'), 'utf8');
+  const smart = fs.readFileSync(path.join(__dirname, '..', '34-smart-nutrition.js'), 'utf8');
   assert.match(shopping, /£150 FOOD SHOP/);
-  assert.match(shopping, /£136\.65/);
-  assert.match(shopping, /£13\.35/);
-  assert.match(shopping, /One Supermarket · Aldi/);
-  assert.match(shopping, /270g\/day/);
-  assert.match(shopping, /250g\/day/);
-  assert.match(shopping, /130g dry weight\/day/);
-  assert.match(shopping, /No energy-drink cans or supplement spend/);
-  assert.doesNotMatch(nutrition + recipes + rotation, /protein powder|tuna|tinned chicken/i);
-  assert.match(nutrition, /~1,870/);
-  assert.match(nutrition, /~187g/);
-  assert.match(recipes, /Paprika Chicken, Lentil & Rice Bowl/);
-  assert.match(recipes, /Chicken & Red Lentil Curry/);
-  assert.match(rotation, /PROTEIN_SNACK_ROTATION/);
-  assert.doesNotMatch(html, /2 scoop protein shake|~2,495 kcal actual intake|217g protein daily|Tuna kept clear/i);
+  assert.match(shopping, /£101\.78/);
+  assert.match(shopping, /£48\.22/);
+  assert.match(shopping, /Ashfields 5% lean beef mince/);
+  assert.match(shopping, /500g pack\/week/);
+  assert.match(shopping, /freeze the second portion/);
+  assert.match(nutrition, /10kg protein powder/);
+  assert.match(nutrition, /already ordered/);
+  assert.match(nutrition, /Breakfast and lunch are already covered at work/);
+  assert.match(recipes, /Smoky Beef Chilli & Loaded Potatoes/);
+  assert.match(recipes, /Spiced Beef & Tomato Rice Bowl/);
+  assert.match(recipes, /Human source inspiration/);
+  assert.match(recipes, /bbcgoodfood\.com\/recipes/);
+  assert.match(recipes, /taste-tested/);
+  assert.match(shopping, /si-budget-pantry/);
+  assert.match(shopping, /Starter setup · £20\.00/);
+  assert.match(html, /Cream of rice already in the cupboard/);
+  assert.match(tracker, /si-budget-pantry/);
+  assert.match(tracker, /m\[3\]/);
+  assert.match(smart, /chickenDinner/);
+  assert.match(smart, /beefDinner/);
+  assert.match(smart, /Log your actual office breakfast and lunch manually/);
+  assert.doesNotMatch(nutrition + shopping, /~1,870 kcal · ~187g protein daily/);
 });

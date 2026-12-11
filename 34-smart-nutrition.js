@@ -4,10 +4,8 @@
  var KEY='forge_nutrition_meals_v1',CAL='apx_calories_v1';
  var TARGET={min:1700,max:1900,protein:180,mid:1800};
  var MEALS=[
-  {id:'breakfast',name:'Breakfast · banana yoghurt oats & eggs',kcal:445,protein:28,carbs:48,fats:15,detail:'20g oats · 200g yoghurt · 2 eggs · 1 banana'},
-  {id:'lunch',name:'Lunch · paprika chicken, lentil & rice bowl',kcal:549,protein:56,carbs:57,fats:10,detail:'135g chicken · 65g dry lentils · 20g dry rice · vegetables'},
-  {id:'snack',name:'Snack · cottage cheese & yoghurt bowl',kcal:329,protein:43,carbs:16,fats:10,detail:'250g cottage cheese · 200g yoghurt'},
-  {id:'dinner',name:'Dinner · chilli tomato chicken & lentil pot',kcal:548,protein:61,carbs:47,fats:13,detail:'135g chicken · 65g dry lentils · vegetables · 1 egg'}
+  {id:'chickenDinner',name:'Dinner · paprika chicken & potatoes',kcal:600,protein:65,carbs:55,fats:12,detail:'250g chicken · 300g potatoes · 200g vegetables · measured oil'},
+  {id:'beefDinner',name:'Dinner · lean beef chilli & potatoes',kcal:650,protein:62,carbs:58,fats:17,detail:'250g 5% beef mince · 300g potatoes · 200g vegetables · tomato sauce'}
  ];
  function read(k){try{return JSON.parse(localStorage.getItem(k)||'{}')||{};}catch(e){return {};}}
  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -21,7 +19,7 @@
   var card=document.createElement('section');
   card.id='forgeHomeNutritionSnapshot';
   card.style.cssText='background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:13px 14px;margin:0 0 14px;';
-  card.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px"><div><div style="font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--accent-text)">TODAY\'S FUEL</div><div style="font-size:14px;font-weight:800;color:var(--white)">Nutrition at a glance</div></div><div id="forgeHomeMealCount" style="font-size:10px;font-weight:800;color:var(--accent-text);white-space:nowrap">0 / 4 meals</div></div>'+
+  card.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px"><div><div style="font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--accent-text)">TODAY\'S FUEL</div><div style="font-size:14px;font-weight:800;color:var(--white)">Nutrition at a glance</div></div><div id="forgeHomeMealCount" style="font-size:10px;font-weight:800;color:var(--accent-text);white-space:nowrap">0 / 2 dinners</div></div>'+
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'+
    '<div style="background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Calories</div><div id="forgeHomeKcal" style="font-size:21px;font-weight:800;color:var(--white)">0</div><div style="font-size:9px;color:var(--grey)">of 1,700–1,900 kcal</div><div style="height:4px;background:var(--border);border-radius:4px;margin-top:7px;overflow:hidden"><div id="forgeHomeKcalBar" role="progressbar" aria-label="Calories toward 1,900 kcal upper target" aria-valuemin="0" aria-valuemax="1900" aria-valuenow="0" style="height:100%;width:0;background:var(--accent)"></div></div></div>'+
    '<div style="background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Protein</div><div id="forgeHomeProtein" style="font-size:21px;font-weight:800;color:var(--white)">0g</div><div style="font-size:9px;color:var(--grey)">of 180g target</div><div style="height:4px;background:var(--border);border-radius:4px;margin-top:7px;overflow:hidden"><div id="forgeHomeProteinBar" role="progressbar" aria-label="Protein toward 180g target" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" style="height:100%;width:0;background:var(--accent)"></div></div></div></div>'+
@@ -37,10 +35,10 @@
   if(kb){kb.style.width=Math.min(100,t.kcal/TARGET.max*100)+'%';kb.setAttribute('aria-valuenow',String(Math.round(t.kcal)));}
   if(pb){pb.style.width=Math.min(100,t.protein/TARGET.protein*100)+'%';pb.setAttribute('aria-valuenow',String(Math.round(t.protein)));}
   var count=MEALS.filter(function(m){return !!done[m.id];}).length;
-  document.getElementById('forgeHomeMealCount').textContent=count+' / 4 meals';
+  document.getElementById('forgeHomeMealCount').textContent=count+' / 2 dinners';
   var msg=t.kcal<TARGET.min?Math.round(TARGET.min-t.kcal)+' kcal to reach your range':t.kcal>TARGET.max?Math.round(t.kcal-TARGET.max)+' kcal above your range':'Inside your calorie range';
   msg+=' · '+(t.protein>=TARGET.protein?'Protein target reached':Math.round(TARGET.protein-t.protein)+'g protein to target');
-  document.getElementById('forgeHomeNutritionStatus').textContent=count+' of 4 planned meals added · '+msg;
+  document.getElementById('forgeHomeNutritionStatus').textContent=count+' of 2 dinner options added · '+msg;
  }
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function ensure(){
@@ -51,9 +49,9 @@
    '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Calories logged</div><div id="forgeNutKcal" style="font-size:23px;font-weight:800;color:var(--white)">0</div><div style="font-size:10px;color:var(--grey)">Target 1,700–1,900 kcal</div><div style="height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden"><div id="forgeNutKcalBar" style="height:100%;width:0;background:var(--accent)"></div></div></div>'+
    '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Protein logged</div><div id="forgeNutProtein" style="font-size:23px;font-weight:800;color:var(--white)">0g</div><div style="font-size:10px;color:var(--grey)">Target 180g+</div><div style="height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden"><div id="forgeNutProteinBar" style="height:100%;width:0;background:var(--accent)"></div></div></div></div>'+
    '<div id="forgeNutStatus" style="font-size:11px;color:var(--mid);margin:10px 0 12px;line-height:1.5"></div>'+
-   '<div style="font-size:10px;font-weight:800;color:var(--grey);letter-spacing:.08em;margin:8px 0">YOUR FOUR PLANNED MEALS</div><div id="forgeNutMeals" style="display:flex;flex-direction:column;gap:7px"></div>'+
+   '<div style="font-size:10px;font-weight:800;color:var(--grey);letter-spacing:.08em;margin:8px 0">DINNER OPTIONS · CHOOSE THE ONE YOU EAT</div><div id="forgeNutMeals" style="display:flex;flex-direction:column;gap:7px"></div>'+
    '<div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px"><div style="font-size:12px;font-weight:800;color:var(--white)">Weekly consistency</div><div style="font-size:10px;color:var(--grey);margin:3px 0 8px">Based on actual entries saved in your food log. Empty days are not counted as zero.</div><div id="forgeNutWeek" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px"></div><div id="forgeNutWeekSummary" style="font-size:11px;color:var(--mid);margin-top:9px"></div></div>'+
-   '<div style="font-size:9px;color:var(--grey);line-height:1.5;margin-top:10px">Meal shortcuts add the plan estimates to your existing food log. If you change portions or eat something else, use your normal food logging method and the totals update from that same log. Estimates vary by brand and packet label.</div>';
+   '<div style="font-size:9px;color:var(--grey);line-height:1.5;margin-top:10px">Dinner shortcuts add estimated portions to your existing food log. Log your actual office breakfast and lunch manually, and log your protein powder using the serving values printed on your tub. Choose only the dinner you actually eat; adjust entries if your portion differs. Estimates vary by brand and packet label.</div>';
   var first=host.querySelector('.sec-title');if(first&&first.parentNode)first.parentNode.insertBefore(box,first.nextSibling);else host.insertBefore(box,host.firstChild);
  }
  function render(){
@@ -80,7 +78,12 @@
  function toggle(id){
   var state=read(KEY),done=state[day()]||{},log=cal(),arr=log[day()]||[],m=MEALS.find(function(x){return x.id===id;});if(!m)return;
   if(done[id]){arr=arr.filter(function(e){return e.id!==done[id];});delete done[id];}
-  else{var eid='forge-meal-'+id+'-'+day();arr.push({id:eid,name:m.name,kcal:m.kcal,protein:m.protein,carbs:m.carbs,fats:m.fats,time:new Date().toTimeString().slice(0,5),source:'forge-meal-plan'});done[id]=eid;}
+  else{
+   if(id==='chickenDinner'||id==='beefDinner'){
+    ['chickenDinner','beefDinner'].forEach(function(other){if(done[other]){arr=arr.filter(function(e){return e.id!==done[other];});delete done[other];}});
+   }
+   var eid='forge-meal-'+id+'-'+day();arr.push({id:eid,name:m.name,kcal:m.kcal,protein:m.protein,carbs:m.carbs,fats:m.fats,time:new Date().toTimeString().slice(0,5),source:'forge-meal-plan'});done[id]=eid;
+  }
   log[day()]=arr;state[day()]=done;write(CAL,log);write(KEY,state);render();
  }
  function init(){
