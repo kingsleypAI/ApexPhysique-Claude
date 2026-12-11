@@ -1,14 +1,4 @@
 // ── TODAY'S WORKOUT VIEW ─────────────────────────────────────────
-var DAY_TO_WORKOUT = {
-  0: 'legs',   // Sunday
-  1: 'push',   // Monday
-  2: 'pull',   // Tuesday
-  3: 'legs',   // Wednesday
-  4: 'rest',   // Thursday
-  5: 'push',   // Friday
-  6: 'pull'    // Saturday
-};
-
 var DAY_LABELS = {
   push: {name:'Push Day', sub:'Chest · Shoulders · Triceps', icon:'fa-dumbbell',emoji:'🏋️'},
   pull: {name:'Pull Day', sub:'Back · Lats · Biceps', icon:'fa-people-pulling',emoji:'💪'},
@@ -96,15 +86,15 @@ function applyWorkoutView(mode){
           +'<div><div style="font-family:Space+Grotesk,sans-serif;font-size:16px;font-weight:800;color:var(--white);">Rest Day</div>'
           +'<div style="font-size:11px;color:var(--mid);">Recovery is where muscle is built</div></div></div>'
           +'<div style="display:flex;flex-direction:column;gap:8px;">'
-          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">①</span><span><strong style="color:var(--white);">Protein target: 220g+</strong> — muscle repair peaks 24-48h after training. Today matters as much as yesterday.</span></div>'
-          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">②</span><span><strong style="color:var(--white);">Walk if you can</strong> — light movement (not your commute walks) helps flush lactic acid. 20 min casual walk.</span></div>'
-          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">③</span><span><strong style="color:var(--white);">Sleep 8hrs tonight</strong> — tomorrow is '+(tomLabel?tomLabel.name:'training day')+'. GH spikes at night. This is when muscle actually grows.</span></div>'
-          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">④</span><span><strong style="color:var(--white);">Magnesium before bed</strong> — take your 2 caps tonight. Cortisol blunting and deep sleep.</span></div>'
+          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">①</span><span><strong style="color:var(--white);">Protein target: 180g</strong> — Keep protein consistent on rest days too.</span></div>'
+          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">②</span><span><strong style="color:var(--white);">Walk if you can</strong> — An easy walk or normal daily movement is enough if it feels good.</span></div>'
+          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">③</span><span><strong style="color:var(--white);">Prioritise sleep tonight</strong> — tomorrow is '+(tomLabel?tomLabel.name:'training day')+'. Recovery supports your next training session.</span></div>'
+          +'<div style="display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--mid);"><span style="color:var(--accent-text);flex-shrink:0;">④</span><span><strong style="color:var(--white);">Your usual evening routine</strong> — No supplement is required for recovery.</span></div>'
           +'</div>'
           +'<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--grey);">Showing tomorrow\'s '+(tomLabel?tomLabel.name:'workout')+' below so you can preview it ↓</div>'
           +'</div></div>';
       } else {
-        card.innerHTML = '<div style="background:rgba(139,92,246,0.08);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:12px 14px;">'
+        card.innerHTML = '<div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;">'
           +'<div style="display:flex;align-items:center;gap:10px;">'
           +'<div style="font-size:28px;line-height:1;" role="img" aria-label="'+dayLabel.name+'">'+(dayLabel.emoji||'🏋️')+'</div>'
           +'<div>'

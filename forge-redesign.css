@@ -291,7 +291,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 }
 
 
-/* Audit pass: finish translating legacy red inline gradients into the FORGE violet system. */
+/* Theme audit: FORGE charcoal and silver visual system. */
 [style*="linear-gradient(135deg,rgba(200,16,46"],
 [style*="linear-gradient(135deg, rgba(200, 16, 46"]{
   background:linear-gradient(135deg,rgba(220,223,226,.17),rgba(220,223,226,.055))!important;
