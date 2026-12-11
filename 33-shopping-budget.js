@@ -31,7 +31,7 @@
     var host=document.querySelector('#tab-shopping .shop-toggle');
     if(!host||document.getElementById('forgeShopView'))return;
     var wrap=document.createElement('div');wrap.id='forgeShopView';wrap.style.cssText='display:flex;gap:8px;margin:12px 0 8px;';
-    wrap.innerHTML='<button type="button" data-view="weekly" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--accent);background:rgba(139,92,246,.18);color:var(--white);font-weight:700">7-day shop</button><button type="button" data-view="monthly" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--border2);background:var(--surface);color:var(--mid);font-weight:700">30-day basket</button>';
+    wrap.innerHTML='<button type="button" data-view="weekly" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--accent);background:var(--card);color:var(--white);font-weight:700">7-day shop</button><button type="button" data-view="monthly" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--border2);background:var(--surface);color:var(--mid);font-weight:700">30-day basket</button>';
     host.parentNode.insertBefore(wrap,host);
     wrap.addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)setMode(b.dataset.view);});
     var note=document.createElement('div');note.id='forgeShopNote';note.style.cssText='font-size:10px;color:var(--grey);line-height:1.5;margin:0 0 10px;';
@@ -49,7 +49,7 @@
   function rows(){return Array.from(document.querySelectorAll('#sh-food .shop-item'));}
   function setMode(next){
     mode=next==='monthly'?'monthly':'weekly';
-    document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'rgba(139,92,246,.18)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
+    document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'var(--card)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
     document.getElementById('forgeShopSpendLabel').textContent=mode==='weekly'?'Checked this week':'Checked basket value';
     document.getElementById('forgeShopBudgetLabel').textContent=mode==='weekly'?'Weekly allowance':'Monthly ceiling';
     document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?34.62:MONTHLY_BUDGET);
