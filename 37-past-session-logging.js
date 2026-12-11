@@ -28,11 +28,7 @@
     if(manual[key]){preview();return;}
     manual[key]={type:entry.type,variant:entry.variant||null,loggedAt:new Date().toISOString(),source:'manual'};
     localStorage.setItem(KEY,JSON.stringify(manual));
-    var week=getTargetWeek(date),dayIdx=(date.getDay()+6)%7,tracker=forgeSafeJSON(localStorage.getItem('apx_tracker')||'{}',{});
-    tracker['w'+week+'d'+dayIdx]=true;
-    localStorage.setItem('apx_tracker',JSON.stringify(tracker));
-    if(typeof buildTracker==='function')buildTracker();
-    if(typeof renderTodayCard==='function')renderTodayCard();
+    if(typeof logSessionForDate!=='function'||!logSessionForDate(date)){delete manual[key];localStorage.setItem(KEY,JSON.stringify(manual));preview();return;}
     if(typeof buildHomeWeeklyStrip==='function')buildHomeWeeklyStrip();
     if(typeof buildHomeMiniCal==='function'&&localStorage.getItem('forge_cal_expanded')==='true')buildHomeMiniCal();
     if(typeof buildMonthCalendar==='function')buildMonthCalendar();
