@@ -196,7 +196,7 @@ test('dinner-first Aldi plan includes lean beef, existing protein powder and wee
   assert.match(recipes, /taste-tested/);
   assert.match(shopping, /si-budget-pantry/);
   assert.match(shopping, /Starter setup · £20\.00/);
-  assert.match(html, /2kg cream of rice/);
+  assert.match(html, /Cream of rice already in the cupboard/);
   assert.match(tracker, /si-budget-pantry/);
   assert.match(tracker, /m\[3\]/);
   assert.match(smart, /chickenDinner/);
