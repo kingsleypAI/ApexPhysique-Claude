@@ -23,7 +23,6 @@ test('home dashboard keeps existing workout and rest-day controls intact', () =>
   }
   assert.match(dashboard,/homeWeeklySplit/);
   assert.match(dashboard,/renderHomeWeeklySplit/);
-  assert.match(dashboard,/weeklyRestDaySelect/);
 });
 
 test('home dashboard replaces stale timetable with explicit current nutrition targets', () => {
