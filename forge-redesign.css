@@ -30,15 +30,15 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
  backdrop-filter:blur(22px);box-shadow:0 8px 28px rgba(0,0,0,.16)
 }
 .topbar-wordmark{font-size:24px!important;letter-spacing:.28em!important;color:#F5F6F7!important}
-.hamburger-btn{border:1px solid var(--border2)!important;border-radius:12px!important;background:#171523!important;width:42px;height:42px}
-.ham-line{background:#d9d0f5!important}
+.hamburger-btn{border:1px solid var(--border2)!important;border-radius:12px!important;background:#171c20!important;width:42px;height:42px}
+.ham-line{background:#d5dbe0!important}
 .nav-drawer{background:#14171A!important;border-right:1px solid var(--border2)!important;box-shadow:20px 0 60px rgba(0,0,0,.4)}
 .nav-drawer-header{padding:24px 20px!important;border-bottom:1px solid var(--border)!important}
 .nav-drawer-title{font-family:'Space Grotesk',sans-serif!important;font-size:21px!important;letter-spacing:.08em}
-.nav-section-label{color:#8f7ac4!important;letter-spacing:.18em!important}
+.nav-section-label{color:#9ba4ac!important;letter-spacing:.18em!important}
 .nav-item{border-radius:12px!important;margin:3px 10px!important;padding:12px!important;transition:all .18s}
 .nav-item.active{background:linear-gradient(110deg,rgba(220,223,226,.22),rgba(220,223,226,.07))!important;border:1px solid rgba(220,223,226,.2)}
-.nav-item.active .nav-item-name{color:#c4adff!important}
+.nav-item.active .nav-item-name{color:#f1f3f5!important}
 .nav-item-name{font-weight:700!important}
 .nav-item-desc{color:#858198!important}
 .nav-divider{border-color:var(--border)!important}
@@ -53,7 +53,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 }
 .sec-title{font-size:clamp(26px,4vw,36px)!important;letter-spacing:-.045em!important;line-height:1.08}
 .divider{margin:28px 0 16px!important}
-.div-text{color:#a69cbd!important;letter-spacing:.17em!important}
+.div-text{color:#aeb6bd!important;letter-spacing:.17em!important}
 .div-line{background:linear-gradient(90deg,transparent,var(--border2),transparent)!important}
 
 /* Dashboard: elevated cards, clear hierarchy */
@@ -61,7 +61,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 #tab-schedule>div{scroll-margin-top:80px}
 #homeMiniCal{
  position:relative;isolation:isolate;overflow:hidden!important;
- background:linear-gradient(135deg,#211a37 0%,#171B1F 48%,#15191D 100%)!important;
+ background:linear-gradient(135deg,#1b2024 0%,#171B1F 48%,#15191D 100%)!important;
  border:1px solid rgba(220,223,226,.32)!important;border-radius:24px!important;
  box-shadow:0 20px 48px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.06)!important;
  margin-bottom:18px!important
@@ -70,13 +70,13 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 #homeMiniCal>div:first-child{padding:20px 20px 16px!important;border-color:rgba(255,255,255,.08)!important}
 #todayIcon{width:54px;height:54px;display:grid;place-items:center;background:rgba(220,223,226,.14);border:1px solid rgba(220,223,226,.22);border-radius:17px;font-size:27px!important}
 #todayName{font-size:20px!important;letter-spacing:-.035em}
-#todaySub{font-size:12px!important;color:#b4accb!important;margin-top:3px}
+#todaySub{font-size:12px!important;color:#a8b0b7!important;margin-top:3px}
 #todayWeekBig{font-size:12px!important}
 #homeMiniCalGrid{padding:16px 18px!important}
 #homeMiniCal>div:nth-last-child(2){padding:0 18px 14px!important}
 #homeMiniCal>div:last-child{padding-bottom:17px!important}
 .home-log-btn{
- background:linear-gradient(110deg,#D1D5DB,#6d3ed5)!important;border:1px solid rgba(255,255,255,.16)!important;
+ background:linear-gradient(110deg,#D1D5DB,#929ba3)!important;border:1px solid rgba(255,255,255,.16)!important;
  border-radius:12px!important;min-height:46px;box-shadow:0 8px 20px rgba(145,151,158,.25);
  font-size:11px!important;letter-spacing:.13em!important
 }
@@ -87,10 +87,10 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 .home-stat-l{letter-spacing:.12em!important}
 .home-track-row{gap:12px!important}
 .home-track-card,.home-track-card,.home-target,.home-targets .home-target{
- background:linear-gradient(145deg,#191927,#13131e)!important;border:1px solid var(--border)!important;
+ background:linear-gradient(145deg,#1a2024,#14191d)!important;border:1px solid var(--border)!important;
  border-radius:17px!important;padding:16px!important;box-shadow:0 10px 28px rgba(0,0,0,.14)
 }
-.home-track-label{color:#a59db9!important;letter-spacing:.12em!important}
+.home-track-label{color:#aeb6bd!important;letter-spacing:.12em!important}
 .home-track-big span:first-child{font-size:32px!important;letter-spacing:-.04em}
 .home-track-btn{border-radius:10px!important;min-height:38px}
 .home-track-btn.accent{background:rgba(220,223,226,.18)!important;border-color:rgba(220,223,226,.34)!important;color:#E5E7EB!important}
@@ -99,7 +99,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 .home-rule-n{background:rgba(220,223,226,.15);border-radius:9px;padding:4px 7px!important;min-width:28px!important;text-align:center}
 .home-rule-title{font-size:13px!important}
 #homePRsCard,.forge-panel,.strava-activity,.off-result{
- background:linear-gradient(145deg,#191927,#13131e)!important;border:1px solid var(--border)!important;
+ background:linear-gradient(145deg,#1a2024,#14191d)!important;border:1px solid var(--border)!important;
  border-radius:18px!important;box-shadow:var(--forge-shadow)
 }
 .forge-panel{padding:18px!important}
@@ -108,14 +108,14 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 .forge-metric{background:#14171A!important;border:1px solid var(--border)!important;border-radius:13px!important;padding:13px!important}
 .forge-metric strong{color:#E5E7EB!important;font-size:23px!important}
 .forge-action{background:linear-gradient(110deg,#D1D5DB,#9299A1)!important;border:0!important;border-radius:10px!important;padding:11px 15px!important}
-.forge-action.secondary{background:#211d30!important;border:1px solid var(--border2)!important}
+.forge-action.secondary{background:#242a2f!important;border:1px solid var(--border2)!important}
 
 /* Shared surface language across every feature */
 .card,.stat-row,.target,.phase,.wcard,.mcell,.macro-card,.meal-card,.recipe-card,
 .tracker-card,.progress-card,.calendar-card,.checkin-card,.shopping-card{
  border-radius:16px!important;border-color:var(--border)!important
 }
-.stat-row{overflow:hidden;background:#151521!important;border-radius:16px!important;box-shadow:var(--forge-shadow)}
+.stat-row{overflow:hidden;background:#171d21!important;border-radius:16px!important;box-shadow:var(--forge-shadow)}
 .stat-cell{padding:17px 10px!important}
 .stat-num{font-size:25px!important;color:#E5E7EB!important}
 .stat-lbl{letter-spacing:.12em!important}
@@ -124,7 +124,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 .phase-num{color:#555D65!important}
 .phase-name{font-size:17px!important;letter-spacing:.08em!important}
 .phase-body{padding:17px!important}
-.wcard{background:linear-gradient(145deg,#191927,#13131e)!important;border:1px solid var(--border)!important;border-radius:16px!important;margin-bottom:11px!important;box-shadow:0 8px 24px rgba(0,0,0,.13)}
+.wcard{background:linear-gradient(145deg,#1a2024,#14191d)!important;border:1px solid var(--border)!important;border-radius:16px!important;margin-bottom:11px!important;box-shadow:0 8px 24px rgba(0,0,0,.13)}
 .whead{padding:16px!important;min-height:64px}
 .whead:active{background:rgba(220,223,226,.08)!important}
 .wbadge{background:rgba(220,223,226,.15);border:1px solid rgba(220,223,226,.2);border-radius:9px;padding:7px 8px;min-width:34px!important;text-align:center}
@@ -135,7 +135,7 @@ button:focus-visible,[role=button]:focus-visible{outline:2px solid var(--accent-
 .ex-img img{border-radius:12px 12px 0 0}
 .cues{border-radius:0 12px 12px 0!important;background:rgba(220,223,226,.08)!important}
 .stbl{border-collapse:separate!important;border-spacing:0!important;overflow:hidden;border-radius:12px}
-.stbl th{color:#a49bb9!important;padding:10px 8px!important}
+.stbl th{color:#aeb6bd!important;padding:10px 8px!important}
 .stbl td{padding:11px 8px!important}
 .chk{border-radius:7px!important;border-color:#555D65!important}
 .chk.done{background:#2fbd8b!important;border-color:#2fbd8b!important}
@@ -155,7 +155,7 @@ button[style*="200,16,46"],[style*="#C8102E"],[style*="#c8102e"],[style*="255,69
 /* Nutrition, recipes, shopping and trackers */
 .macro-row{gap:10px!important}
 .mcell{background:linear-gradient(145deg,#1b1a29,#14141f)!important;border-radius:15px!important;padding:15px 9px!important}
-.mnum{font-size:25px!important;color:#c3adff!important}
+.mnum{font-size:25px!important;color:#d1d7dc!important}
 .mstab{border-radius:12px!important;background:#151520!important;border-color:var(--border)!important}
 .mstab.active{background:rgba(220,223,226,.17)!important;border-color:#B7BDC4!important;color:#E5E7EB!important}
 .mplan,.recipe-card,.meal-card{border-radius:15px!important}
@@ -164,12 +164,12 @@ button[style*="200,16,46"],[style*="#C8102E"],[style*="#c8102e"],[style*="255,69
 .tab.active{color:#E5E7EB!important;border-bottom-color:#F1F3F5!important}
 .chart-svg{overflow:visible}
 table{border-color:var(--border)!important}
-th{color:#a69cbd!important}
+th{color:#aeb6bd!important}
 tr{border-color:var(--border)!important}
 
 /* Rest timer and feedback */
 .sticky-timer{background:rgba(18,17,28,.96)!important;border-top:1px solid rgba(220,223,226,.2)!important;backdrop-filter:blur(18px);box-shadow:0 -12px 32px rgba(0,0,0,.28)}
-.mini-timer{background:#141320!important;border:1px solid var(--border)!important;border-radius:15px!important}
+.mini-timer{background:#171d21!important;border:1px solid var(--border)!important;border-radius:15px!important}
 .mini-start{background:linear-gradient(110deg,#D1D5DB,#9299A1)!important;border-radius:10px!important}
 .sticky-timer-display,.mini-timer-display{color:#E5E7EB!important}
 
@@ -244,10 +244,10 @@ hr{border-color:var(--border)!important}
 #nextCheckinDate{font-size:14px!important;letter-spacing:-.015em}
 #nextCheckinDays{font-size:20px!important}
 #tab-schedule>div:nth-of-type(5){
-  background:linear-gradient(145deg,#1a1928,#15191D)!important;padding:17px 18px!important
+  background:linear-gradient(145deg,#1a2024,#15191D)!important;padding:17px 18px!important
 }
 #homeStatWeight{font-size:25px!important;letter-spacing:-.04em}
-#homeStatMonths{color:#d5c6ff}
+#homeStatMonths{color:#d5dbe0}
 #tab-schedule>div:nth-of-type(5)>div:nth-child(2){gap:0!important}
 #tab-schedule>div:nth-of-type(5)>div:nth-child(2)>div{padding:4px 5px}
 #tab-schedule>div:nth-of-type(5)>div:nth-child(2)>div+div{border-left:1px solid var(--forge-line)}
@@ -339,7 +339,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #tab-program .wbadge{font-family:'Space Grotesk',sans-serif;font-weight:800;color:#E5E7EB}
 #tab-program .wmeta{white-space:nowrap;color:#aaa5bb!important}
 #tab-program .ex-weight-log{margin-top:14px;padding:14px!important;background:rgba(10,10,17,.48);border:1px solid var(--forge-line);border-radius:13px}
-#tab-program .ex-weight-label{font-size:10px!important;letter-spacing:.14em!important;color:#b7a7df!important}
+#tab-program .ex-weight-label{font-size:10px!important;letter-spacing:.14em!important;color:#b7c0c7!important}
 #tab-program .ex-weight-input-row{gap:7px!important}
 #tab-program .wl-step{border-radius:10px!important;border-color:var(--border2)!important}
 #tab-program .ex-weight-save{border-radius:10px!important;min-height:44px}
@@ -353,14 +353,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #tab-nutrition .mstab{min-height:42px;padding:10px 15px!important;font-weight:700!important;transition:all .18s ease}
 #tab-nutrition .mstab.active{box-shadow:inset 0 0 0 1px rgba(220,223,226,.12),0 5px 16px rgba(145,151,158,.12)!important}
 #tab-nutrition .mplan{padding-top:6px}
-#tab-nutrition .meal-card,#tab-nutrition .recipe-card{overflow:hidden;background:linear-gradient(145deg,#191927,#15191D)!important;border:1px solid var(--forge-card-edge)!important;box-shadow:0 10px 26px rgba(0,0,0,.16)!important}
+#tab-nutrition .meal-card,#tab-nutrition .recipe-card{overflow:hidden;background:linear-gradient(145deg,#1a2024,#15191D)!important;border:1px solid var(--forge-card-edge)!important;box-shadow:0 10px 26px rgba(0,0,0,.16)!important}
 #tab-nutrition .meal-card.open,#tab-nutrition .recipe-card.open{border-color:rgba(220,223,226,.35)!important}
 #tab-nutrition button,#tab-nutrition .mstab{touch-action:manipulation}
 #tab-nutrition input,#tab-nutrition select,#tab-nutrition textarea{min-height:42px}
 #tab-nutrition .off-result{margin-bottom:9px!important;padding:13px!important}
 #tab-nutrition .off-result:active{border-color:rgba(220,223,226,.45)!important}
 #tab-nutrition .cal-entry{border-bottom:1px solid var(--forge-line)!important}
-#tab-nutrition .cal-entry-kcal{font-family:'Space Grotesk',sans-serif;font-weight:800;color:#d0bdff!important}
+#tab-nutrition .cal-entry-kcal{font-family:'Space Grotesk',sans-serif;font-weight:800;color:#d0d6dc!important}
 button:focus-visible,.whead:focus-visible,.nav-item:focus-visible{outline:2px solid #E5E7EB!important;outline-offset:3px!important}
 @media(max-width:560px){
  #tab-schedule{padding-top:17px!important}
@@ -382,7 +382,7 @@ button:focus-visible,.whead:focus-visible,.nav-item:focus-visible{outline:2px so
 #tab-recipes .sec-header,#tab-shopping .sec-header,#tab-timer .sec-header{margin-bottom:22px!important}
 #tab-recipes .recipe-card{
  overflow:hidden;border:1px solid var(--forge-card-edge,rgba(190,196,202,.16))!important;
- border-radius:18px!important;background:linear-gradient(145deg,#1a1928,#15191D)!important;
+ border-radius:18px!important;background:linear-gradient(145deg,#1a2024,#15191D)!important;
  box-shadow:0 12px 28px rgba(0,0,0,.18)!important;margin-bottom:14px!important
 }
 #tab-recipes .recipe-head{min-height:68px;padding:15px 16px!important;gap:12px}
@@ -394,21 +394,21 @@ button:focus-visible,.whead:focus-visible,.nav-item:focus-visible{outline:2px so
 #tab-recipes .recipe-step-num{background:rgba(220,223,226,.16)!important;color:#E5E7EB!important;border-radius:9px!important}
 #tab-shopping .shop-list,#tab-shopping .shop-list-panel{
  overflow:hidden;border:1px solid var(--border)!important;border-radius:17px!important;
- background:linear-gradient(145deg,#191927,#15191D)!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important
+ background:linear-gradient(145deg,#1a2024,#15191D)!important;box-shadow:0 12px 28px rgba(0,0,0,.16)!important
 }
 #tab-shopping .shop-section-label{padding:13px 15px!important;color:#D1D5DB!important;letter-spacing:.15em!important}
 #tab-shopping .shop-item{min-height:62px;padding:12px 15px!important;border-top:1px solid rgba(255,255,255,.055)!important;gap:12px}
 #tab-shopping .shop-chk{width:25px!important;height:25px!important;border-radius:8px!important;border-color:var(--border2)!important}
 #tab-shopping .shop-item-name{font-weight:700!important;color:var(--white)!important}
 #tab-shopping .shop-item-detail{color:var(--grey)!important;line-height:1.45}
-#tab-shopping .shop-item-qty{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#c8b6ff!important}
+#tab-shopping .shop-item-qty{font-family:'Space Grotesk',sans-serif;font-weight:700;color:#c8cfd5!important}
 #tab-timer .timer-disp{
  padding:28px 18px!important;border:1px solid rgba(220,223,226,.2)!important;border-radius:22px!important;
- background:radial-gradient(ellipse at 50% 0%,rgba(220,223,226,.17),transparent 70%),linear-gradient(145deg,#1a1928,#14171A)!important;
+ background:radial-gradient(ellipse at 50% 0%,rgba(220,223,226,.17),transparent 70%),linear-gradient(145deg,#1a2024,#14171A)!important;
  box-shadow:0 16px 38px rgba(0,0,0,.2)!important
 }
 #tab-timer .timer-num{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(48px,12vw,72px)!important;font-variant-numeric:tabular-nums;letter-spacing:-.055em!important}
-#tab-timer .timer-lbl{letter-spacing:.16em!important;color:#aaa2c1!important}
+#tab-timer .timer-lbl{letter-spacing:.16em!important;color:#aab2b9!important}
 #tab-timer .timer-btns{gap:10px!important}
 #tab-timer .tbtn{min-height:48px!important;border-radius:12px!important;font-weight:800!important;letter-spacing:.1em!important}
 #tab-timer .pbtn{border-radius:12px!important;min-height:54px!important}
