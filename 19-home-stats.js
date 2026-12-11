@@ -9,8 +9,7 @@ function updateHomeStats(){
 
   dates.forEach(function(date){
     var d = doneRaw[date];
-    if(!d) return;
-    if(Object.values(d).some(Boolean) || manualSessions[date]) totalSessions++;
+    if((d&&Object.values(d).some(Boolean)) || manualSessions[date]) totalSessions++;
   });
 
   // Calculate streak
