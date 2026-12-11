@@ -51,3 +51,15 @@
  .forge-home-trackers{gap:8px!important}
  .forge-home-trackers .home-track-card{padding:11px!important}
 }
+
+/* Backdated session control — compact graphite treatment. */
+.forge-past-session-card{margin:0 0 14px;padding:15px;background:linear-gradient(145deg,#191f23,#12171a);border:1px solid #303940;border-radius:16px;box-shadow:0 9px 24px rgba(0,0,0,.14)}
+.forge-past-session-kicker{font-size:9px;font-weight:800;letter-spacing:.17em;color:#aeb7be}
+.forge-past-session-title{margin-top:5px;font:700 17px/1.2 'Space Grotesk',sans-serif;color:#f1f3f5}
+.forge-past-session-copy{margin:7px 0 12px;font-size:11px;line-height:1.5;color:#9da7af}
+.forge-past-session-controls{display:flex;gap:8px;align-items:center}
+.forge-past-session-controls input{flex:1;min-width:0;padding:11px 9px;border:1px solid #39434a;border-radius:9px;background:#20272c;color:#f1f3f5;font:600 12px inherit;color-scheme:dark}
+.forge-past-session-controls button{padding:11px 12px;border:1px solid #69747c;border-radius:9px;background:#c3cbd1;color:#111619;font-size:9px;font-weight:900;letter-spacing:.06em;white-space:nowrap}
+.forge-past-session-controls button:disabled{opacity:.38;cursor:not-allowed}
+.forge-past-session-hint{min-height:15px;margin-top:9px;font-size:10px;line-height:1.45;color:#9da7af}
+@media(max-width:360px){.forge-past-session-controls{flex-direction:column;align-items:stretch}.forge-past-session-controls button{width:100%}}
