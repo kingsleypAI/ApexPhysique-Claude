@@ -43,7 +43,9 @@
       if(typeof renderTodayCard==='function')renderTodayCard();
       if(typeof showToast==='function')showToast('Workout unmarked for '+date.toLocaleDateString('en-GB'),2200);
     }else{
-      if(typeof logSessionForDate!=='function'||!logSessionForDate(date))return false;
+      if(!(typeof tData==='object'&&tData&&tData[tKey])){
+        if(typeof logSessionForDate!=='function'||!logSessionForDate(date))return false;
+      }
       manual[key]={type:getWorkoutForDate(date),loggedAt:new Date().toISOString(),source:'calendar'};
       localStorage.setItem(KEY,JSON.stringify(manual));
       if(typeof showToast==='function')showToast('Workout marked for '+date.toLocaleDateString('en-GB'),2200);
