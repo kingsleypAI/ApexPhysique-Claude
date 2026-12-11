@@ -308,6 +308,24 @@ function logDay(week, dayIdx){
   saveAndRefresh();
   renderTodayCard();
 }
+/* Backdated session entry: mark the selected scheduled day complete without toggling it off. */
+function logSessionForDate(date){
+  var d=date instanceof Date?new Date(date.getFullYear(),date.getMonth(),date.getDate(),12):forgeParseLocalDate(date);
+  if(!Number.isFinite(d.getTime()) || d>new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate(),12)) return false;
+  if(typeof getWorkoutForDate!=='function' || getWorkoutForDate(d)==='rest') return false;
+  var now=new Date(),monday=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+  monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+  var targetMonday=new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
+  targetMonday.setDate(targetMonday.getDate()-((targetMonday.getDay()+6)%7));
+  var week=getCurrentWeek()+Math.round((targetMonday-monday)/604800000);
+  if(week<1) return false;
+  var dayIdx=jsToIdx(d.getDay()),key='w'+week+'d'+dayIdx;
+  if(tData[key]) return false;
+  tData[key]=true;
+  saveAndRefresh();
+  renderTodayCard();
+  return true;
+}
 
 function renderTodayCard(){
   const jsDay=new Date().getDay();

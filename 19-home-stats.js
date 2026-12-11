@@ -2,14 +2,14 @@ function updateHomeStats(){
   // Count training days using the same rule as the activity report: any ticked exercise.
   var doneRaw = (typeof getAllDoneData==='function') ? getAllDoneData() : JSON.parse(localStorage.getItem('apx_done_v1')||'{}');
   var totalSessions = 0;
+  var manualSessions=forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
   var streak = 0;
-  var dates = Object.keys(doneRaw).sort().reverse();
+  var dates = Array.from(new Set(Object.keys(doneRaw).concat(Object.keys(manualSessions)))).sort().reverse();
   var today = forgeLocalDateKey(new Date());
 
   dates.forEach(function(date){
     var d = doneRaw[date];
-    if(!d) return;
-    if(Object.values(d).some(Boolean)) totalSessions++;
+    if((d&&Object.values(d).some(Boolean)) || manualSessions[date]) totalSessions++;
   });
 
   // Calculate streak

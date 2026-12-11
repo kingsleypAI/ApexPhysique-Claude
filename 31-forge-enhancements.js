@@ -28,9 +28,9 @@
   function renderInsights(){
     var metrics=document.getElementById('forgeMetrics'),ach=document.getElementById('forgeAchievements'),report=document.getElementById('forgeWeeklyReport');if(!metrics||!ach||!report)return;
     var done=typeof getAllDoneData==='function'?getAllDoneData():forgeSafeJSON(localStorage.getItem('apx_done_v1')||'{}',{});
-    var trainingDays=countTrainingDays(done),today=new Date(),weekDays=[];
+    var manualSessions=forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});var trainingDays=Array.from(new Set(Object.keys(done).concat(Object.keys(manualSessions)))).filter(function(k){return (done[k]&&Object.values(done[k]).some(Boolean))||manualSessions[k];}).length,today=new Date(),weekDays=[];
     for(var i=6;i>=0;i--){var d=new Date(today);d.setDate(today.getDate()-i);weekDays.push(forgeLocalDateKey(d));}
-    var weekTrainingDays=weekDays.filter(function(k){return done[k]&&Object.values(done[k]).some(Boolean);}).length;
+    var weekTrainingDays=weekDays.filter(function(k){return (done[k]&&Object.values(done[k]).some(Boolean))||manualSessions[k];}).length;
     var weekExercises=weekDays.reduce(function(n,k){return n+(done[k]?Object.values(done[k]).filter(Boolean).length:0);},0);
     // Compare completed sessions with the actual dynamic schedule, not a fixed weekday template.
     var monday=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
@@ -40,7 +40,7 @@
       if(typeof getWorkoutForDate!=='function' || getWorkoutForDate(day)==='rest') continue;
       sessionsDue++;
       var dayKey=forgeLocalDateKey(day),activity=done[dayKey];
-      if(activity&&Object.values(activity).some(Boolean)) sessionsCompleted++;
+      if((activity&&Object.values(activity).some(Boolean))||manualSessions[dayKey]) sessionsCompleted++;
     }
     var scheduleProgress=sessionsDue?sessionsCompleted+'/'+sessionsDue:'—';
     var weights=typeof getCheckinHistory==='function'?getCheckinHistory():forgeSafeJSON(localStorage.getItem('apx_checkin_v1')||'[]',[]);

@@ -25,6 +25,7 @@ function buildMonthCalendar(){
 
   // Get done data to know which days have ticked exercises
   var doneRaw = (typeof getAllDoneData==='function') ? getAllDoneData() : JSON.parse(localStorage.getItem('apx_done_v1')||'{}');
+  var manualSessions=forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
 
   // Build HTML
   var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">'
@@ -66,7 +67,7 @@ function buildMonthCalendar(){
 
     // Check if session was done (any exercises ticked that day)
     var doneThatDay = doneRaw[dateStr] ? Object.values(doneRaw[dateStr]).filter(Boolean).length : 0;
-    var sessionDone = doneThatDay > 0; // Any logged exercise marks training activity
+    var sessionDone = doneThatDay > 0 || !!manualSessions[dateStr]; // Any logged exercise marks training activity
 
     var opacity = isFuture ? '0.25' : '1';
     var bg = sessionDone
