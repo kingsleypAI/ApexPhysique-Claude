@@ -188,7 +188,7 @@ test('dinner-first Aldi plan includes lean beef, existing protein powder and wee
   assert.match(shopping, /freeze the second portion/);
   assert.match(nutrition, /10kg protein powder/);
   assert.match(nutrition, /already ordered/);
-  assert.match(nutrition, /Breakfast and lunch are already provided at work/);
+  assert.match(nutrition, /Breakfast and lunch are already covered at work/);
   assert.match(recipes, /Lean Beef Chilli & Loaded Potatoes/);
   assert.match(recipes, /Beef & Tomato Rice Bowl/);
   assert.match(tracker, /si-budget-beef/);
