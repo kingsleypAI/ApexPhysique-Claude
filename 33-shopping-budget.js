@@ -3,22 +3,18 @@
   'use strict';
   var MONTHLY_BUDGET=150;
   var ITEMS={
-    'si-budget-chicken':['1.89kg','£8.90',38.16],
-    'si-budget-yoghurt':['2.8kg','£4.17',17.88],
-    'si-budget-cottage':['1.75kg','£4.96',21.25],
-    'si-budget-lentils':['930g','£1.66',7.12],
-    'si-budget-eggs':['21 eggs','£3.47',14.85],
-    'si-budget-oats':['140g','£0.20',0.85],
-    'si-budget-rice':['140g','£0.12',0.52],
-    'si-budget-veg':['1.4kg','£1.39',5.94],
-    'si-budget-fruit':['7 bananas','£1.09',4.68],
-    'si-budget-tomatoes':['700g','£0.80',3.44],
-    'si-budget-onions':['350g onions + 350g carrots','£0.79',3.40],
-    'si-budget-potatoes':['1.2kg','£0.93',3.98],
-    'si-budget-bread':['about ½ loaf','£0.37',1.58],
-    'si-budget-milk':['1.05L','£0.82',3.50],
-    'si-budget-apples':['470g','£0.82',3.50],
-    'si-budget-flavour':['Weekly share of allowance','£1.40',6.00]
+    'si-budget-chicken':['1.25kg','~£5.30',22.90],
+    'si-budget-beef':['500g','£5.19',22.47],
+    'si-budget-potatoes':['2kg','~£1.60',6.93],
+    'si-budget-veg':['1.4kg','~£1.39',5.94],
+    'si-budget-tomatoes':['2 × 400g','~£0.86',3.44],
+    'si-budget-onions':['500g onions + 500g carrots','~£0.78',3.40],
+    'si-budget-rice':['250g','~£0.13',0.52],
+    'si-budget-eggs':['6 eggs','£0.99',4.29],
+    'si-budget-oats':['250g','~£0.21',0.85],
+    'si-budget-milk':['1L','~£0.77',3.33],
+    'si-budget-fruit':['5 bananas','~£0.78',3.38],
+    'si-budget-flavour':['Monthly share','~£4.33',4.33]
   };
   var mode='weekly',weeklyKey='';
   function safeRead(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){return {};}}
@@ -38,7 +34,7 @@
     host.parentNode.insertBefore(wrap,host);
     wrap.addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)setMode(b.dataset.view);});
     var note=document.createElement('div');note.id='forgeShopNote';note.style.cssText='font-size:10px;color:var(--grey);line-height:1.5;margin:0 0 10px;';
-    note.textContent='Weekly quantities are 7-day portions from the 30-day plan; costs are averaged estimates, not exact pack prices. Chilled items can be bought weekly at Aldi.';
+    note.textContent='Dinner-first plan: 5 chicken dinners and 2 beef dinners each week. Buy chilled items weekly; stock up on frozen and cupboard goods only when needed.';
     wrap.parentNode.insertBefore(note,host);
     var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;';
     spend.innerHTML='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopSpendLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Checked this week</div><div id="forgeShopSpendValue" style="font-size:19px;font-weight:800;color:var(--white)">£0.00</div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopBudgetLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Weekly allowance</div><div id="forgeShopBudgetValue" style="font-size:19px;font-weight:800;color:var(--accent-text)">£35.00</div></div>';
@@ -55,8 +51,8 @@
     document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'rgba(139,92,246,.18)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
     document.getElementById('forgeShopSpendLabel').textContent=mode==='weekly'?'Checked this week':'Checked basket value';
     document.getElementById('forgeShopBudgetLabel').textContent=mode==='weekly'?'Weekly allowance':'Monthly ceiling';
-    document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?35:MONTHLY_BUDGET);
-    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'7-day usage guide based on your 30-day portions. Costs are averaged estimates, not exact pack prices; buy chilled food weekly at Aldi. Your tick-off resets automatically each Monday.':'Full 30-day quantities and estimated basket costs. This is the complete planned basket, not a requirement to buy chilled dairy all at once.';
+    document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?34.62:MONTHLY_BUDGET);
+    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide to dinner portions. Frozen and cupboard items are stock-ups, not automatic weekly repurchases. Chilled beef and fresh produce are bought weekly; check dates and freeze beef portions before use-by if needed.':'Full 30-day estimate for seven dinners per week plus optional breakfast basics. Protein powder is excluded because it has already been ordered.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
       if(!qty||!meta)return;
@@ -80,7 +76,7 @@
     if(fill)fill.style.width=pct+'%';
     if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(spend)+' checked';
     document.getElementById('forgeShopSpendValue').textContent=money(spend);
-    var limit=mode==='weekly'?35:MONTHLY_BUDGET,remaining=limit-spend;
+    var limit=mode==='weekly'?34.62:MONTHLY_BUDGET,remaining=limit-spend;
     var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(Math.max(0,remaining))+' left';
     budget.style.color=remaining<0?'#ff8585':'var(--accent-text)';
   }
@@ -99,7 +95,7 @@
     weeklyKey=mondayKey();addControls();
     var apple=document.querySelector('#sh-food .shop-item:not([id])');
     if(apple){apple.id='si-budget-apples';var b=document.createElement('button');b.type='button';b.className='shop-chk';b.textContent='✓';b.onclick=function(){window.toggleShopItem(this,apple.id);};apple.insertBefore(b,apple.firstChild);}
-    window.toggleShopItem=toggle;window.updateShopProgress=render;
+    window.toggleShopItem=toggle;window.updateShopProgress=render;window.setForgeShopMode=setMode;
     var original=window.switchShop;window.switchShop=function(t){if(typeof original==='function')original(t);render();};
     setMode('weekly');
     window.addEventListener('storage',function(e){if(e.key===key()){restoreVisible();render();}});
