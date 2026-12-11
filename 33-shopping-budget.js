@@ -14,7 +14,8 @@
     'si-budget-oats':['250g','~£0.21',0.85],
     'si-budget-milk':['1L','~£0.77',3.33],
     'si-budget-fruit':['5 bananas','~£0.78',3.38],
-    'si-budget-flavour':['Monthly share','~£4.33',4.33]
+    'si-budget-flavour':['Monthly share','~£4.33',4.33],
+    'si-budget-pantry':['One-off setup','£20.00',20,true]
   };
   var mode='weekly',weeklyKey='';
   function safeRead(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){return {};}}
@@ -34,7 +35,7 @@
     host.parentNode.insertBefore(wrap,host);
     wrap.addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)setMode(b.dataset.view);});
     var note=document.createElement('div');note.id='forgeShopNote';note.style.cssText='font-size:10px;color:var(--grey);line-height:1.5;margin:0 0 10px;';
-    note.textContent='Dinner-first plan: 5 chicken dinners and 2 beef dinners each week. Buy chilled items weekly; stock up on frozen and cupboard goods only when needed.';
+    note.textContent='Dinner-first plan: 5 chicken dinners and 2 beef dinners each week. The £20 new-home spice cupboard is a one-off setup cost, not a recurring weekly shop.';
     wrap.parentNode.insertBefore(note,host);
     var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;';
     spend.innerHTML='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopSpendLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Checked this week</div><div id="forgeShopSpendValue" style="font-size:19px;font-weight:800;color:var(--white)">£0.00</div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopBudgetLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Weekly allowance</div><div id="forgeShopBudgetValue" style="font-size:19px;font-weight:800;color:var(--accent-text)">£35.00</div></div>';
@@ -52,7 +53,7 @@
     document.getElementById('forgeShopSpendLabel').textContent=mode==='weekly'?'Checked this week':'Checked basket value';
     document.getElementById('forgeShopBudgetLabel').textContent=mode==='weekly'?'Weekly allowance':'Monthly ceiling';
     document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?34.62:MONTHLY_BUDGET);
-    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide to dinner portions. Frozen and cupboard items are stock-ups, not automatic weekly repurchases. Chilled beef and fresh produce are bought weekly; check dates and freeze beef portions before use-by if needed.':'Full 30-day estimate for seven dinners per week plus optional breakfast basics. Protein powder is excluded because it has already been ordered.';
+    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide to dinner portions. Frozen and cupboard items are stock-ups, not automatic weekly repurchases. Chilled beef and fresh produce are bought weekly; check dates and freeze beef portions before use-by if needed.':'Full 30-day estimate for seven dinners per week, optional breakfast basics and the one-off £20 pantry setup. Protein powder and your existing 2kg cream of rice are excluded because you already have them.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
       if(!qty||!meta)return;
@@ -66,7 +67,7 @@
     rows().forEach(function(row){var b=row.querySelector('.shop-chk');if(!b)return;var done=!!d[row.id];b.classList.toggle('done',done);row.classList.toggle('done-item',done);});
   }
   function checkedSpend(){
-    return rows().reduce(function(sum,row){var b=row.querySelector('.shop-chk'),m=ITEMS[row.id];return sum+(b&&b.classList.contains('done')&&m?m[2]*(mode==='weekly'?7/30:1):0);},0);
+    return rows().reduce(function(sum,row){var b=row.querySelector('.shop-chk'),m=ITEMS[row.id];return sum+(b&&b.classList.contains('done')&&m&&!(mode==='weekly'&&m[3])?m[2]*(mode==='weekly'?7/30:1):0);},0);
   }
   function render(){
     var liveWeek=mondayKey();if(liveWeek!==weeklyKey){weeklyKey=liveWeek;restoreVisible();}
