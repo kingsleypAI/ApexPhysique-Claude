@@ -1,0 +1,53 @@
+/* FORGE home dashboard v1 — clear hierarchy and intentional mobile layout. */
+#tab-schedule{max-width:760px!important;margin:0 auto!important;padding:20px 16px 104px!important}
+.forge-home-header{padding:8px 2px 20px}
+.forge-home-kicker,.forge-home-card-kicker{font-size:9px;font-weight:800;letter-spacing:.19em;color:#9da7af}
+.forge-home-heading{margin-top:7px;font:700 clamp(25px,7vw,34px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.055em;color:#f4f6f7}
+.forge-home-date{margin-top:6px;font-size:12px;color:#929ba3}
+.forge-home-section-heading{display:flex;align-items:center;gap:12px;margin:2px 2px 11px;font-size:9px;font-weight:800;letter-spacing:.17em;color:#aeb7be}
+.forge-home-section-line{height:1px;flex:1;background:#2b3339}
+#homeMiniCal{margin-bottom:12px!important}
+#homeMiniCal>div:nth-child(4){display:none!important}
+.forge-home-schedule-settings{margin:0 0 16px;border:1px solid #303940;border-radius:12px;background:#111619;overflow:hidden}
+.forge-home-schedule-settings summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;color:#e3e7ea;font-size:11px;font-weight:700}
+.forge-home-schedule-settings summary::-webkit-details-marker{display:none}
+.forge-home-settings-hint{color:#929ba3;font-size:10px;font-weight:500}
+.forge-home-schedule-settings[open] summary{border-bottom:1px solid #303940}
+.forge-home-schedule-settings>div{padding:10px 14px 13px!important}
+.forge-home-legacy-meal-timeline{display:none!important}
+.forge-home-nutrition-card,.forge-home-weekly-card,.forge-home-trackers .home-track-card{
+ background:linear-gradient(145deg,#191f23,#12171a)!important;border:1px solid #303940!important;
+ border-radius:16px!important;box-shadow:0 9px 24px rgba(0,0,0,.16)!important
+}
+.forge-home-nutrition-card{padding:15px;margin:0 0 12px}
+.forge-home-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.forge-home-card-title{margin-top:4px;font:700 17px/1.15 'Space Grotesk',sans-serif;letter-spacing:-.025em;color:#f1f3f5}
+.forge-home-text-action{border:0;background:transparent;color:#cbd2d8;font-size:9px;font-weight:800;letter-spacing:.08em;cursor:pointer;padding:8px 0}
+.forge-home-target-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.forge-home-target{display:flex;flex-direction:column;gap:5px;padding:13px;border-radius:12px;background:#20272c;border:1px solid #353f46}
+.forge-home-target span{font-size:8px;letter-spacing:.14em;font-weight:800;color:#9ca7af}
+.forge-home-target strong{font:700 clamp(19px,5vw,24px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#f3f5f6}
+.forge-home-target small{font-size:10px;color:#a3adb5}
+.forge-home-note{margin:11px 1px 0;font-size:10px;line-height:1.5;color:#929da5}
+.forge-home-weekly-card{padding:15px;margin:0 0 12px}
+.forge-home-weekly-card .forge-home-card-head{margin-bottom:11px}
+.forge-home-weekly-card .home-split{margin:0!important;gap:5px!important}
+.forge-home-weekly-card .home-split-day{min-width:0!important;border-radius:9px!important;padding:9px 2px!important;background:#20272c!important;border:1px solid #353f46!important}
+.forge-home-weekly-card .home-split-day.rest{background:#141a1e!important;border-color:#30383e!important}
+.forge-home-weekly-card .home-split-d{font-size:9px!important;color:#9ca6ad!important}
+.forge-home-weekly-card .home-split-t{font-size:9px!important;color:#e2e6e9!important}
+.forge-home-trackers{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:0 0 16px!important}
+.forge-home-trackers .home-track-card{min-width:0;padding:13px!important;margin:0!important}
+.forge-home-trackers .home-track-big{font-size:23px!important}
+.forge-home-trackers .home-track-label{font-size:9px!important;letter-spacing:.08em}
+.forge-home-progress-heading{margin-top:8px}
+#homeMoreBtn{margin-top:8px!important;border-radius:12px!important}
+#homeMoreContent{margin-top:12px}
+#homeMiniCal,#homeMiniCal *{min-width:0}
+@media(max-width:420px){
+ #tab-schedule{padding:16px 12px 96px!important}
+ .forge-home-header{padding-bottom:17px}
+ .forge-home-target{padding:11px}
+ .forge-home-trackers{gap:8px!important}
+ .forge-home-trackers .home-track-card{padding:11px!important}
+}
