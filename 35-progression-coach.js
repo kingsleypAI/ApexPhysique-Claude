@@ -1,5 +1,6 @@
 /* FORGE exercise-level progression coach and offline status. */
 function forgeProgressionAdvice(reps,minReps,maxReps,weight){
+  if(reps===null||reps===''||typeof reps==='undefined')return {status:'unavailable',message:'Log your weight and completed reps to get a useful recommendation.'};
   reps=Number(reps);minReps=Number(minReps);maxReps=Number(maxReps);weight=Number(weight);
   if(!Number.isFinite(reps)||!Number.isFinite(minReps)||!Number.isFinite(maxReps)||!Number.isFinite(weight)||weight<=0||minReps<1||maxReps<minReps)return {status:'unavailable',message:'Log your weight and completed reps to get a useful recommendation.'};
   if(reps>maxReps)return {status:'increase',message:'You exceeded the target. Next session, try the smallest available weight increase (usually 1–2.5kg) and build reps back up within the range.'};
