@@ -78,7 +78,12 @@
  function toggle(id){
   var state=read(KEY),done=state[day()]||{},log=cal(),arr=log[day()]||[],m=MEALS.find(function(x){return x.id===id;});if(!m)return;
   if(done[id]){arr=arr.filter(function(e){return e.id!==done[id];});delete done[id];}
-  else{var eid='forge-meal-'+id+'-'+day();arr.push({id:eid,name:m.name,kcal:m.kcal,protein:m.protein,carbs:m.carbs,fats:m.fats,time:new Date().toTimeString().slice(0,5),source:'forge-meal-plan'});done[id]=eid;}
+  else{
+   if(id==='chickenDinner'||id==='beefDinner'){
+    ['chickenDinner','beefDinner'].forEach(function(other){if(done[other]){arr=arr.filter(function(e){return e.id!==done[other];});delete done[other];}});
+   }
+   var eid='forge-meal-'+id+'-'+day();arr.push({id:eid,name:m.name,kcal:m.kcal,protein:m.protein,carbs:m.carbs,fats:m.fats,time:new Date().toTimeString().slice(0,5),source:'forge-meal-plan'});done[id]=eid;
+  }
   log[day()]=arr;state[day()]=done;write(CAL,log);write(KEY,state);render();
  }
  function init(){
