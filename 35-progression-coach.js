@@ -4,7 +4,7 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
   reps=Number(reps);minReps=Number(minReps);maxReps=Number(maxReps);weight=Number(weight);
   if(!Number.isFinite(reps)||!Number.isFinite(minReps)||!Number.isFinite(maxReps)||!Number.isFinite(weight)||weight<=0||minReps<1||maxReps<minReps)return {status:'unavailable',message:'Log your weight and completed reps to get a useful recommendation.'};
   if(reps>maxReps)return {status:'increase',message:'You exceeded the target. Next session, try the smallest available weight increase (usually 1–2.5kg) and build reps back up within the range.'};
-  if(reps===maxReps)return {status:'increase',message:'You reached the top of the target range. If every working set was completed with good form, try the smallest available weight increase next session.'};
+  if(reps===maxReps)return {status:'increase',message:'You reached the top of the target range on your lowest-rep set. If every working set felt controlled, try the smallest available weight increase next session.'};
   if(reps>=minReps)return {status:'build-reps',message:'Keep the same weight next session and aim for one more rep while staying within the target range.'};
   return {status:'hold',message:'Keep the same weight for now. Build your reps into the target range with controlled technique before increasing.'};
 }
@@ -39,7 +39,7 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
     var nameEl=card.querySelector('.wname'),weightWrap=card.querySelector('.ex-weight-log'),row=card.querySelector('.ex-weight-input-row'),weightInput=card.querySelector('.ex-weight-input'),history=card.querySelector('.ex-weight-history');
     if(!nameEl||!weightWrap||!row||!weightInput||!history)return; // Cardio and bodyweight-only cards stay untouched.
     var name=nameEl.textContent.trim(),key=keyFor(name),target=targetFor(card),last=latestFor(name);
-    var repsField=makeField('Best-set reps','forge-reps-'+key,'e.g. '+target.min);
+    var repsField=makeField('Lowest-set reps','forge-reps-'+key,'e.g. '+target.min);
     repsField.classList.add('forge-reps-field-inline');
     row.appendChild(repsField);
     var panel=document.createElement('div');panel.className='forge-progression-panel';panel.id='forge-progression-'+key;
