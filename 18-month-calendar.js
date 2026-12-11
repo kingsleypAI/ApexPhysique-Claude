@@ -68,8 +68,8 @@ function buildMonthCalendar(){
     // Check if session was done (any exercises ticked that day)
     var doneThatDay = doneRaw[dateStr] ? Object.values(doneRaw[dateStr]).filter(Boolean).length : 0;
     var sessionDone = doneThatDay > 0 || !!manualSessions[dateStr]; // Any logged exercise or manual session marks training activity
-    var canToggle = !isFuture && dayType!=='rest' && (!doneThatDay || !!manualSessions[dateStr]);
-    var click = canToggle ? ' onclick="forgeToggleCalendarDate(\\''+dateStr+'\\')"' : ' disabled';
+    var canToggle = !isFuture && dayType!=='rest' && !doneThatDay;
+    var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+dateStr+'\')"' : ' disabled';
 
     var opacity = isFuture ? '0.25' : '1';
     var bg = sessionDone
