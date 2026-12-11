@@ -74,9 +74,9 @@ function buildHomeWeeklyStrip(){
     var trained = dayDone > 0;
     var isRest = dtype === 'rest';
 
-    var bg = trained ? col : (isToday ? 'rgba(139,92,246,0.22)' : 'var(--surface)');
+    var bg = trained ? col : (isToday ? 'rgba(190,200,208,0.12)' : 'var(--surface)');
     var border = isToday ? '2px solid var(--accent)' : '1px solid var(--border)';
-    var glow = isToday ? 'box-shadow:0 0 0 2px rgba(139,92,246,0.35);' : '';
+    var glow = isToday ? 'box-shadow:0 0 0 2px rgba(190,200,208,0.20);' : '';
     var numCol = trained ? '#fff' : (isToday ? 'var(--accent)' : (isFuture ? 'var(--grey)' : 'var(--mid)'));
     var op = isFuture ? '0.4' : '1';
 
@@ -173,9 +173,9 @@ function buildHomeMiniCal(){
     var trained= dayDone > 0;
     var isRest = dtype==='rest';
 
-    var bg     = trained ? col : (isToday ? 'rgba(139,92,246,0.22)' : 'var(--surface)');
+    var bg     = trained ? col : (isToday ? 'rgba(190,200,208,0.12)' : 'var(--surface)');
     var border = isToday ? '2px solid var(--accent)' : '1px solid var(--border)';
-    var glow   = isToday ? 'box-shadow:0 0 0 2px rgba(139,92,246,0.35);' : '';
+    var glow   = isToday ? 'box-shadow:0 0 0 2px rgba(190,200,208,0.20);' : '';
     var numCol = trained ? '#fff' : (isToday ? 'var(--accent)' : (fut ? 'var(--grey)' : 'var(--mid)'));
     var op     = fut ? '0.3' : '1';
 
