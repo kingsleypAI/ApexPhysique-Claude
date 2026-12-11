@@ -55,6 +55,7 @@ function buildHomeWeeklyStrip(){
   monday.setDate(now.getDate() + mondayOffset);
 
   var allDone = typeof getAllDoneData==='function' ? getAllDoneData() : {};
+  var manualSessions = forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
   var DAY_T   = {0:'legs',1:'push',2:'pull',3:'legs',4:'rest',5:'push',6:'pull'};
   var DAY_COL = {push:'var(--accent)',pull:'#aaaaaa',legs:'#777777',rest:'transparent'};
   var DAY_LETTERS = ['M','T','W','T','F','S','S'];
@@ -71,7 +72,7 @@ function buildHomeWeeklyStrip(){
     var dayDone = allDone[ds] ? Object.values(allDone[ds]).filter(Boolean).length : 0;
     var isToday = (dt.toDateString() === now.toDateString());
     var isFuture = dt > now && !isToday;
-    var trained = dayDone > 0;
+    var trained = dayDone > 0 || !!manualSessions[ds];
     var isRest = dtype === 'rest';
 
     var bg = trained ? col : (isToday ? 'rgba(190,200,208,0.12)' : 'var(--surface)');
