@@ -4,7 +4,7 @@ function updateHomeStats(){
   var totalSessions = 0;
   var manualSessions=forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
   var streak = 0;
-  var dates = Object.keys(doneRaw).sort().reverse();
+  var dates = Array.from(new Set(Object.keys(doneRaw).concat(Object.keys(manualSessions)))).sort().reverse();
   var today = forgeLocalDateKey(new Date());
 
   dates.forEach(function(date){
