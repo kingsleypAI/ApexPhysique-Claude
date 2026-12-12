@@ -6,7 +6,6 @@
   {id:'program',label:'Workouts',icon:'▤'},
   {id:'nutrition',label:'Nutrition',icon:'◉'},
   {id:'shopping',label:'Shopping',icon:'🛒'},
-  {id:'tracker',label:'Progress',icon:'↗'},
   {id:'more',label:'More',icon:'•••'}
  ];
  var secondary=['recipes','timer','tracking','calories','next','deload','strava'];
