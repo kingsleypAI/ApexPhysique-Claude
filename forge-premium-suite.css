@@ -175,3 +175,11 @@ body{font-family:'DM Sans',sans-serif!important}
 .recipe-nutrition-detail p{font-size:9px;line-height:1.5;color:var(--mid);margin:9px 0 5px}
 .recipe-nutrition-detail small{display:block;font-size:8px;line-height:1.5;color:var(--grey)}
 @media(max-width:360px){.recipe-photo{width:82px;height:82px;flex-basis:82px}.recipe-full-macros{grid-template-columns:repeat(4,minmax(0,1fr))}.recipe-full-macros b{font-size:11px}}
+
+
+/* Recipe photos: full-width banner above the recipe title, never squeezed beside the emoji. */
+.recipe-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;}
+.recipe-head .recipe-photo{display:block;box-sizing:border-box;width:100%;height:clamp(132px,42vw,180px);flex:0 0 100%;max-width:100%;object-fit:cover;object-position:center;border-radius:9px;border:1px solid var(--border2);background:var(--surface);}
+.recipe-head .recipe-icon{flex:0 0 30px;min-width:30px;text-align:center;line-height:1.2;}
+.recipe-head>div:last-child{flex:1 1 0;min-width:0;}
+@media(max-width:360px){.recipe-head .recipe-photo{height:132px;}}
