@@ -44,3 +44,5 @@ test('home dashboard snapshot is driven by the same food log and meal state', ()
   assert.match(nutrition, /MEALS\.filter\(function\(m\)\{return !!done\[m\.id\];\}\)/);
   assert.match(nutrition, /insertAdjacentElement\('afterend',card\)/);
 });
+
+test('daily nutrition tracker totals and displays all four macros from food-log entries',()=>{const js=read('34-smart-nutrition.js');assert.match(js,/t\.carbs\+=Number\(e\.carbs/);assert.match(js,/t\.fat\+=Number\(e\.fats/);assert.match(js,/forgeNutCarbs/);assert.match(js,/forgeNutFat/);assert.match(js,/forgeHomeCarbs/);assert.match(js,/forgeHomeFat/);});
