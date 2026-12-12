@@ -14,7 +14,7 @@ test('new graphite visual layer loads after the existing theme', () => {
   const oldAt = index.indexOf('forge-redesign.css');
   const newAt = index.indexOf('forge-visual-refresh.css');
   assert.ok(oldAt >= 0 && newAt > oldAt);
-  assert.match(worker, /forge-static-v49/);
+  assert.match(worker, /forge-static-v50/);
   assert.ok(worker.includes('./forge-visual-refresh.css'));
 });
 
