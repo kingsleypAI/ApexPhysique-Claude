@@ -22,6 +22,6 @@ test('special dinner collection is separate from budget recipes and contains fou
 });
 
 test('service worker cache advances for the new Recipes content',()=>{
-  assert.match(worker,/forge-static-v51/);
+  assert.match(worker,/forge-static-v52/);
   assert.match(worker,/\.\/index\.html/);
 });
