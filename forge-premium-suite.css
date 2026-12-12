@@ -92,3 +92,15 @@ body{font-family:'DM Sans',sans-serif!important}
 #homeMiniCal #weeklyRestDayApply{padding:6px 8px!important;font-size:9px!important}
 #homeMiniCal #weeklyRestDayStatus{margin-top:4px!important;font-size:8px!important}
 @media(max-width:420px){#homeMiniCal>div[onclick="goToTodayWorkout()"]{min-height:54px!important}#homeMiniCalGrid{padding:5px 7px 4px!important}#homeMiniCalGrid button{min-height:29px!important}#homeMiniCal>div[style*="padding:0 12px 12px"]{padding-left:7px!important;padding-right:7px!important}}
+
+/* Eight-week strength block and clearly marked accessory supersets. */
+.topbar-nav-spacer{width:44px;height:1px;flex:0 0 44px}
+.forge-strength-plan{margin:0 0 14px;padding:14px;border:1px solid #354049;border-radius:15px;background:linear-gradient(145deg,#1b2228,#11171b);box-shadow:0 8px 22px rgba(0,0,0,.16)}
+.forge-strength-kicker{margin-bottom:10px;font-size:9px;font-weight:800;letter-spacing:.16em;color:#d4dbe0}
+.forge-strength-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.forge-strength-grid>div{min-width:0;padding:9px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(210,220,228,.09)}
+.forge-strength-grid strong{display:block;margin-bottom:4px;font-size:8px;letter-spacing:.1em;color:#dce2e7}
+.forge-strength-grid span{display:block;font-size:10px;line-height:1.5;color:#aeb8bf}
+.forge-superset-tag{display:inline-flex;align-items:center;flex:0 0 auto;margin-left:5px;padding:3px 6px;border:1px solid rgba(210,220,228,.22);border-radius:5px;background:rgba(210,220,228,.08);color:#dce2e7;font-size:8px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+#tab-program .wcard[data-superset] .whead{border-left:2px solid rgba(210,220,228,.5)}
+@media(max-width:420px){.forge-strength-plan{padding:11px}.forge-strength-grid{gap:7px}.forge-strength-grid>div{padding:8px}.forge-strength-grid span{font-size:9px}.forge-superset-tag{font-size:7px;padding:2px 4px;margin-left:3px}}
