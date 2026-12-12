@@ -11,9 +11,9 @@ const serviceWorker = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const sandbox = {};
 vm.runInNewContext(coach, sandbox);
 
-test('progression coach only recommends a load increase at or above the top of the rep range', () => {
-  assert.equal(sandbox.forgeProgressionAdvice(8, 6, 8, 40).status, 'increase');
-  assert.equal(sandbox.forgeProgressionAdvice(10, 6, 8, 40).status, 'increase');
+test('progression coach waits for every working set to reach the top of the range before advising a load increase', () => {
+  assert.equal(sandbox.forgeProgressionAdvice(8, 6, 8, 40).status, 'repeat-top');
+  assert.equal(sandbox.forgeProgressionAdvice(10, 6, 8, 40).status, 'repeat-top');
   assert.equal(sandbox.forgeProgressionAdvice(7, 6, 8, 40).status, 'build-reps');
   assert.equal(sandbox.forgeProgressionAdvice(5, 6, 8, 40).status, 'hold');
 });
@@ -28,7 +28,7 @@ test('coach adds one exercise-level reps field only to existing strength weight 
   assert.match(coach, /querySelector\('\.ex-weight-log'\)/);
   assert.match(coach, /Cardio and bodyweight-only cards stay untouched/);
   assert.match(coach, /forge_exercise_reps_v1/);
-  assert.match(coach, /Target reps/);
+  assert.match(coach, /Best-set reps/);
   assert.match(index, /35-progression-coach\.js/);
 });
 
