@@ -18,7 +18,7 @@ test('special dinner collection is separate from budget recipes and contains fou
   assert.match(section,/Helen Upshall/);
   assert.match(section,/Tom Kerridge/);
   assert.match(section,/Good Food team/);
-  assert.match(section,/not included in your weekly Aldi shopping totals/);
+  assert.match(section,/aren't included in your weekly Aldi shopping totals/);
 });
 
 test('service worker cache advances for the new Recipes content',()=>{
