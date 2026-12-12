@@ -4,7 +4,7 @@
   window.forgeRefreshHomeNutritionTargets=function(){
     var t=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;
     var kcal=document.getElementById('forgeHomeTargetCalories'),protein=document.getElementById('forgeHomeTargetProtein');
-    if(kcal)kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'1,700–1,900';
+    if(kcal)kcal.textContent=t?t.calories.toLocaleString('en-GB'):'1,700–1,900';
     if(protein)protein.textContent=t?t.protein+'g':'180g';
   };
   function initForgeHomeDashboard(){
