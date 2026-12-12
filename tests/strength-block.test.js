@@ -46,6 +46,6 @@ test('Zone 2 guidance specifies stationary bike and protects leg-day recovery',(
 
 test('strength block script is loaded and cached offline',()=>{
   assert.match(html,/40-strength-block\.js/);
-  assert.match(worker,/forge-static-v49/);
+  assert.match(worker,/forge-static-v50/);
   assert.match(worker,/\.\/40-strength-block\.js/);
 });
