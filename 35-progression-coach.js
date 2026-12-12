@@ -3,8 +3,7 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
   if(reps===null||reps===''||typeof reps==='undefined')return {status:'unavailable',message:'Log your weight and completed reps to get a useful recommendation.'};
   reps=Number(reps);minReps=Number(minReps);maxReps=Number(maxReps);weight=Number(weight);
   if(!Number.isFinite(reps)||!Number.isFinite(minReps)||!Number.isFinite(maxReps)||!Number.isFinite(weight)||weight<=0||minReps<1||maxReps<minReps)return {status:'unavailable',message:'Log your weight and completed reps to get a useful recommendation.'};
-  if(reps>maxReps)return {status:'increase',message:'You exceeded the target. Next session, try the smallest available weight increase (usually 1–2.5kg) and build reps back up within the range.'};
-  if(reps===maxReps)return {status:'increase',message:'You reached the top of the target range on your lowest-rep set. If every working set felt controlled, try the smallest available weight increase next session.'};
+  if(reps>=maxReps)return {status:'repeat-top',message:'You reached the top of the range on your recorded set. Keep this load until every working set reaches the top of the range with clean technique; then add the smallest available increment.'};
   if(reps>=minReps)return {status:'build-reps',message:'Keep the same weight next session and aim for one more rep while staying within the target range.'};
   return {status:'hold',message:'Keep the same weight for now. Build your reps into the target range with controlled technique before increasing.'};
 }
@@ -18,7 +17,8 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
   function keyFor(name){return String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');}
   function getRepLog(){return safeJSON(localStorage.getItem(REP_KEY)||'{}',{});}
   function targetFor(card){
-    var meta=card&&card.querySelector('.wmeta'),match=meta&&meta.textContent.match(/(?:\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i);
+    var meta=card&&card.querySelector('.wmeta'),text=meta&&meta.textContent,match=text&&text.match(/(?:\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i);
+    if(text&&/\d+\s*(?:m|sec|s)\b/i.test(text))return null;
     return match?{min:Number(match[1]),max:Number(match[2])}:{min:6,max:8};
   }
   function latestFor(name){
@@ -39,7 +39,8 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
     var nameEl=card.querySelector('.wname'),weightWrap=card.querySelector('.ex-weight-log'),row=card.querySelector('.ex-weight-input-row'),weightInput=card.querySelector('.ex-weight-input'),history=card.querySelector('.ex-weight-history');
     if(!nameEl||!weightWrap||!row||!weightInput||!history)return; // Cardio and bodyweight-only cards stay untouched.
     var name=nameEl.textContent.trim(),key=keyFor(name),target=targetFor(card),last=latestFor(name);
-    var repsField=makeField('Target reps','forge-reps-'+key,'e.g. '+target.min);
+    if(!target)return; // Distance- and hold-based lifts are not rep-range progressions.
+    var repsField=makeField('Best-set reps','forge-reps-'+key,'e.g. '+target.min);
     repsField.classList.add('forge-reps-field-inline');
     if(last){if(!weightInput.value)weightInput.value=String(last.weight);if(last.reps!==null)repsField.querySelector('input').value=String(last.reps);}
     row.appendChild(repsField);
@@ -51,7 +52,7 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
   }
   function renderCard(card){
     var nameEl=card.querySelector('.wname'),name=nameEl&&nameEl.textContent.trim();if(!name)return;
-    var target=targetFor(card),last=latestFor(name),panel=card.querySelector('.forge-progression-panel');if(!panel)return;
+    var target=targetFor(card),last=latestFor(name),panel=card.querySelector('.forge-progression-panel');if(!panel||!target)return;
     var copy=panel.querySelector('.forge-progression-copy'),previous=panel.querySelector('.forge-progression-last');
     if(!last){copy.textContent='Log today’s weight and best-set reps. FORGE will use that entry as your starting point.';previous.textContent='No previous session logged yet.';return;}
     if(last.reps===null){copy.textContent='Previous weight is saved. Add your completed reps today so future recommendations are based on performance, not guesswork.';previous.textContent='Last logged: '+last.weight+'kg · '+last.date+' · reps not recorded';return;}
