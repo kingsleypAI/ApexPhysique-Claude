@@ -83,7 +83,7 @@ function buildHomeWeeklyStrip(){
     var canToggle = !isFuture && !isRest && (!dayDone || !!manualSessions[ds]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<button type="button"'+click+' aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:6px 2px;text-align:center;background:'+bg
+    out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:6px 2px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:48px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:9px;font-weight:700;color:var(--grey);margin-bottom:2px;">'+DAY_LETTERS[i]+'</div>'
@@ -185,7 +185,7 @@ function buildHomeMiniCal(){
     var canToggle = !fut && !isRest && (!dayDone || !!manualSessions[ds]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<button type="button"'+click+' aria-label="'+d+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
+    out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+d+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:36px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:11px;font-weight:700;color:'+numCol+';">'+d+'</div>'
