@@ -161,3 +161,17 @@ body{font-family:'DM Sans',sans-serif!important}
 .recipe-collection-panel[hidden]{display:none!important}
 .recipe-collection-panel>.divider:first-child{margin-top:2px}
 @media(max-width:360px){.recipe-collection-tab{padding:9px 8px}.recipe-collection-tab span{font-size:9px}.recipe-collection-tab small{font-size:8px}}
+
+/* Recipe photography and complete per-serving macro panel */
+.recipe-head{align-items:center}
+.recipe-photo{width:104px;height:92px;flex:0 0 104px;object-fit:cover;border-radius:9px;border:1px solid var(--border2);background:var(--surface)}
+.recipe-nutrition-detail{margin:0 0 13px;padding:11px;border:1px solid var(--border2);border-radius:10px;background:linear-gradient(145deg,#1c1e23,#151619)}
+.recipe-nutrition-heading{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--mid);margin-bottom:9px}
+.recipe-full-macros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.recipe-full-macros>div{min-width:0;padding:8px 4px;text-align:center;border:1px solid var(--border);border-radius:7px;background:rgba(255,255,255,.025)}
+.recipe-full-macros b,.recipe-full-macros span{display:block}
+.recipe-full-macros b{font-size:12px;color:var(--white);font-variant-numeric:tabular-nums}
+.recipe-full-macros span{font-size:8px;color:var(--grey);margin-top:3px}
+.recipe-nutrition-detail p{font-size:9px;line-height:1.5;color:var(--mid);margin:9px 0 5px}
+.recipe-nutrition-detail small{display:block;font-size:8px;line-height:1.5;color:var(--grey)}
+@media(max-width:360px){.recipe-photo{width:82px;height:82px;flex-basis:82px}.recipe-full-macros{grid-template-columns:repeat(4,minmax(0,1fr))}.recipe-full-macros b{font-size:11px}}
