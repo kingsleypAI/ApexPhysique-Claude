@@ -1,6 +1,12 @@
 /* FORGE home dashboard — structural presentation only.
    Keeps existing tracking IDs and workout/nutrition logic intact. */
 (function(){
+  window.forgeRefreshHomeNutritionTargets=function(){
+    var t=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;
+    var kcal=document.getElementById('forgeHomeTargetCalories'),protein=document.getElementById('forgeHomeTargetProtein');
+    if(kcal)kcal.textContent=t?t.calories.toLocaleString('en-GB'):'1,700–1,900';
+    if(protein)protein.textContent=t?t.protein+'g':'180g';
+  };
   function initForgeHomeDashboard(){
     var home=document.getElementById('tab-schedule');
     var hero=document.getElementById('homeMiniCal');
@@ -43,9 +49,10 @@
     var nutrition=document.createElement('section');
     nutrition.className='forge-home-nutrition-card';
     nutrition.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">NUTRITION</div><div class="forge-home-card-title">Daily targets</div></div><button type="button" class="forge-home-text-action" onclick="navTo(\'nutrition\',\'Cut Meal Plan\')">OPEN LOG <span aria-hidden="true">›</span></button></div>'
-      +'<div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong>1,700–1,900</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong>180g</strong><small>minimum / day</small></div></div>'
+      +'<div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">1,700–1,900</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">180g</strong><small>daily target</small></div></div>'
       +'<p class="forge-home-note">Log what you actually eat to track progress against these targets.</p>';
     hero.after(nutrition);
+    window.forgeRefreshHomeNutritionTargets();
 
     // Bring the existing live weekly split and water/cardio trackers out of the
     // secondary accordion so the dashboard shows useful actions without extra data copies.

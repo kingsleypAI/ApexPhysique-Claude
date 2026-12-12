@@ -12,7 +12,7 @@ const calendar = read('20-home-calendar.js');
 
 test('graphite visual layer loads after the legacy theme and is cached', () => {
   assert.ok(index.indexOf('forge-visual-refresh.css') > index.indexOf('forge-redesign.css'));
-  assert.match(worker, /forge-static-v47/);
+  assert.match(worker, /forge-static-v48/);
   assert.ok(worker.includes('./forge-visual-refresh.css'));
 });
 

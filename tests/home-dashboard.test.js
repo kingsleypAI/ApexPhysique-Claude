@@ -12,7 +12,7 @@ const worker = read('sw.js');
 test('home dashboard script and stylesheet are loaded and cached', () => {
   assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
   assert.match(index, /36-home-dashboard\.js/);
-  assert.match(worker, /forge-static-v47/);
+  assert.match(worker, /forge-static-v48/);
   assert.ok(worker.includes('./forge-home-dashboard.css'));
   assert.ok(worker.includes('./36-home-dashboard.js'));
 });
@@ -48,3 +48,5 @@ test('home calendar uses the tighter second-pass compact layout without removing
  assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
  assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
 });
+
+test('homepage nutrition targets can be refreshed from a saved personal profile',()=>{assert.match(dashboard,/forgeRefreshHomeNutritionTargets/);assert.match(dashboard,/forgeHomeTargetCalories/);assert.match(dashboard,/forgeHomeTargetProtein/);});
