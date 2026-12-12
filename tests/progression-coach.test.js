@@ -28,7 +28,7 @@ test('coach adds one exercise-level reps field only to existing strength weight 
   assert.match(coach, /querySelector\('\.ex-weight-log'\)/);
   assert.match(coach, /Cardio and bodyweight-only cards stay untouched/);
   assert.match(coach, /forge_exercise_reps_v1/);
-  assert.match(coach, /Lowest-set reps/);
+  assert.match(coach, /Target reps/);
   assert.match(index, /35-progression-coach\.js/);
 });
 
