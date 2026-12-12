@@ -68,3 +68,27 @@ body{font-family:'DM Sans',sans-serif!important}
 #forgeNutritionTracker button[data-meal]{min-height:42px;border-radius:9px!important}
 #forgeNutritionTracker #forgeNutWeek>div>div:first-child{border-radius:8px!important;background:#20272c!important}
 @media(max-width:420px){#tab-tracker{padding-left:12px!important;padding-right:12px!important}.forge-progress-stat{padding:11px}.forge-progress-stat-grid-3{gap:6px}.forge-progress-stat-grid-3 .forge-progress-stat{padding:10px 7px}.forge-progress-stat-grid-3 .forge-progress-stat strong{font-size:16px}.forge-progress-history-row{gap:7px;font-size:9px}}
+
+/* Second-pass home calendar reduction: preserve every action, remove excess height. */
+#homeMiniCal{margin-bottom:9px!important;border-radius:11px!important}
+#homeMiniCal>div[onclick="goToTodayWorkout()"]{min-height:58px!important;padding:7px 11px 6px!important}
+#homeMiniCal>div[onclick="goToTodayWorkout()"] #todayIcon{font-size:21px!important}
+#homeMiniCal>div[onclick="goToTodayWorkout()"] #todayName{font-size:13px!important;line-height:1.15!important}
+#homeMiniCal>div[onclick="goToTodayWorkout()"] #todaySub{font-size:9px!important;margin-top:2px!important}
+#homeMiniCal>div[onclick="goToTodayWorkout()"] #todayWeekBig{font-size:10px!important}
+#homeMiniCal>div[onclick="goToTodayWorkout()"] #todayPhaseBig{font-size:8px!important}
+#homeMiniCalGrid{padding:6px 9px 5px!important}
+#homeMiniCalGrid button{min-height:31px!important;padding:3px 1px!important;border-radius:6px!important}
+#homeMiniCalGrid button>div:first-child{font-size:8px!important;margin-bottom:0!important}
+#homeMiniCalGrid button>div:nth-child(2){font-size:11px!important;line-height:1.05!important}
+#homeMiniCalGrid button>div:last-child{width:4px!important;height:4px!important;margin-top:2px!important}
+#homeMiniCalGrid>div[style*="justify-content:space-between"]{margin-top:5px!important;padding-top:5px!important}
+#homeMiniCalGrid>div[style*="justify-content:space-between"]>div>div:first-child{font-size:13px!important}
+#homeMiniCalGrid>div[style*="text-align:center;margin-top"]{margin-top:5px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"]{padding:0 9px 7px!important;gap:6px!important}
+#homeMiniCal .home-log-btn,#homeMiniCal button[onclick="goToTodayWorkout()"]{min-height:35px!important;padding:7px 8px!important;font-size:10px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"] label{font-size:9px!important}
+#homeMiniCal #weeklyRestDaySelect{padding:6px!important;font-size:10px!important}
+#homeMiniCal #weeklyRestDayApply{padding:6px 8px!important;font-size:9px!important}
+#homeMiniCal #weeklyRestDayStatus{margin-top:4px!important;font-size:8px!important}
+@media(max-width:420px){#homeMiniCal>div[onclick="goToTodayWorkout()"]{min-height:54px!important}#homeMiniCalGrid{padding:5px 7px 4px!important}#homeMiniCalGrid button{min-height:29px!important}#homeMiniCal>div[style*="padding:0 12px 12px"]{padding-left:7px!important;padding-right:7px!important}}

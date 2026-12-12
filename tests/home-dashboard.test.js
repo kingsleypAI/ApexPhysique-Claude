@@ -12,7 +12,7 @@ const worker = read('sw.js');
 test('home dashboard script and stylesheet are loaded and cached', () => {
   assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
   assert.match(index, /36-home-dashboard\.js/);
-  assert.match(worker, /forge-static-v41/);
+  assert.match(worker, /forge-static-v42/);
   assert.ok(worker.includes('./forge-home-dashboard.css'));
   assert.ok(worker.includes('./36-home-dashboard.js'));
 });
@@ -36,6 +36,15 @@ test('home dashboard replaces stale timetable with explicit current nutrition ta
 test('home calendar is compact while preserving tappable date cells and full-month control',()=>{
  assert.match(theme,/#homeMiniCalGrid button\{min-height:38px!important/);
  assert.match(theme,/#homeMiniCalGrid\{padding:7px 10px 8px!important/);
+ assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
+ assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
+});
+
+test('home calendar uses the tighter second-pass compact layout without removing month access',()=>{
+ const styles=read('forge-premium-suite.css');
+ assert.match(styles,/#homeMiniCal>div\[onclick="goToTodayWorkout\(\)"\]\{min-height:58px!important/);
+ assert.match(styles,/#homeMiniCalGrid button\{min-height:31px!important/);
+ assert.match(styles,/#homeMiniCal #weeklyRestDaySelect/);
  assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
  assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
 });

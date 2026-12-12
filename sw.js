@@ -1,4 +1,4 @@
-const CACHE_NAME='forge-static-v41';
+const CACHE_NAME='forge-static-v42';
 const CORE=[
  './','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png',
  './app.css','./forge-redesign.css','./forge-visual-refresh.css','./forge-home-dashboard.css','./forge-premium-suite.css',
