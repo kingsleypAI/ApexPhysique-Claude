@@ -12,7 +12,7 @@ const worker = read('sw.js');
 test('home dashboard script and stylesheet are loaded and cached', () => {
   assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
   assert.match(index, /36-home-dashboard\.js/);
-  assert.match(worker, /forge-static-v45/);
+  assert.match(worker, /forge-static-v46/);
   assert.ok(worker.includes('./forge-home-dashboard.css'));
   assert.ok(worker.includes('./36-home-dashboard.js'));
 });
