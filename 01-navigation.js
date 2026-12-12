@@ -1,26 +1,24 @@
-function toggleNav(){
+var _forgeNavReturnFocus=null;
+function toggleNav(trigger){
   var b=document.getElementById('hamburgerBtn'),d=document.getElementById('navDrawer'),k=document.getElementById('navBackdrop');
-  if(!d||!b||!k)return;
-  if(d.classList.contains('open')){closeNav();}
-  else{
-    b.classList.add('open');d.classList.add('open');k.classList.add('open');
-    b.setAttribute('aria-expanded','true');
-    d.setAttribute('aria-hidden','false');
-    k.setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden';
-    var first=d.querySelector('.nav-item');
-    if(first)first.focus();
-  }
+  if(!d||!k)return;
+  if(d.classList.contains('open')){closeNav();return;}
+  _forgeNavReturnFocus=trigger||document.activeElement;
+  if(b){b.classList.add('open');b.setAttribute('aria-expanded','true');}
+  d.classList.add('open');k.classList.add('open');
+  d.setAttribute('aria-hidden','false');k.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  var first=d.querySelector('.nav-item');
+  if(first)first.focus();
 }
 function closeNav(){
-  ['hamburgerBtn','navDrawer','navBackdrop'].forEach(function(id){
-    var e=document.getElementById(id);if(e)e.classList.remove('open');
-  });
   var b=document.getElementById('hamburgerBtn'),d=document.getElementById('navDrawer'),k=document.getElementById('navBackdrop');
-  if(b){b.setAttribute('aria-expanded','false');b.focus();}
-  if(d)d.setAttribute('aria-hidden','true');
-  if(k)k.setAttribute('aria-hidden','true');
+  if(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');}
+  if(d){d.classList.remove('open');d.setAttribute('aria-hidden','true');}
+  if(k){k.classList.remove('open');k.setAttribute('aria-hidden','true');}
   document.body.style.overflow='';
+  var target=_forgeNavReturnFocus;_forgeNavReturnFocus=null;
+  if(target&&typeof target.focus==='function')target.focus();
 }
 document.addEventListener('keydown',function(e){
   var d=document.getElementById('navDrawer');

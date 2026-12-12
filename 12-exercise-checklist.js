@@ -56,6 +56,21 @@ function toggleExDone(name){
   // there's nothing left to rest for and a 90-second buzz on the way out is just noise
   if(wasChecking){
     try{
+      // A marked superset is complete only after both A and B are checked.
+      // Do not start the rest timer between paired exercises.
+      var checkedTick=document.getElementById('tick-'+key);
+      var checkedCard=checkedTick&&checkedTick.closest('.wcard');
+      if(checkedCard&&checkedCard.dataset.superset){
+        var group=checkedCard.dataset.superset;
+        var pairCards=Array.prototype.slice.call(checkedCard.parentElement.querySelectorAll('.wcard[data-superset="'+group+'"]'));
+        var pairComplete=pairCards.length===2&&pairCards.every(function(card){
+          var tick=card.querySelector('.ex-tick');return tick&&tick.classList.contains('done');
+        });
+        if(!pairComplete){
+          if(typeof showToast==='function')showToast('Move straight to the other superset exercise, then rest.',2500);
+          return;
+        }
+      }
       var todayType = typeof getTodayWorkout==='function' ? getTodayWorkout() : null;
       var todayContainer = todayType ? document.getElementById(todayType) : null;
       var visibleTicks = todayContainer ? Array.prototype.slice.call(todayContainer.querySelectorAll('.wcard')).filter(function(card){
