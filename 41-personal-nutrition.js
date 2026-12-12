@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-var KEY='forge_nutrition_profile_v1',joinParam=new URLSearchParams(location.search).get('forge')==='join',invite=false,profile=null;
+var KEY='forge_nutrition_profile_v1',joinParam=new URLSearchParams(location.search).get('forge')==='join',invite=joinParam,profile=null;
 var ACTIVITY={sedentary:1.2,light:1.375,moderate:1.55,high:1.725};
 function read(){try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}}
 function save(p){try{localStorage.setItem(KEY,JSON.stringify(p));profile=p;return true;}catch(e){return false;}}

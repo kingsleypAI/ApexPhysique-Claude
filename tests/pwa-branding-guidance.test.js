@@ -18,7 +18,7 @@ test('PWA manifest declares raster, vector and maskable FORGE icons', () => {
 });
 
 test('service worker cache advances when app assets change', () => {
-  assert.match(serviceWorker, /const CACHE_NAME='forge-static-v45'/);
+  assert.match(serviceWorker, /const CACHE_NAME='forge-static-v46'/);
   for (const asset of ['./manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png']) {
     assert.ok(serviceWorker.includes(asset), 'missing cached asset ' + asset);
   }
