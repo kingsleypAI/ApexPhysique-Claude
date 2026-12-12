@@ -35,7 +35,7 @@ function inviteMode(){
  ['forgeLegacyHomeMealPlan','forgeHomeNutritionSnapshot'].forEach(id=>{var el=document.getElementById(id);if(el)el.hidden=true;});
  var dinner=document.getElementById('forgeNutMeals');if(dinner){dinner.hidden=true;if(dinner.previousElementSibling)dinner.previousElementSibling.hidden=true;}
 }
-function init(){if(!invite)return;ensure();inviteMode();profile=read();if(profile)renderOutput();else{var form=document.getElementById('forgeProfileForm');if(form)form.scrollIntoView({behavior:'smooth',block:'start'});}}
+function init(){if(!invite)return;ensure();inviteMode();if(typeof window.navTo==='function')window.navTo('nutrition','Nutrition');profile=read();if(profile)renderOutput();else{var form=document.getElementById('forgeProfileForm');if(form)form.scrollIntoView({behavior:'smooth',block:'start'});}}
 window.forgeGetNutritionTargets=()=>profile?calculate(profile):null;
 window.forgeGetNutritionProfile=()=>profile?JSON.parse(JSON.stringify(profile)):null;
 if(invite){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();}
