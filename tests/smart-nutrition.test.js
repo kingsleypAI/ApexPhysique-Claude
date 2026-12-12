@@ -27,7 +27,7 @@ test('nutrition shortcuts write to the existing food-log key and preserve unrela
 test('calorie and protein progress targets use the agreed cut targets', () => {
   assert.match(main, /const CAL_TARGET = 1800;/);
   assert.match(main, /const CAL_TARGET_REST = 1800;/);
-  assert.match(main, /setMacro\('calProteinEaten', totalProtein, 180,/);
+  assert.match(main, /setMacro\('calProteinEaten', totalProtein, forgeTargets \? forgeTargets\.protein : 180,/);
 });
 
 test('smart nutrition script is loaded and included in the service-worker cache', () => {
