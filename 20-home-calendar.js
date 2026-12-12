@@ -56,7 +56,6 @@ function buildHomeWeeklyStrip(){
 
   var allDone = typeof getAllDoneData==='function' ? getAllDoneData() : {};
   var manualSessions=forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
-  var manualSessions = forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
   var DAY_T   = {0:'legs',1:'push',2:'pull',3:'legs',4:'rest',5:'push',6:'pull'};
   var DAY_COL = {push:'var(--accent)',pull:'#aaaaaa',legs:'#777777',rest:'transparent'};
   var DAY_LETTERS = ['M','T','W','T','F','S','S'];
@@ -81,15 +80,17 @@ function buildHomeWeeklyStrip(){
     var glow = isToday ? 'box-shadow:0 0 0 2px rgba(190,200,208,0.20);' : '';
     var numCol = trained ? '#fff' : (isToday ? 'var(--accent)' : (isFuture ? 'var(--grey)' : 'var(--mid)'));
     var op = isFuture ? '0.4' : '1';
+    var canToggle = !isFuture && !isRest && !dayDone;
+    var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<div style="border-radius:8px;padding:6px 2px;text-align:center;background:'+bg
+    out += '<button type="button"'+click+' aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:6px 2px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:48px;display:flex;flex-direction:column;'
-      +'align-items:center;justify-content:center;'+glow+'">'
+      +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:9px;font-weight:700;color:var(--grey);margin-bottom:2px;">'+DAY_LETTERS[i]+'</div>'
       +'<div style="font-size:13px;font-weight:700;color:'+numCol+';">'+dt.getDate()+'</div>'
       +(!isRest ? '<div style="width:5px;height:5px;border-radius:50%;background:'
         +(trained?'rgba(255,255,255,0.6)':col)+';margin-top:3px;"></div>' : '<div style="width:5px;height:5px;margin-top:3px;"></div>')
-      +'</div>';
+      +'</button>';
   }
   out += '</div>';
 
@@ -100,7 +101,7 @@ function buildHomeWeeklyStrip(){
   for(var i2=0;i2<7;i2++){
     var dt2 = new Date(monday); dt2.setDate(monday.getDate()+i2);
     var ds2 = dt2.getFullYear()+'-'+String(dt2.getMonth()+1).padStart(2,'0')+'-'+String(dt2.getDate()).padStart(2,'0');
-    if(allDone[ds2] && Object.values(allDone[ds2]).some(Boolean)) totalThisWeek++;
+    if((allDone[ds2] && Object.values(allDone[ds2]).some(Boolean)) || manualSessions[ds2]) totalThisWeek++;
   }
 
   out += '<div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">'
@@ -146,6 +147,7 @@ function buildHomeMiniCal(){
   var daysInMonth = new Date(year, month+1, 0).getDate();
   var startOffset = (firstDay === 0) ? 6 : firstDay - 1;
   var allDone = typeof getAllDoneData==='function' ? getAllDoneData() : {};
+  var manualSessions=forgeSafeJSON(localStorage.getItem('forge_manual_sessions_v1')||'{}',{});
   var DAY_T   = {0:'legs',1:'push',2:'pull',3:'legs',4:'rest',5:'push',6:'pull'};
   var DAY_COL = {push:'var(--accent)',pull:'#aaaaaa',legs:'#777777',rest:'transparent'};
 
@@ -172,7 +174,7 @@ function buildHomeMiniCal(){
     var dayDone= allDone[ds] ? Object.values(allDone[ds]).filter(Boolean).length : 0;
     var isToday= (d===now.getDate()&&month===now.getMonth()&&year===now.getFullYear());
     var fut    = dt > new Date(now.getFullYear(),now.getMonth(),now.getDate());
-    var trained= dayDone > 0;
+    var trained= dayDone > 0 || !!manualSessions[ds];
     var isRest = dtype==='rest';
 
     var bg     = trained ? col : (isToday ? 'rgba(190,200,208,0.12)' : 'var(--surface)');
@@ -180,14 +182,16 @@ function buildHomeMiniCal(){
     var glow   = isToday ? 'box-shadow:0 0 0 2px rgba(190,200,208,0.20);' : '';
     var numCol = trained ? '#fff' : (isToday ? 'var(--accent)' : (fut ? 'var(--grey)' : 'var(--mid)'));
     var op     = fut ? '0.3' : '1';
+    var canToggle = !fut && !isRest && !dayDone;
+    var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<div style="border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
+    out += '<button type="button"'+click+' aria-label="'+d+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:36px;display:flex;flex-direction:column;'
-      +'align-items:center;justify-content:center;'+glow+'">'
+      +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:11px;font-weight:700;color:'+numCol+';">'+d+'</div>'
       +(!isRest ? '<div style="width:5px;height:5px;border-radius:50%;background:'
         +(trained?'rgba(255,255,255,0.5)':col)+';margin-top:1px;"></div>' : '')
-      +'</div>';
+      +'</button>';
   }
   out += '</div>';
 
@@ -195,7 +199,7 @@ function buildHomeMiniCal(){
   var totalThisMonth=0;
   for(var dd=1;dd<=daysInMonth;dd++){
     var dds=year+'-'+String(month+1).padStart(2,'0')+'-'+String(dd).padStart(2,'0');
-    if(allDone[dds]&&Object.values(allDone[dds]).some(Boolean)) totalThisMonth++;
+    if((allDone[dds]&&Object.values(allDone[dds]).some(Boolean)) || manualSessions[dds]) totalThisMonth++;
   }
 
   out += '<div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">'
