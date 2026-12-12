@@ -11,12 +11,15 @@ const nav=read('01-navigation.js');
 const shell=read('38-forge-app-shell.js');
 const worker=read('sw.js');
 
-test('top hamburger is removed while More still opens the secondary-section drawer',()=>{
+test('legacy drawer is removed and More opens its own working tools hub',()=>{
   assert.doesNotMatch(html,/id="hamburgerBtn"/);
-  assert.match(html,/id="navDrawer"/);
-  assert.match(shell,/toggleNav\(b\)/);
-  assert.match(nav,/function toggleNav\(trigger\)/);
-  assert.match(nav,/if\(!d\|\|!k\)return/);
+  assert.doesNotMatch(html,/id="navDrawer"/);
+  assert.match(shell,/id:'shopping'/);
+  assert.match(shell,/id:'more'/);
+  assert.match(shell,/more\.id='tab-more'/);
+  assert.match(shell,/data-more-action="export"/);
+  assert.match(shell,/data-more-action="import"/);
+  assert.match(shell,/window\.navTo\(b\.dataset\.target/);
 });
 
 test('accessory pairs are explicit and main compound lifts are not paired',()=>{
@@ -43,6 +46,6 @@ test('Zone 2 guidance specifies stationary bike and protects leg-day recovery',(
 
 test('strength block script is loaded and cached offline',()=>{
   assert.match(html,/40-strength-block\.js/);
-  assert.match(worker,/forge-static-v44/);
+  assert.match(worker,/forge-static-v45/);
   assert.match(worker,/\.\/40-strength-block\.js/);
 });

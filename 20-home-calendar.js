@@ -83,13 +83,13 @@ function buildHomeWeeklyStrip(){
     var canToggle = !isFuture && !isRest && (!dayDone || !!manualSessions[ds]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:6px 2px;text-align:center;background:'+bg
-      +';border:'+border+';opacity:'+op+';min-height:48px;display:flex;flex-direction:column;'
+    out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
+      +';border:'+border+';opacity:'+op+';min-height:31px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
-      +'<div style="font-size:9px;font-weight:700;color:var(--grey);margin-bottom:2px;">'+DAY_LETTERS[i]+'</div>'
-      +'<div style="font-size:13px;font-weight:700;color:'+numCol+';">'+dt.getDate()+'</div>'
-      +(!isRest ? '<div style="width:5px;height:5px;border-radius:50%;background:'
-        +(trained?'rgba(255,255,255,0.6)':col)+';margin-top:3px;"></div>' : '<div style="width:5px;height:5px;margin-top:3px;"></div>')
+      +'<div style="font-size:8px;font-weight:700;color:var(--grey);margin-bottom:1px;">'+DAY_LETTERS[i]+'</div>'
+      +'<div style="font-size:10px;font-weight:700;color:'+numCol+';">'+dt.getDate()+'</div>'
+      +(!isRest ? '<div style="width:4px;height:4px;border-radius:50%;background:'
+        +(trained?'rgba(255,255,255,0.6)':col)+';margin-top:1px;"></div>' : '<div style="width:5px;height:5px;margin-top:3px;"></div>')
       +'</button>';
   }
   out += '</div>';
@@ -186,7 +186,7 @@ function buildHomeMiniCal(){
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
     out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+d+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
-      +';border:'+border+';opacity:'+op+';min-height:36px;display:flex;flex-direction:column;'
+      +';border:'+border+';opacity:'+op+';min-height:31px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:11px;font-weight:700;color:'+numCol+';">'+d+'</div>'
       +(!isRest ? '<div style="width:5px;height:5px;border-radius:50%;background:'

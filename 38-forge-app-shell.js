@@ -1,16 +1,57 @@
-/* FORGE persistent bottom navigation. */
+/* FORGE persistent bottom navigation and More hub. */
 (function(){
  'use strict';
- var items=[{id:'schedule',label:'Home',icon:'⌂'},{id:'program',label:'Workouts',icon:'▤'},{id:'nutrition',label:'Nutrition',icon:'◉'},{id:'tracker',label:'Progress',icon:'↗'},{id:'more',label:'More',icon:'•••'}];
+ var items=[
+  {id:'schedule',label:'Home',icon:'⌂'},
+  {id:'program',label:'Workouts',icon:'▤'},
+  {id:'nutrition',label:'Nutrition',icon:'◉'},
+  {id:'shopping',label:'Shopping',icon:'🛒'},
+  {id:'tracker',label:'Progress',icon:'↗'},
+  {id:'more',label:'More',icon:'•••'}
+ ];
+ var secondary=['recipes','timer','tracking','calories','next','deload','strava'];
  function current(){var el=document.querySelector('.section.active');return el?el.id.replace('tab-',''):'schedule';}
- function sync(){var id=current();document.querySelectorAll('#forge-bottom-nav button').forEach(function(b){var target=b.dataset.target,selected=target===id||(target==='more'&&!['schedule','program','nutrition','tracker'].includes(id));b.setAttribute('aria-current',selected?'page':'false');});}
+ function sync(){
+  var id=current();
+  document.querySelectorAll('#forge-bottom-nav button').forEach(function(b){
+   var target=b.dataset.target,selected=target===id||(target==='more'&&secondary.indexOf(id)!==-1);
+   b.setAttribute('aria-current',selected?'page':'false');
+  });
+ }
+ function makeMore(){
+  if(document.getElementById('tab-more'))return;
+  var more=document.createElement('section');more.id='tab-more';more.className='section forge-more-screen';
+  more.innerHTML='<div class="forge-more-heading"><div class="forge-more-kicker">FORGE</div><h1>More</h1><p>Extra tools and app controls.</p></div>'+
+   '<div class="forge-more-grid">'+
+    '<button type="button" data-more-action="recipes"><span>📖</span><b>Recipes</b><small>Meal ideas and preparation</small></button>'+
+    '<button type="button" data-more-action="timer"><span>⏱</span><b>Rest timer</b><small>Set and manage workout rests</small></button>'+
+    '<div class="forge-more-backup"><b>Data backup</b><small>Keep a copy of your workouts, check-ins and app data.</small><div><button type="button" data-more-action="export">Export backup</button><button type="button" data-more-action="import">Import backup</button></div></div>'+
+   '</div>';
+  var nav=document.getElementById('forge-bottom-nav');
+  document.body.insertBefore(more,nav||null);
+  more.addEventListener('click',function(e){
+   var b=e.target.closest('[data-more-action]');if(!b)return;
+   var action=b.dataset.moreAction;
+   if(action==='recipes'||action==='timer'){if(typeof window.navTo==='function')window.navTo(action,action==='recipes'?'Recipes':'Timer');}
+   else if(action==='export'){if(typeof window.exportData==='function')window.exportData();}
+   else if(action==='import'){if(typeof window.importData==='function')window.importData();}
+  });
+ }
  function init(){
+  makeMore();
   if(document.getElementById('forge-bottom-nav'))return;
   var nav=document.createElement('nav');nav.id='forge-bottom-nav';nav.setAttribute('aria-label','Primary navigation');
   nav.innerHTML=items.map(function(x){return '<button type="button" data-target="'+x.id+'" aria-label="'+x.label+'"><span class="forge-nav-icon" aria-hidden="true">'+x.icon+'</span><span>'+x.label+'</span></button>';}).join('');
-  nav.addEventListener('click',function(e){var b=e.target.closest('button[data-target]');if(!b)return;if(b.dataset.target==='more'){if(typeof toggleNav==='function')toggleNav(b);return;}if(typeof navTo==='function')navTo(b.dataset.target,b.dataset.target);sync();});
+  nav.addEventListener('click',function(e){
+   var b=e.target.closest('button[data-target]');if(!b)return;
+   if(typeof window.navTo==='function')window.navTo(b.dataset.target,b.dataset.target);
+   sync();
+  });
   document.body.appendChild(nav);
-  if(typeof window.navTo==='function'&&!window.navTo.__forgeShellWrapped){var old=window.navTo;var wrapped=function(){var r=old.apply(this,arguments);sync();return r;};wrapped.__forgeShellWrapped=true;window.navTo=wrapped;}
+  if(typeof window.navTo==='function'&&!window.navTo.__forgeShellWrapped){
+   var old=window.navTo;var wrapped=function(){var r=old.apply(this,arguments);sync();return r;};
+   wrapped.__forgeShellWrapped=true;window.navTo=wrapped;
+  }
   sync();document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
