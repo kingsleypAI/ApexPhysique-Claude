@@ -39,3 +39,12 @@ test('home calendar is compact while preserving tappable date cells and full-mon
  assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
  assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
 });
+
+test('home calendar uses the tighter second-pass compact layout without removing month access',()=>{
+ const styles=read('forge-premium-suite.css');
+ assert.match(styles,/#homeMiniCal>div\[onclick="goToTodayWorkout\(\)"\]\{min-height:58px!important/);
+ assert.match(styles,/#homeMiniCalGrid button\{min-height:31px!important/);
+ assert.match(styles,/#homeMiniCal #weeklyRestDaySelect/);
+ assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
+ assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
+});
