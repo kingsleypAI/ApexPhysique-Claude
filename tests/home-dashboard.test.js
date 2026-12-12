@@ -32,3 +32,10 @@ test('home dashboard replaces stale timetable with explicit current nutrition ta
   assert.match(theme,/forge-home-nutrition-card/);
   assert.match(theme,/forge-home-weekly-card/);
 });
+
+test('home calendar is compact while preserving tappable date cells and full-month control',()=>{
+ assert.match(theme,/#homeMiniCalGrid button\{min-height:38px!important/);
+ assert.match(theme,/#homeMiniCalGrid\{padding:7px 10px 8px!important/);
+ assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
+ assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
+});
