@@ -33,3 +33,38 @@ body{font-family:'DM Sans',sans-serif!important}
 @media(min-width:900px){#forge-bottom-nav{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(520px,calc(100% - 36px));border:1px solid #303941;border-radius:18px;padding:8px 12px}}
 @media(max-width:420px){#tab-program,#tab-nutrition,#tab-recipes,#tab-shopping,#tab-tracker,#tab-tracking,#tab-timer{padding-left:12px!important;padding-right:12px!important}#forge-bottom-nav{padding-left:6px;padding-right:6px}#forge-bottom-nav button{min-height:49px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){.section.active{animation:none}.section button{transition:none}}
+
+/* Dedicated Progress dashboard and nutrition tracker polish. */
+#tab-tracker{max-width:760px!important;margin:0 auto!important;padding:20px 16px 112px!important}
+.forge-progress-header{padding:4px 2px 16px}
+.forge-progress-kicker{font-size:9px;font-weight:800;letter-spacing:.17em;color:#9da7af}
+.forge-progress-header p{font-size:12px;line-height:1.55;color:#929da5;margin:7px 0 0}
+.forge-progress-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.forge-progress-stat{min-width:0;padding:13px;border-radius:14px;background:linear-gradient(145deg,#1b2228,#12171b);border:1px solid #303941}
+.forge-progress-stat>span{display:block;font-size:8px;font-weight:800;letter-spacing:.1em;color:#9ca7af}
+.forge-progress-stat strong{display:block;margin-top:7px;font:700 clamp(20px,5vw,25px)/1.1 'Space Grotesk',sans-serif;color:#f3f5f6;overflow-wrap:anywhere}
+.forge-progress-stat small{display:block;margin-top:5px;font-size:10px;color:#929da5}
+.forge-progress-stat-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.forge-progress-stat-grid-3 .forge-progress-stat{padding:11px 9px}
+.forge-progress-stat-grid-3 .forge-progress-stat strong{font-size:19px}
+.forge-progress-panel{padding:15px;margin:0 0 12px;border-radius:16px;background:linear-gradient(145deg,#191f23,#12171a);border:1px solid #303940;box-shadow:0 9px 24px rgba(0,0,0,.14)}
+.forge-progress-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.forge-progress-panel h2{margin:4px 0 0;font:700 17px/1.15 'Space Grotesk',sans-serif;color:#f1f3f5}
+.forge-progress-muted{font-size:9px;color:#929ba3;text-align:right}
+.forge-progress-chart{display:block;width:100%;height:auto;max-height:220px;overflow:visible}
+.forge-progress-chart-range{display:flex;justify-content:space-between;font-size:9px;color:#929ba3;margin-top:5px}
+.forge-progress-pr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.forge-progress-pr{min-width:0;padding:10px;border-radius:10px;background:#20272c;border:1px solid #353f46}
+.forge-progress-pr>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:#aeb7be}
+.forge-progress-pr strong{display:block;margin-top:5px;font:700 20px/1.1 'Space Grotesk',sans-serif;color:#f3f5f6}
+.forge-progress-pr strong small{font:500 10px 'DM Sans',sans-serif;color:#9ca7af}
+.forge-progress-pr>small{display:block;margin-top:4px;font-size:9px;color:#929ba3}
+.forge-progress-history-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid #2b3339;font-size:10px;color:#aeb7be}
+.forge-progress-history-row strong{color:#f3f5f6;font-size:11px}
+.forge-progress-action{border:1px solid #3a444c;border-radius:8px;background:#20272c;color:#e3e8ec;padding:8px 10px;font-size:9px;font-weight:800;white-space:nowrap}
+.forge-progress-empty{padding:16px 8px;text-align:center;color:#929ba3;font-size:11px;line-height:1.5}
+.forge-progress-footnote{padding:3px 3px 12px;color:#7f8a93;font-size:9px;line-height:1.55}
+#forgeNutritionTracker{background:linear-gradient(145deg,#191f23,#12171a)!important;border:1px solid #303940!important;border-radius:17px!important;padding:16px!important;box-shadow:0 9px 24px rgba(0,0,0,.14)}
+#forgeNutritionTracker button[data-meal]{min-height:42px;border-radius:9px!important}
+#forgeNutritionTracker #forgeNutWeek>div>div:first-child{border-radius:8px!important;background:#20272c!important}
+@media(max-width:420px){#tab-tracker{padding-left:12px!important;padding-right:12px!important}.forge-progress-stat{padding:11px}.forge-progress-stat-grid-3{gap:6px}.forge-progress-stat-grid-3 .forge-progress-stat{padding:10px 7px}.forge-progress-stat-grid-3 .forge-progress-stat strong{font-size:16px}.forge-progress-history-row{gap:7px;font-size:9px}}
