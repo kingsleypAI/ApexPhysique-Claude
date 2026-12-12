@@ -34,9 +34,7 @@
 </head>
 <body>
 <div class="topbar">
-  <button class="hamburger-btn" id="hamburgerBtn" onclick="toggleNav()" aria-label="Open navigation menu" aria-controls="navDrawer" aria-expanded="false">
-    <div class="ham-line"></div><div class="ham-line"></div><div class="ham-line"></div>
-  </button>
+  <div class="topbar-nav-spacer" aria-hidden="true"></div>
   <div class="topbar-centre">
     <span class="topbar-wordmark" id="topbarWordmark" onclick="navTo('schedule','Home')" style="cursor:pointer;-webkit-tap-highlight-color:transparent;">FORGE</span>
     
@@ -615,6 +613,16 @@
   <!-- TODAY'S WORKOUT CARD -->
   <div id="todayWorkoutCard" style="margin-bottom:16px;"></div>
 
+  <div class="forge-strength-plan" role="note" aria-label="Eight week strength focus">
+    <div class="forge-strength-kicker">8-WEEK STRENGTH FOCUS</div>
+    <div class="forge-strength-grid">
+      <div><strong>MAIN LIFTS</strong><span>Keep bench, rows, overhead press and leg press as straight sets. Rest 2–3 minutes and finish with 1–2 good reps still in reserve.</span></div>
+      <div><strong>ACCESSORY SUPERSETS</strong><span>Only the marked A/B pairs are supersetted. Move straight from A to B, then rest 60–90 seconds before repeating.</span></div>
+      <div><strong>PROGRESSION</strong><span>Add reps before load. Increase only when every working set reaches the top of its range with clean technique.</span></div>
+      <div><strong>ZONE 2</strong><span>Stationary bike, 20 minutes, 2–3 times weekly. Keep it conversational; favour Push/Pull days and protect leg-day recovery.</span></div>
+    </div>
+  </div>
+
   <!-- VIEW TOGGLE -->
   <div style="display:flex;gap:8px;margin-bottom:8px;">
     <button id="btnTodayOnly" onclick="setWorkoutView('today')" style="flex:1;padding:9px;background:var(--accent);border:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent;">Today Only</button>
@@ -623,32 +631,32 @@
   </div>
   <div id="thirtyMinBanner" style="display:none;background:rgba(220,223,226,0.08);border:1px solid rgba(255,255,255,0.25);border-radius:8px;padding:10px 14px;margin-bottom:10px;">
     <div style="font-size:11px;font-weight:700;color:var(--accent-text);margin-bottom:4px;">⚡ 30-Minute Superset Mode</div>
-    <div style="font-size:11px;color:var(--mid);line-height:1.6;">Exercises are paired into supersets — do A then B back-to-back with no rest. Rest 60 sec between pairs. 3 sets per superset. Done in 30 min. <strong style="color:var(--white);">Same stimulus, half the time.</strong></div>
+    <div style="font-size:11px;color:var(--mid);line-height:1.6;">Use the marked accessory pairs only: complete A then B without resting, then rest 60–90 sec. Keep heavy compound lifts as straight sets with 2–3 min rest. Reduce accessory sets only when needed to fit the session.</div>
   </div>
 
   <div class="phase open" onclick="togglePhase(this)">
     <div class="phase-head">
       <div class="phase-num">01</div>
-      <div class="phase-info"><div class="phase-name">Foundation</div><div class="phase-wks">Cycle weeks 1–2 · Volume</div></div>
+      <div class="phase-info"><div class="phase-name">Foundation</div><div class="phase-wks">Weeks 1–2 · Build baseline</div></div>
       <div class="phase-badge now">Current</div>
     </div>
-    <div class="phase-body">Master form before load. Higher reps, moderate weight, full range of motion every rep.<div class="phase-goals"><div class="pg">4 sets × 10–12 reps</div><div class="pg">60–90 sec rest between sets</div><div class="pg">Track lifts — beat last week every session</div></div></div>
+    <div class="phase-body">Establish repeatable working weights. Use the rep ranges on each exercise and finish most sets with 1–2 reps in reserve.<div class="phase-goals"><div class="pg">Compound lifts: 4×5–8</div><div class="pg">2–3 min rest on main lifts</div><div class="pg">Record weight and best-set reps consistently</div></div></div>
   </div>
   <div class="phase" onclick="togglePhase(this)">
     <div class="phase-head">
       <div class="phase-num">02</div>
-      <div class="phase-info"><div class="phase-name">Strength</div><div class="phase-wks">Cycle weeks 3–4 · Power</div></div>
+      <div class="phase-info"><div class="phase-name">Strength</div><div class="phase-wks">Weeks 3–6 · Progressive overload</div></div>
       <div class="phase-badge next">Upcoming</div>
     </div>
-    <div class="phase-body">Heavier loads, lower reps. Build the raw strength that defines the physique.<div class="phase-goals"><div class="pg">5 sets × 5–6 reps on compound lifts</div><div class="pg">2–3 min rest on heavy sets</div><div class="pg">Drop sets on isolation work</div></div></div>
+    <div class="phase-body">Build strength with double progression: add reps first, then the smallest available load increase when every working set reaches the top of its range.<div class="phase-goals"><div class="pg">Add reps before adding load</div><div class="pg">Keep 2–3 min rest on main lifts</div><div class="pg">Avoid forced reps and grinding</div></div></div>
   </div>
   <div class="phase" onclick="togglePhase(this)">
     <div class="phase-head">
       <div class="phase-num">03</div>
-      <div class="phase-info"><div class="phase-name">Definition</div><div class="phase-wks">Cycle weeks 5–6 · Definition</div></div>
+      <div class="phase-info"><div class="phase-name">Definition</div><div class="phase-wks">Weeks 7–8 · Consolidate</div></div>
       <div class="phase-badge next">Upcoming</div>
     </div>
-    <div class="phase-body">This is where the transformation becomes visible. Lean, athletic, powerful. At 100kg with a recomp approach, you should already be leaner by now — this phase finishes the job.<div class="phase-goals"><div class="pg">Hold weight on compound lifts</div><div class="pg">30 min LISS cardio post-session (increase from 20)</div><div class="pg">–100g carbs on rest days</div><div class="pg">Consider extending to 16 weeks if more fat to lose</div></div></div>
+    <div class="phase-body">Review rep and load progress while keeping technique consistent. If performance or recovery slips, reduce accessory volume for a lighter week rather than forcing progression.<div class="phase-goals"><div class="pg">Review rep and load PRs</div><div class="pg">Keep Zone 2 easy and protect leg-day recovery</div><div class="pg">Reduce accessory volume if recovery slips</div><div class="pg">Prioritise clean reps and recovery</div></div></div>
   </div>
 
 
@@ -664,7 +672,7 @@
         <div onclick="openYT('fjNxsn57o_g')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/fjNxsn57o_g/mqdefault.jpg" alt="Dumbbell Bench Press: Step-by-Step Tutorial" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dumbbell Bench Press: Step-by-Step Tutorial</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">Drive through your chest, not shoulders. Elbows 45° to body. Full ROM — let the dumbbells travel lower than a bar would for a deeper stretch. Greater range of motion than barbell, and each side works independently. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Cable Lateral Raise — do both back-to-back, rest 60s. Push + isolation = no muscle overlap.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×5 @ 85%+ — max effort sets</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 · rest 2–3 min · 1–2 reps in reserve</span></div>
         </div>
         <div class="ex-weight-log" id="wl-dumbbell_bench_press">
           <div class="ex-weight-label">Track weight</div>
@@ -675,7 +683,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A2</div><div class="wname">Incline DB Press</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-incline_db_press" onclick="event.stopPropagation();toggleExDone('Incline DB Press')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A2</div><div class="wname">Incline DB Press</div><div class="wmeta">4×6–8</div><button class="ex-tick" id="tick-incline_db_press" onclick="event.stopPropagation();toggleExDone('Incline DB Press')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -683,7 +691,7 @@
         
         <p class="wtip">30–45° incline. Controls upper chest. Dumbbells allow full stretch at the bottom — don't rush the eccentric. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Cable Tricep Pushdown — chest then triceps, natural sequence.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 heavy · rest 2-3min</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 · rest 2–3 min · 1–2 reps in reserve</span></div>
         </div>
         <div class="ex-weight-log" id="wl-incline_db_press">
           <div class="ex-weight-label">Track weight</div>
@@ -694,7 +702,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B1</div><div class="wname">Overhead Press</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-overhead_press" onclick="event.stopPropagation();toggleExDone('Overhead Press')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B1</div><div class="wname">Overhead Press</div><div class="wmeta">4×5–8</div><button class="ex-tick" id="tick-overhead_press" onclick="event.stopPropagation();toggleExDone('Overhead Press')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -702,7 +710,7 @@
         
         <p class="wtip">Standing or seated. Brace core hard. Bar path: slight arc around nose. Lock out fully at top. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Cable Fly — shoulders then chest isolation finish.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 heavy — push PR</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×5–8 · rest 2–3 min · 1–2 reps in reserve</span></div>
         </div>
         <div class="ex-weight-log" id="wl-overhead_press">
           <div class="ex-weight-label">Track weight</div>
@@ -713,7 +721,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B2</div><div class="wname">Cable Lateral Raise</div><div class="wmeta">4×12–15</div><button class="ex-tick" id="tick-cable_lateral_raise" onclick="event.stopPropagation();toggleExDone('Cable Lateral Raise')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B2</div><div class="wname">Cable Lateral Raise</div><div class="wmeta">3×12–15</div><button class="ex-tick" id="tick-cable_lateral_raise" onclick="event.stopPropagation();toggleExDone('Cable Lateral Raise')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -721,7 +729,7 @@
         
         <p class="wtip">Slight lean away from cable. Lead with elbow, not wrist. Control the negative — don't swing. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Bench Press. Do this immediately after bench, no rest.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×10–12 heavy · rest 30-45s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×12–15 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-cable_lateral_raise">
           <div class="ex-weight-label">Track weight</div>
@@ -732,7 +740,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C1</div><div class="wname">Cable Fly</div><div class="wmeta">3×12–15</div><button class="ex-tick" id="tick-cable_fly" onclick="event.stopPropagation();toggleExDone('Cable Fly')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C1</div><div class="wname">Cable Fly</div><div class="wmeta">3×10–15</div><button class="ex-tick" id="tick-cable_fly" onclick="event.stopPropagation();toggleExDone('Cable Fly')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -740,7 +748,7 @@
         
         <p class="wtip">High-to-low or mid cable. Slight bend in elbow, squeeze at centre. Chest isolation — not a pressing movement. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Overhead Press. Finisher superset.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×10 heavy stretch</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×10–15 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-cable_fly">
           <div class="ex-weight-label">Track weight</div>
@@ -752,7 +760,7 @@
     </div>
 
     <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C2</div><div class="wname">Cable Tricep Pushdown</div><div class="wmeta">4×10–12</div><button class="ex-tick" id="tick-cable_tricep_pushdown" onclick="event.stopPropagation();toggleExDone('Cable Tricep Pushdown')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C2</div><div class="wname">Cable Tricep Pushdown</div><div class="wmeta">3×8–12</div><button class="ex-tick" id="tick-cable_tricep_pushdown" onclick="event.stopPropagation();toggleExDone('Cable Tricep Pushdown')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -760,7 +768,7 @@
         
         <p class="wtip">Straight bar or rope. Elbows pinned at sides — only forearms move. Full extension every rep. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Incline DB Press. Triceps are already warm.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×8–10 heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–12 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-cable_tricep_pushdown">
           <div class="ex-weight-label">Track weight</div>
@@ -772,7 +780,7 @@
     </div>
 
     <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C3</div><div class="wname">Overhead Tricep Extension</div><div class="wmeta">3×12</div><button class="ex-tick" id="tick-overhead_tricep_extension" onclick="event.stopPropagation();toggleExDone('Overhead Tricep Extension')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C3</div><div class="wname">Overhead Tricep Extension</div><div class="wmeta">3×8–12</div><button class="ex-tick" id="tick-overhead_tricep_extension" onclick="event.stopPropagation();toggleExDone('Overhead Tricep Extension')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -780,7 +788,7 @@
         
         <p class="wtip">Rope or DB overhead. Full stretch at the top, controlled extension. Long head emphasis — critical for arm size. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Solo finisher. 3×12, rest 45s between sets. Session done.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–10 heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–12 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-overhead_tricep_extension">
           <div class="ex-weight-label">Track weight</div>
@@ -792,12 +800,12 @@
     </div>
 
         <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C4</div><div class="wname">Dips</div><div class="wmeta">3×10–12</div><button class="ex-tick" id="tick-dips" onclick="event.stopPropagation();toggleExDone('Dips')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C4</div><div class="wname">Dips</div><div class="wmeta">3×6–10</div><button class="ex-tick" id="tick-dips" onclick="event.stopPropagation();toggleExDone('Dips')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('-A0KQHglinQ')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/-A0KQHglinQ/mqdefault.jpg" alt="Chest Dips vs Tricep Dips" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chest Dips vs Tricep Dips</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">The lower chest is what gives the Hardy pec shelf. Lean forward slightly at the top to shift emphasis to lower chest. Add weight (belt/plate) when bodyweight gets easy. <span style="display:none;color:#D1D5DB;">⚡ 30-MIN: Solo finisher. 3×10 weighted or bodyweight.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8 +10kg · rest 60-90s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×6–10 · rest 2 min</span></div>
         </div>
         <div class="ex-weight-log" id="wl-dips">
           <div class="ex-weight-label">Track weight added</div>
@@ -843,9 +851,9 @@
 <div class="wcard" data-variant="both">
       <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">CARDIO</div><div class="wname">Post-Session Cardio (20 Min)</div><div class="wmeta">20 min · Zone 2</div><button class="ex-tick" id="tick-cardio_push" onclick="event.stopPropagation();toggleExDone('Post-Session Cardio (20 Min)')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
-        <p class="wtip">20 minutes of easy-pace cardio straight after lifting — incline walk, bike, or rower, conversational pace throughout. This is Zone 2 (you could hold a conversation, not gasping), aimed at supporting the cut without adding to recovery demands the way harder cardio would.</p>
+        <p class="wtip">Preferred option: stationary bike at light resistance for 20 minutes. Keep effort in Zone 2 — breathing is deeper, but you can still speak in full sentences. Aim for 2–3 sessions per week, ideally after Push/Pull days. Skip it after hard leg sessions if it affects recovery; lifting performance comes first.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">20 min, Zone 2, conversational pace</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">20 min · Zone 2 · stationary bike · 2–3× weekly</span></div>
         </div>
       </div>
     </div>
@@ -862,12 +870,12 @@
     <div class="day-checklist-bar"><div class="day-checklist-fill" id="bar-pull-day"></div></div>
     
     <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A1</div><div class="wname">Chest-Supported T-Bar Row</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-chest_supported_t_bar_row" onclick="event.stopPropagation();toggleExDone('Chest-Supported T-Bar Row')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A1</div><div class="wname">Chest-Supported T-Bar Row</div><div class="wmeta">4×6–8</div><button class="ex-tick" id="tick-chest_supported_t_bar_row" onclick="event.stopPropagation();toggleExDone('Chest-Supported T-Bar Row')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('Mlr-Lx-10HQ')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/Mlr-Lx-10HQ/mqdefault.jpg" alt="Chest Supported T-Bar Row Form Tutorial" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chest Supported T-Bar Row Form Tutorial</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">Chest braced firmly against the pad — this removes your lower back from the movement entirely, making it the safest heavy back builder when training alone. Pull elbows back and up, squeeze blades together at the top. No spinal loading risk. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Lat Pulldown — both horizontal + vertical pull, no overlap.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6-8 heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 · rest 2–3 min</span></div>
         </div>
         <div class="ex-weight-log" id="wl-chest_supported_t_bar_row">
           <div class="ex-weight-label">Track weight</div>
@@ -878,7 +886,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A2</div><div class="wname">Barbell Row</div><div class="wmeta">4×6–8</div><button class="ex-tick" id="tick-barbell_row" onclick="event.stopPropagation();toggleExDone('Barbell Row')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A2</div><div class="wname">Barbell Row</div><div class="wmeta">4×5–8</div><button class="ex-tick" id="tick-barbell_row" onclick="event.stopPropagation();toggleExDone('Barbell Row')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -886,7 +894,7 @@
         
         <p class="wtip">Overhand grip. Hinge to ~45°, pull to lower chest. Squeeze shoulder blades. More mass-building than cable rows. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Assisted Pull-Up — compound pull superset.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×5 heavy · rest 2-3min</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×5–8 · rest 2–3 min</span></div>
         </div>
         <div class="ex-weight-log" id="wl-barbell_row">
           <div class="ex-weight-label">Track weight</div>
@@ -897,7 +905,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B1</div><div class="wname">Lat Pulldown</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-lat_pulldown" onclick="event.stopPropagation();toggleExDone('Lat Pulldown')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B1</div><div class="wname">Lat Pulldown</div><div class="wmeta">3×8–10</div><button class="ex-tick" id="tick-lat_pulldown" onclick="event.stopPropagation();toggleExDone('Lat Pulldown')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -905,7 +913,7 @@
         
         <p class="wtip">Wide grip, slight lean back. Pull to upper chest, lead with elbows. Full hang at top — don't cheat the stretch. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with T-Bar Row. Do this immediately after.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 heavy · rest 60-90s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–10 · rest 90–120 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-lat_pulldown">
           <div class="ex-weight-label">Track weight</div>
@@ -916,7 +924,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B2</div><div class="wname">Assisted Pull-Up</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-assisted_pull_up" onclick="event.stopPropagation();toggleExDone('Assisted Pull-Up')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B2</div><div class="wname">Assisted Pull-Up</div><div class="wmeta">3×6–10</div><button class="ex-tick" id="tick-assisted_pull_up" onclick="event.stopPropagation();toggleExDone('Assisted Pull-Up')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('fWvV5cV4Fn4')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/fWvV5cV4Fn4/mqdefault.jpg" alt="Dual Cable Machine Assisted Pull Up" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dual Cable Machine Assisted Pull Up</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip"><strong style="color:var(--accent-text)">Your pull-up goal starts here.</strong> Use the assisted pull-up machine — set the counterweight so you can complete 8–10 clean reps. Reduce the assistance weight every 2 weeks. When the machine is at zero, you can do a pull-up. Full ROM: dead hang at the bottom, chin over bar at the top. No kipping. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Barbell Row. Second compound superset.</span></p>
@@ -931,7 +939,7 @@
           </div>
         </div>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">Negatives 4×6 · 5 sec lowering · attempt bodyweight</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×6–10 · rest 90–120 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-assisted_pull_up">
           <div class="ex-weight-label">Track assist weight (kg counterweight used)</div>
@@ -942,7 +950,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C1</div><div class="wname">Cable Face Pull</div><div class="wmeta">4×15–20</div><button class="ex-tick" id="tick-cable_face_pull" onclick="event.stopPropagation();toggleExDone('Cable Face Pull')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C1</div><div class="wname">Cable Face Pull</div><div class="wmeta">3×12–15</div><button class="ex-tick" id="tick-cable_face_pull" onclick="event.stopPropagation();toggleExDone('Cable Face Pull')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -950,7 +958,7 @@
         
         <p class="wtip">Rope at eye level. Pull to face, elbows flared out. Essential for shoulder health and rear delt development. Never skip this. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Barbell Curl — rear delt then bicep, no overlap.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×12–15 moderate heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×12–15 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-cable_face_pull">
           <div class="ex-weight-label">Track weight</div>
@@ -961,7 +969,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C2</div><div class="wname">Barbell Curl</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-barbell_curl" onclick="event.stopPropagation();toggleExDone('Barbell Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C2</div><div class="wname">Barbell Curl</div><div class="wmeta">3×8–12</div><button class="ex-tick" id="tick-barbell_curl" onclick="event.stopPropagation();toggleExDone('Barbell Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -969,7 +977,7 @@
         
         <p class="wtip">Strict form. No swinging. Supinate at the top — rotate wrist out. Full extension at bottom. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Face Pull. Curl straight after face pull.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–8 heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–12 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-barbell_curl">
           <div class="ex-weight-label">Track weight</div>
@@ -981,7 +989,7 @@
     </div>
 
     <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C3</div><div class="wname">Hammer Curl</div><div class="wmeta">3×10–12</div><button class="ex-tick" id="tick-hammer_curl" onclick="event.stopPropagation();toggleExDone('Hammer Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C3</div><div class="wname">Hammer Curl</div><div class="wmeta">3×8–12</div><button class="ex-tick" id="tick-hammer_curl" onclick="event.stopPropagation();toggleExDone('Hammer Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -989,7 +997,7 @@
         
         <p class="wtip">Neutral grip. Works brachialis — adds thickness under the bicep. Alternate arms or together. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Solo finisher. 3×10, rest 45s. Session done.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–10 heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–12 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-hammer_curl">
           <div class="ex-weight-label">Track weight</div>
@@ -1001,12 +1009,12 @@
     </div>
 
         <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C4</div><div class="wname">DB Shrugs</div><div class="wmeta">4×15–20</div><button class="ex-tick" id="tick-db_shrugs" onclick="event.stopPropagation();toggleExDone('DB Shrugs')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C4</div><div class="wname">DB Shrugs</div><div class="wmeta">3×10–15</div><button class="ex-tick" id="tick-db_shrugs" onclick="event.stopPropagation();toggleExDone('DB Shrugs')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('j2-RccWDhDo')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/j2-RccWDhDo/mqdefault.jpg" alt="Dumbbell Shrugs Correct Form" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dumbbell Shrugs Correct Form</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip"><strong style="color:var(--accent-text)">Tom Hardy's defining feature is trap thickness.</strong> Heavy DBs, full shrug to ear level, 1 second hold at top, slow descent. High reps build the dense trap look. Do NOT roll your shoulders — straight up and down. <span style="display:none;color:#D1D5DB;">⚡ 30-MIN: Paired with Hammer Curl — shrug then curl, opposite muscles.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×10 very heavy — PR focus</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×10–15 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-db_shrugs">
           <div class="ex-weight-label">Track weight (per DB)</div>
@@ -1017,12 +1025,12 @@
       </div>
     </div>
 <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">D1</div><div class="wname">Reverse Barbell Curl</div><div class="wmeta">3x10-12</div><button class="ex-tick" id="tick-reverse_barbell_curl" onclick="event.stopPropagation();toggleExDone('Reverse Barbell Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">D1</div><div class="wname">Reverse Barbell Curl</div><div class="wmeta">2×10–12</div><button class="ex-tick" id="tick-reverse_barbell_curl" onclick="event.stopPropagation();toggleExDone('Reverse Barbell Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('2lCrNqH2uaA')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/2lCrNqH2uaA/mqdefault.jpg" alt="Reverse Barbell Curls" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Reverse Barbell Curls</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">Overhand grip curl — hits the forearm extensors and brachioradialis, a different area to Wrist Curl's flexor focus. Palms face down, elbows pinned to your sides, curl with control. Go lighter than your normal curl, this muscle group fatigues fast.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3x10-12, controlled tempo</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">2×10–12 · rest 60 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-reverse_barbell_curl">
           <div class="ex-weight-label">Track weight used</div>
@@ -1054,9 +1062,9 @@
 <div class="wcard" data-variant="both">
       <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">CARDIO</div><div class="wname">Post-Session Cardio (20 Min)</div><div class="wmeta">20 min · Zone 2</div><button class="ex-tick" id="tick-cardio_pull" onclick="event.stopPropagation();toggleExDone('Post-Session Cardio (20 Min)')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
-        <p class="wtip">20 minutes of easy-pace cardio straight after lifting — incline walk, bike, or rower, conversational pace throughout. This is Zone 2 (you could hold a conversation, not gasping), aimed at supporting the cut without adding to recovery demands the way harder cardio would.</p>
+        <p class="wtip">Preferred option: stationary bike at light resistance for 20 minutes. Keep effort in Zone 2 — breathing is deeper, but you can still speak in full sentences. Aim for 2–3 sessions per week, ideally after Push/Pull days. Skip it after hard leg sessions if it affects recovery; lifting performance comes first.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">20 min, Zone 2, conversational pace</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">20 min · Zone 2 · stationary bike · 2–3× weekly</span></div>
         </div>
       </div>
     </div>
@@ -1073,7 +1081,7 @@
     <div class="day-checklist-bar"><div class="day-checklist-fill" id="bar-leg-day"></div></div>
     
     <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A1</div><div class="wname">Goblet Squat</div><div class="wmeta">4×10–12</div><button class="ex-tick" id="tick-goblet_squat" onclick="event.stopPropagation();toggleExDone('Goblet Squat')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">A1</div><div class="wname">Goblet Squat</div><div class="wmeta">4×8–10</div><button class="ex-tick" id="tick-goblet_squat" onclick="event.stopPropagation();toggleExDone('Goblet Squat')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -1081,7 +1089,7 @@
         
         <p class="wtip">Hold a dumbbell vertically at chest height, elbows tucked. Sit between legs, not back. Hit parallel or below. Much gentler on the lower back than barbell squats — good option when recovering or short on energy. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Leg Curl — quad dominant + hamstring isolation, no overlap.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×5 @ 85%+ — max effort</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×8–10 · rest 2–3 min</span></div>
         </div>
         <div class="ex-weight-log" id="wl-goblet_squat">
           <div class="ex-weight-label">Track weight</div>
@@ -1093,7 +1101,7 @@
     </div>
     
     <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B1</div><div class="wname">Leg Press</div><div class="wmeta">4×10–12</div><button class="ex-tick" id="tick-leg_press" onclick="event.stopPropagation();toggleExDone('Leg Press')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B1</div><div class="wname">Leg Press</div><div class="wmeta">4×6–10</div><button class="ex-tick" id="tick-leg_press" onclick="event.stopPropagation();toggleExDone('Leg Press')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -1101,7 +1109,7 @@
         
         <p class="wtip">Feet mid-platform. Full depth — don't lock out at top. Vary foot position: high = glutes, low = quads. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Pair with Leg Extension — both quad dominant but different stimulus.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×8 heavy · rest 2-3min</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×6–10 · rest 2–3 min</span></div>
         </div>
         <div class="ex-weight-log" id="wl-leg_press">
           <div class="ex-weight-label">Track weight</div>
@@ -1112,7 +1120,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B2</div><div class="wname">Leg Extension</div><div class="wmeta">3×12</div><button class="ex-tick" id="tick-leg_extension" onclick="event.stopPropagation();toggleExDone('Leg Extension')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">B2</div><div class="wname">Leg Extension</div><div class="wmeta">3×10–12</div><button class="ex-tick" id="tick-leg_extension" onclick="event.stopPropagation();toggleExDone('Leg Extension')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -1120,7 +1128,7 @@
         
         <p class="wtip">Seated, back of knees against the pad, no gap. Extend fully, squeeze quads at the top, lower slow. Much gentler than split squats — no balance demand, isolates the quads directly. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Leg Press. Go straight in after leg press.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×12 controlled · rest 60-90s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×10–12 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-leg_extension">
           <div class="ex-weight-label">Track weight</div>
@@ -1131,7 +1139,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C1</div><div class="wname">Leg Curl</div><div class="wmeta">3×12</div><button class="ex-tick" id="tick-leg_curl" onclick="event.stopPropagation();toggleExDone('Leg Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C1</div><div class="wname">Leg Curl</div><div class="wmeta">3×8–12</div><button class="ex-tick" id="tick-leg_curl" onclick="event.stopPropagation();toggleExDone('Leg Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -1139,7 +1147,7 @@
         
         <p class="wtip">Lying or seated. Full extension, curl to full contraction. One of the only true hamstring isolation movements. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with Squat. Do this immediately after squats.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–10 heavy · rest 60-90s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×8–12 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-leg_curl">
           <div class="ex-weight-label">Track weight</div>
@@ -1150,7 +1158,7 @@
       </div>
     </div>
     <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C2</div><div class="wname">Standing Calf Raise</div><div class="wmeta">4×15–20</div><button class="ex-tick" id="tick-standing_calf_raise" onclick="event.stopPropagation();toggleExDone('Standing Calf Raise')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C2</div><div class="wname">Standing Calf Raise</div><div class="wmeta">3×10–15</div><button class="ex-tick" id="tick-standing_calf_raise" onclick="event.stopPropagation();toggleExDone('Standing Calf Raise')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         
         
@@ -1158,7 +1166,7 @@
         
         <p class="wtip">Full stretch at the bottom — paused. Rise up onto big toe. Calves respond to high reps and full ROM. Most people rush this. <span style="display:block;margin-top:6px;font-size:11px;color:var(--accent-text);">⚡ 30-MIN: Paired with RDL. Calves between RDL sets.</span></p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">4×12–15 heavy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×10–15 · rest 60–90 sec</span></div>
         </div>
         <div class="ex-weight-log" id="wl-standing_calf_raise">
           <div class="ex-weight-label">Track weight</div>
@@ -1170,12 +1178,12 @@
     </div>
     
 <div class="wcard" data-variant="a">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C4</div><div class="wname">Hanging Knee Raises</div><div class="wmeta">3×12-15</div><button class="ex-tick" id="tick-hanging_knee_raises" onclick="event.stopPropagation();toggleExDone('Hanging Knee Raises')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C4</div><div class="wname">Hanging Knee Raises</div><div class="wmeta">3×10–15</div><button class="ex-tick" id="tick-hanging_knee_raises" onclick="event.stopPropagation();toggleExDone('Hanging Knee Raises')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('IHOFHNWn0_M')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/IHOFHNWn0_M/mqdefault.jpg" alt="How To Do Hanging Knee Raises" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">How To Do Hanging Knee Raises</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">Lower-ab and hip-flexor focus from a dead hang — grab the bar shoulder-width, don't swing, raise your knees toward your chest with control rather than throwing them up. For extra oblique work (the "love handle" area), add a slight twist at the top every other rep instead of raising straight.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×12-15, add a twist at the top for obliques once the straight version feels easy</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×10–15 · controlled reps</span></div>
         </div>
         <div class="ex-weight-log" id="wl-hanging_knee_raises">
           <div class="ex-weight-label">Track added weight (optional, e.g. ankle weights)</div>
@@ -1186,12 +1194,12 @@
       </div>
     </div>
 <div class="wcard" data-variant="b">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C5</div><div class="wname">Decline Bench Crunch</div><div class="wmeta">3×15-20</div><button class="ex-tick" id="tick-decline_bench_crunch" onclick="event.stopPropagation();toggleExDone('Decline Bench Crunch')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">C5</div><div class="wname">Decline Bench Crunch</div><div class="wmeta">3×12–15</div><button class="ex-tick" id="tick-decline_bench_crunch" onclick="event.stopPropagation();toggleExDone('Decline Bench Crunch')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('1pSlaToSieI')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/1pSlaToSieI/mqdefault.jpg" alt="Decline Ab Crunch Tutorial" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Decline Ab Crunch Tutorial</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">Upper ab builder, swapped in for Cable Crunch since your gym's setup doesn't suit it. Hook your feet under the pads on a decline bench, hands lightly behind your head, curl your shoulders up toward your hips rather than yanking your neck. Hold a plate on your chest once bodyweight feels too easy.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×15-20, add a weight plate once bodyweight feels easy · rest 30-45s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×12–15 · controlled reps</span></div>
         </div>
         <div class="ex-weight-log" id="wl-decline_bench_crunch">
           <div class="ex-weight-label">Track added weight (optional)</div>
@@ -1202,12 +1210,12 @@
       </div>
     </div>
 <div class="wcard" data-variant="both">
-      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">D1</div><div class="wname">Wrist Curl</div><div class="wmeta">3×15–20</div><button class="ex-tick" id="tick-wrist_curl" onclick="event.stopPropagation();toggleExDone('Wrist Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
+      <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">D1</div><div class="wname">Wrist Curl</div><div class="wmeta">2×12–15</div><button class="ex-tick" id="tick-wrist_curl" onclick="event.stopPropagation();toggleExDone('Wrist Curl')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
         <div onclick="openYT('xY8c6LcLRao')" style="background:var(--surface);border:1px solid var(--border2);border-radius:8px;overflow:hidden;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;display:flex;align-items:stretch;gap:0;height:64px;"><div style="position:relative;width:96px;flex-shrink:0;background:#000;"><img src="https://img.youtube.com/vi/xY8c6LcLRao/mqdefault.jpg" alt="How to: Dumbbell Wrist Curl" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;background:#1a1a1a;color:#555;font-size:9px;text-align:center;">No preview</div><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.15);"><div style="width:28px;height:28px;border-radius:50%;background:rgba(220,223,226,0.9);display:flex;align-items:center;justify-content:center;"><div style="width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff;margin-left:2px;"></div></div></div></div><div style="flex:1;min-width:0;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;"><div style="font-size:12px;font-weight:700;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">How to: Dumbbell Wrist Curl</div><div style="font-size:10px;color:var(--grey);margin-top:2px;">Tap to watch · Opens YouTube</div></div><div style="display:flex;align-items:center;padding-right:12px;font-size:16px;color:var(--grey);">›</div></div>
         <p class="wtip">Sit on bench, forearms on thighs, palms up, bar or DB hanging off fingers. Curl wrist up fully, lower slowly. The flexor vein runs directly over this muscle — this is your single best vascularity exercise. High reps, controlled, full ROM.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">3×12–15 heavy · rest 30-45s</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">2×12–15 · controlled reps</span></div>
         </div>
         <div class="ex-weight-log" id="wl-wrist_curl">
           <div class="ex-weight-label">Track weight</div>
@@ -1223,9 +1231,9 @@
     <div class="wcard" data-variant="both">
       <div class="whead" onclick="toggleCard(this.closest('.wcard'))"><div class="wbadge">CARDIO</div><div class="wname">Post-Session Cardio (20 Min)</div><div class="wmeta">20 min · Zone 2</div><button class="ex-tick" id="tick-cardio_legs" onclick="event.stopPropagation();toggleExDone('Post-Session Cardio (20 Min)')" title="Mark done">✓</button><div class="warrow">▼</div></div>
       <div class="wbody" onclick="event.stopPropagation()">
-        <p class="wtip">20 minutes of easy-pace cardio straight after lifting — incline walk, bike, or rower, conversational pace throughout. This is Zone 2 (you could hold a conversation, not gasping), aimed at supporting the cut without adding to recovery demands the way harder cardio would.</p>
+        <p class="wtip">Preferred option: stationary bike at light resistance for 20 minutes. Keep effort in Zone 2 — breathing is deeper, but you can still speak in full sentences. Aim for 2–3 sessions per week, ideally after Push/Pull days. Skip it after hard leg sessions if it affects recovery; lifting performance comes first.</p>
         <div class="ex-prog">
-          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">20 min, Zone 2, conversational pace</span></div>
+          <div class="ex-prog-row"><span class="ex-prog-phase">TARGET</span><span class="ex-prog-target">20 min · Zone 2 · stationary bike · 2–3× weekly</span></div>
         </div>
       </div>
     </div>
@@ -1456,5 +1464,6 @@
 <script src="./37-past-session-logging.js"></script>
 <script src="./38-forge-app-shell.js"></script>
 <script src="./39-progress-dashboard.js"></script>
+<script src="./40-strength-block.js"></script>
 </body>
 </html>
