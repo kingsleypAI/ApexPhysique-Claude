@@ -12,6 +12,7 @@
  function day(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
  function cal(){return read(CAL);}
  function entries(){return cal()[day()]||[];}
+ function activeTargets(){var p=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;return p?{min:p.calories-100,max:p.calories+100,protein:p.protein,mid:p.calories}:TARGET;}
  function totals(list){return list.reduce(function(t,e){t.kcal+=Number(e.kcal)||0;t.protein+=Number(e.protein)||0;return t;},{kcal:0,protein:0});}
  function ensureHomeSnapshot(){
   var anchor=document.getElementById('homeMiniCal');
@@ -27,17 +28,18 @@
   anchor.insertAdjacentElement('afterend',card);
  }
  function renderHomeSnapshot(t,done){
+  var target=activeTargets();
   var card=document.getElementById('forgeHomeNutritionSnapshot');if(!card)return;
   var kcal=document.getElementById('forgeHomeKcal'),protein=document.getElementById('forgeHomeProtein');
   if(!kcal||!protein)return;
   kcal.textContent=Math.round(t.kcal).toLocaleString();protein.textContent=Math.round(t.protein)+'g';
   var kb=document.getElementById('forgeHomeKcalBar'),pb=document.getElementById('forgeHomeProteinBar');
-  if(kb){kb.style.width=Math.min(100,t.kcal/TARGET.max*100)+'%';kb.setAttribute('aria-valuenow',String(Math.round(t.kcal)));}
-  if(pb){pb.style.width=Math.min(100,t.protein/TARGET.protein*100)+'%';pb.setAttribute('aria-valuenow',String(Math.round(t.protein)));}
+  if(kb){kb.style.width=Math.min(100,t.kcal/target.max*100)+'%';kb.setAttribute('aria-valuenow',String(Math.round(t.kcal)));}
+  if(pb){pb.style.width=Math.min(100,t.protein/target.protein*100)+'%';pb.setAttribute('aria-valuenow',String(Math.round(t.protein)));}
   var count=MEALS.filter(function(m){return !!done[m.id];}).length;
   document.getElementById('forgeHomeMealCount').textContent=count+' / 2 dinners';
-  var msg=t.kcal<TARGET.min?Math.round(TARGET.min-t.kcal)+' kcal to reach your range':t.kcal>TARGET.max?Math.round(t.kcal-TARGET.max)+' kcal above your range':'Inside your calorie range';
-  msg+=' · '+(t.protein>=TARGET.protein?'Protein target reached':Math.round(TARGET.protein-t.protein)+'g protein to target');
+  var msg=t.kcal<target.min?Math.round(target.min-t.kcal)+' kcal to reach your range':t.kcal>target.max?Math.round(t.kcal-target.max)+' kcal above your range':'Inside your calorie range';
+  msg+=' · '+(t.protein>=target.protein?'Protein target reached':Math.round(target.protein-t.protein)+'g protein to target');
   document.getElementById('forgeHomeNutritionStatus').textContent=count+' of 2 dinner options added · '+msg;
  }
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -55,25 +57,26 @@
   var first=host.querySelector('.sec-title');if(first&&first.parentNode)first.parentNode.insertBefore(box,first.nextSibling);else host.insertBefore(box,host.firstChild);
  }
  function render(){
+  var target=activeTargets();
   var log=cal(),today=log[day()]||[],t=totals(today),state=read(KEY),done=state[day()]||{};
   renderHomeSnapshot(t,done);
   var kcal=document.getElementById('forgeNutKcal'),prot=document.getElementById('forgeNutProtein');
   if(!kcal||!prot)return;
   document.getElementById('forgeNutritionDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   kcal.textContent=Math.round(t.kcal).toLocaleString();prot.textContent=Math.round(t.protein)+'g';
-  document.getElementById('forgeNutKcalBar').style.width=Math.min(100,t.kcal/TARGET.max*100)+'%';
-  document.getElementById('forgeNutProteinBar').style.width=Math.min(100,t.protein/TARGET.protein*100)+'%';
-  var status=t.kcal<TARGET.min?'Below calorie range by '+Math.round(TARGET.min-t.kcal)+' kcal':t.kcal>TARGET.max?'Above calorie range by '+Math.round(t.kcal-TARGET.max)+' kcal':'Inside your calorie range';
-  status+=' · '+(t.protein>=TARGET.protein?'Protein target reached':Math.round(TARGET.protein-t.protein)+'g protein to target');
+  document.getElementById('forgeNutKcalBar').style.width=Math.min(100,t.kcal/target.max*100)+'%';
+  document.getElementById('forgeNutProteinBar').style.width=Math.min(100,t.protein/target.protein*100)+'%';
+  var status=t.kcal<target.min?'Below calorie range by '+Math.round(target.min-t.kcal)+' kcal':t.kcal>target.max?'Above calorie range by '+Math.round(t.kcal-target.max)+' kcal':'Inside your calorie range';
+  status+=' · '+(t.protein>=target.protein?'Protein target reached':Math.round(target.protein-t.protein)+'g protein to target');
   document.getElementById('forgeNutStatus').textContent=status;
   document.getElementById('forgeNutMeals').innerHTML=MEALS.map(function(m){
    var on=!!done[m.id];return '<div style="display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid '+(on?'var(--accent)':'var(--border)')+';border-radius:9px;padding:10px"><div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;color:var(--white)">'+esc(m.name)+'</div><div style="font-size:9px;color:var(--grey);margin-top:3px">'+esc(m.detail)+'</div><div style="font-size:10px;color:var(--accent-text);margin-top:4px">'+m.kcal+' kcal · '+m.protein+'g protein</div></div><button type="button" data-meal="'+m.id+'" style="flex-shrink:0;border:1px solid '+(on?'var(--accent)':'var(--border2)')+';background:'+(on?'var(--card)':'var(--surface)')+';color:var(--white);border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800">'+(on?'✓ ADDED':'+ ADD')+'</button></div>';
   }).join('');
   var days=[],weekK=0,weekP=0;
   for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');var arr=log[k]||[],v=totals(arr),has=arr.length>0;days.push({label:d.toLocaleDateString('en-GB',{weekday:'short'}),has:has,kcal:v.kcal,protein:v.protein});if(has){weekK+=v.kcal;weekP+=v.protein;}}
-  document.getElementById('forgeNutWeek').innerHTML=days.map(function(d){var good=d.has&&d.kcal>=TARGET.min&&d.kcal<=TARGET.max&&d.protein>=TARGET.protein;return '<div style="text-align:center"><div style="height:48px;border-radius:6px;background:var(--card);border:1px solid var(--border);display:flex;align-items:end;overflow:hidden"><div style="width:100%;height:'+(d.has?Math.max(5,Math.min(100,d.kcal/TARGET.max*100)):0)+'%;background:'+(good?'var(--accent)':'var(--border2)')+'"></div></div><div style="font-size:8px;color:var(--grey);margin-top:4px">'+d.label+'</div><div style="font-size:8px;color:var(--mid)">'+(d.has?Math.round(d.kcal/100)/10+'k':'—')+'</div></div>';}).join('');
+  document.getElementById('forgeNutWeek').innerHTML=days.map(function(d){var good=d.has&&d.kcal>=target.min&&d.kcal<=target.max&&d.protein>=target.protein;return '<div style="text-align:center"><div style="height:48px;border-radius:6px;background:var(--card);border:1px solid var(--border);display:flex;align-items:end;overflow:hidden"><div style="width:100%;height:'+(d.has?Math.max(5,Math.min(100,d.kcal/target.max*100)):0)+'%;background:'+(good?'var(--accent)':'var(--border2)')+'"></div></div><div style="font-size:8px;color:var(--grey);margin-top:4px">'+d.label+'</div><div style="font-size:8px;color:var(--mid)">'+(d.has?Math.round(d.kcal/100)/10+'k':'—')+'</div></div>';}).join('');
   var count=days.filter(function(d){return d.has;}).length;
-  document.getElementById('forgeNutWeekSummary').textContent=count?count+' logged day'+(count===1?'':'s')+' · average '+Math.round(weekK/count)+' kcal and '+Math.round(weekP/count)+'g protein · '+days.filter(function(d){return d.has&&d.kcal>=TARGET.min&&d.kcal<=TARGET.max&&d.protein>=TARGET.protein;}).length+' days hit both targets':'No food entries logged this week yet.';
+  document.getElementById('forgeNutWeekSummary').textContent=count?count+' logged day'+(count===1?'':'s')+' · average '+Math.round(weekK/count)+' kcal and '+Math.round(weekP/count)+'g protein · '+days.filter(function(d){return d.has&&d.kcal>=target.min&&d.kcal<=target.max&&d.protein>=target.protein;}).length+' days hit both targets':'No food entries logged this week yet.';
  }
  function toggle(id){
   var state=read(KEY),done=state[day()]||{},log=cal(),arr=log[day()]||[],m=MEALS.find(function(x){return x.id===id;});if(!m)return;
