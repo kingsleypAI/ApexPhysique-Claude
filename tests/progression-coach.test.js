@@ -28,13 +28,15 @@ test('coach adds one exercise-level reps field only to existing strength weight 
   assert.match(coach, /querySelector\('\.ex-weight-log'\)/);
   assert.match(coach, /Cardio and bodyweight-only cards stay untouched/);
   assert.match(coach, /forge_exercise_reps_v1/);
-  assert.match(coach, /Lowest-set reps/);
+  assert.match(coach, /Target reps/);
   assert.match(index, /35-progression-coach\.js/);
 });
 
 test('service worker caches the coach and advances the offline shell cache', () => {
-  assert.match(serviceWorker, /forge-static-v37/);
+  assert.match(serviceWorker, /forge-static-v38/);
   assert.match(serviceWorker, /\.\/35-progression-coach\.js/);
   assert.match(serviceWorker, /const cached=caches\.match\(req\)/);
   assert.match(serviceWorker, /event\.waitUntil\(update/);
 });
+
+test('next workout pre-fills the previous saved weight and rep result',()=>{assert.match(coach,/if\(last\)\{if\(!weightInput\.value\)weightInput\.value=String\(last\.weight\);if\(last\.reps!==null\)repsField\.querySelector\('input'\)\.value=String\(last\.reps\);\}/);});
