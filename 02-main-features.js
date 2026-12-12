@@ -808,7 +808,8 @@ function renderCalories(){
   const totalProtein = entries.reduce((s,e) => s+(e.protein||0), 0);
   const totalCarbs = entries.reduce((s,e) => s+(e.carbs||0), 0);
   const totalFats = entries.reduce((s,e) => s+(e.fats||0), 0);
-  const target = CAL_TARGET;
+  const forgeTargets = typeof window.forgeGetNutritionTargets === 'function' ? window.forgeGetNutritionTargets() : null;
+  const target = forgeTargets ? forgeTargets.calories : CAL_TARGET;
   const pct = Math.min(Math.round(totalKcal/target*100), 100);
   const isOver = totalKcal > target;
   const remaining = target - totalKcal;
@@ -852,7 +853,7 @@ function renderCalories(){
       bar.className = 'cal-macro-fill' + (val > target ? ' over' : '');
     }
   };
-  setMacro('calProteinEaten', totalProtein, 180, 'calProteinBar');
+  setMacro('calProteinEaten', totalProtein, forgeTargets ? forgeTargets.protein : 180, 'calProteinBar');
   setMacro('calCarbsEaten', totalCarbs, 270, 'calCarbsBar');
   setMacro('calFatsEaten', totalFats, 80, 'calFatsBar');
 
