@@ -1,0 +1,35 @@
+/* FORGE premium suite — consistent graphite UI across all sections. */
+:root{--forge-ink:#090c0f;--forge-panel:#14191e;--forge-raised:#1b2228;--forge-line:#303941;--forge-silver:#d7dde2;--forge-blue:#58b7f2;--forge-green:#3bd49a;--forge-orange:#f3a847;--forge-violet:#a58bff}
+body{font-family:'DM Sans',sans-serif!important}
+.section{padding-bottom:calc(108px + env(safe-area-inset-bottom))!important}
+.section.active{animation:forge-enter .2s ease-out}
+@keyframes forge-enter{from{opacity:.8;transform:translateY(4px)}to{opacity:1;transform:none}}
+.topbar{height:58px!important}.topbar-wordmark{font-size:15px!important;letter-spacing:.28em!important}
+.section .sec-title,.section h1,.section h2,.section h3{letter-spacing:-.035em}
+.section .sec-title{font-size:clamp(21px,5vw,27px)!important;font-weight:750!important}
+.section button,.section input,.section select,.section textarea{font-family:'DM Sans',sans-serif}
+.section button{transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.section button:active{transform:scale(.985)}
+.section .card,.section .wcard,.section .macro-card,.section .meal-card,.section .recipe-card,.section .tracker-card,.section .progress-card,.section .calendar-card,.section .checkin-card,.section .shopping-card{overflow:hidden;backdrop-filter:blur(12px)}
+#tab-program,#tab-nutrition,#tab-recipes,#tab-shopping,#tab-tracker,#tab-tracking,#tab-timer{max-width:760px!important;margin:0 auto!important;padding:20px 16px 112px!important}
+#tab-program .wcard{margin-bottom:12px!important;border-radius:17px!important}
+#tab-program .whead{padding:15px!important;min-height:62px}
+#tab-program .wname{font-size:15px!important;font-weight:750!important}
+#tab-program .ex-weight-input-row{gap:9px!important;align-items:end}
+#tab-program .ex-weight-input,#tab-program .forge-reps-input{min-height:48px!important;border-radius:11px!important;font-size:17px!important;font-weight:750!important}
+#tab-program .forge-progression-panel{border-radius:12px!important;padding:12px!important;background:linear-gradient(145deg,#20272d,#151b20)!important}
+#tab-program .forge-progression-top strong{letter-spacing:.12em!important;color:#dce2e7!important}
+#tab-program .forge-progression-copy{line-height:1.55!important}
+#tab-nutrition .macro-card,#tab-nutrition .meal-card{border-radius:15px!important}
+#tab-tracker svg,#tab-tracking svg{max-width:100%;height:auto}
+#tab-tracker .progress-card,#tab-tracking .progress-card{padding:15px!important}
+#tab-shopping .shop-list,#tab-shopping .shop-list-panel,#tab-recipes .recipe-card{border-radius:17px!important}
+.section input:not([type=checkbox]):not([type=radio]),.section select,.section textarea{min-height:42px}
+#forge-bottom-nav{position:fixed;z-index:10010;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:8px 9px calc(8px + env(safe-area-inset-bottom));background:rgba(12,16,19,.95);border-top:1px solid rgba(170,184,195,.18);box-shadow:0 -10px 30px rgba(0,0,0,.28);backdrop-filter:blur(22px)}
+#forge-bottom-nav button{display:flex;min-width:0;min-height:52px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:12px;background:transparent;color:#89949d;font-size:9px;font-weight:700;letter-spacing:.025em;cursor:pointer}
+#forge-bottom-nav .forge-nav-icon{font-size:17px;line-height:1}
+#forge-bottom-nav button[aria-current="page"]{color:#f2f5f7;background:linear-gradient(145deg,rgba(210,220,228,.15),rgba(210,220,228,.055));border-color:rgba(210,220,228,.17)}
+#forge-bottom-nav button[aria-current="page"] .forge-nav-icon{color:#e3e8ec}
+@media(min-width:900px){#forge-bottom-nav{left:50%;right:auto;bottom:18px;transform:translateX(-50%);width:min(520px,calc(100% - 36px));border:1px solid #303941;border-radius:18px;padding:8px 12px}}
+@media(max-width:420px){#tab-program,#tab-nutrition,#tab-recipes,#tab-shopping,#tab-tracker,#tab-tracking,#tab-timer{padding-left:12px!important;padding-right:12px!important}#forge-bottom-nav{padding-left:6px;padding-right:6px}#forge-bottom-nav button{min-height:49px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.section.active{animation:none}.section button{transition:none}}
