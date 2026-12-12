@@ -80,7 +80,7 @@ function navTo(id,label){
   closeNav();
   window.scrollTo(0,0);
   if(id==='program') setTimeout(function(){try{initWorkoutView();}catch(e){}},50);
-  if(id==='tracker') setTimeout(function(){try{renderExercisePRsGrid();}catch(e){};try{buildMonthCalendar();}catch(e){}},50);
+  if(id==='tracker') setTimeout(function(){try{renderExercisePRsGrid();}catch(e){};try{buildMonthCalendar();}catch(e){};try{if(typeof renderForgeProgressDashboard==='function')renderForgeProgressDashboard();}catch(e){}},50);
   if(id==='schedule') setTimeout(function(){try{renderHomePRs();}catch(e){};try{buildHomeWeeklyStrip();}catch(e){}},50);
   playNavTick();
 }
