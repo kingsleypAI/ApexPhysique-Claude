@@ -12,6 +12,7 @@
  function day(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
  function cal(){return read(CAL);}
  function entries(){return cal()[day()]||[];}
+ function activeTargets(){var p=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;return p?{min:p.calories-100,max:p.calories+100,protein:p.protein,mid:p.calories}:TARGET;}
  function totals(list){return list.reduce(function(t,e){t.kcal+=Number(e.kcal)||0;t.protein+=Number(e.protein)||0;return t;},{kcal:0,protein:0});}
  function ensureHomeSnapshot(){
   var anchor=document.getElementById('homeMiniCal');
@@ -21,23 +22,25 @@
   card.style.cssText='background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:13px 14px;margin:0 0 14px;';
   card.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px"><div><div style="font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--accent-text)">TODAY\'S FUEL</div><div style="font-size:14px;font-weight:800;color:var(--white)">Nutrition at a glance</div></div><div id="forgeHomeMealCount" style="font-size:10px;font-weight:800;color:var(--accent-text);white-space:nowrap">0 / 2 dinners</div></div>'+
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'+
-   '<div style="background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Calories</div><div id="forgeHomeKcal" style="font-size:21px;font-weight:800;color:var(--white)">0</div><div style="font-size:9px;color:var(--grey)">of 1,700–1,900 kcal</div><div style="height:4px;background:var(--border);border-radius:4px;margin-top:7px;overflow:hidden"><div id="forgeHomeKcalBar" role="progressbar" aria-label="Calories toward 1,900 kcal upper target" aria-valuemin="0" aria-valuemax="1900" aria-valuenow="0" style="height:100%;width:0;background:var(--accent)"></div></div></div>'+
-   '<div style="background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Protein</div><div id="forgeHomeProtein" style="font-size:21px;font-weight:800;color:var(--white)">0g</div><div style="font-size:9px;color:var(--grey)">of 180g target</div><div style="height:4px;background:var(--border);border-radius:4px;margin-top:7px;overflow:hidden"><div id="forgeHomeProteinBar" role="progressbar" aria-label="Protein toward 180g target" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" style="height:100%;width:0;background:var(--accent)"></div></div></div></div>'+
+   '<div style="background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Calories</div><div id="forgeHomeKcal" style="font-size:21px;font-weight:800;color:var(--white)">0</div><div style="font-size:9px;color:var(--grey)"><span id="forgeHomeKcalTarget">of 1,700–1,900 kcal</span></div><div style="height:4px;background:var(--border);border-radius:4px;margin-top:7px;overflow:hidden"><div id="forgeHomeKcalBar" role="progressbar" aria-label="Calories toward 1,900 kcal upper target" aria-valuemin="0" aria-valuemax="1900" aria-valuenow="0" style="height:100%;width:0;background:var(--accent)"></div></div></div>'+
+   '<div style="background:var(--card);border:1px solid var(--border);border-radius:9px;padding:10px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Protein</div><div id="forgeHomeProtein" style="font-size:21px;font-weight:800;color:var(--white)">0g</div><div style="font-size:9px;color:var(--grey)"><span id="forgeHomeProteinTarget">of 180g target</span></div><div style="height:4px;background:var(--border);border-radius:4px;margin-top:7px;overflow:hidden"><div id="forgeHomeProteinBar" role="progressbar" aria-label="Protein toward 180g target" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0" style="height:100%;width:0;background:var(--accent)"></div></div></div></div>'+
    '<div id="forgeHomeNutritionStatus" aria-live="polite" style="font-size:10px;color:var(--mid);line-height:1.5;margin-top:9px">Log food to see today\'s progress.</div>';
   anchor.insertAdjacentElement('afterend',card);
  }
  function renderHomeSnapshot(t,done){
+  var target=activeTargets();
   var card=document.getElementById('forgeHomeNutritionSnapshot');if(!card)return;
   var kcal=document.getElementById('forgeHomeKcal'),protein=document.getElementById('forgeHomeProtein');
   if(!kcal||!protein)return;
   kcal.textContent=Math.round(t.kcal).toLocaleString();protein.textContent=Math.round(t.protein)+'g';
+  var hk=document.getElementById('forgeHomeKcalTarget'),hp=document.getElementById('forgeHomeProteinTarget');if(hk)hk.textContent='of '+target.min.toLocaleString()+'–'+target.max.toLocaleString()+' kcal';if(hp)hp.textContent='of '+target.protein+'g target';
   var kb=document.getElementById('forgeHomeKcalBar'),pb=document.getElementById('forgeHomeProteinBar');
-  if(kb){kb.style.width=Math.min(100,t.kcal/TARGET.max*100)+'%';kb.setAttribute('aria-valuenow',String(Math.round(t.kcal)));}
-  if(pb){pb.style.width=Math.min(100,t.protein/TARGET.protein*100)+'%';pb.setAttribute('aria-valuenow',String(Math.round(t.protein)));}
+  if(kb){kb.style.width=Math.min(100,t.kcal/target.max*100)+'%';kb.setAttribute('aria-valuenow',String(Math.round(t.kcal)));}
+  if(pb){pb.style.width=Math.min(100,t.protein/target.protein*100)+'%';pb.setAttribute('aria-valuenow',String(Math.round(t.protein)));}
   var count=MEALS.filter(function(m){return !!done[m.id];}).length;
   document.getElementById('forgeHomeMealCount').textContent=count+' / 2 dinners';
-  var msg=t.kcal<TARGET.min?Math.round(TARGET.min-t.kcal)+' kcal to reach your range':t.kcal>TARGET.max?Math.round(t.kcal-TARGET.max)+' kcal above your range':'Inside your calorie range';
-  msg+=' · '+(t.protein>=TARGET.protein?'Protein target reached':Math.round(TARGET.protein-t.protein)+'g protein to target');
+  var msg=t.kcal<target.min?Math.round(target.min-t.kcal)+' kcal to reach your range':t.kcal>target.max?Math.round(t.kcal-target.max)+' kcal above your range':'Inside your calorie range';
+  msg+=' · '+(t.protein>=target.protein?'Protein target reached':Math.round(target.protein-t.protein)+'g protein to target');
   document.getElementById('forgeHomeNutritionStatus').textContent=count+' of 2 dinner options added · '+msg;
  }
  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -46,8 +49,8 @@
   var box=document.createElement('section');box.id='forgeNutritionTracker';box.style.cssText='background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:14px;margin:0 0 16px;';
   box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><div><div style="font-size:10px;color:var(--accent-text);font-weight:800;letter-spacing:.1em">DAILY ADHERENCE</div><div style="font-size:18px;font-weight:800;color:var(--white)">Nutrition tracker</div></div><div id="forgeNutritionDate" style="font-size:10px;color:var(--grey)"></div></div>'+
    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">'+
-   '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Calories logged</div><div id="forgeNutKcal" style="font-size:23px;font-weight:800;color:var(--white)">0</div><div style="font-size:10px;color:var(--grey)">Target 1,700–1,900 kcal</div><div style="height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden"><div id="forgeNutKcalBar" style="height:100%;width:0;background:var(--accent)"></div></div></div>'+
-   '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Protein logged</div><div id="forgeNutProtein" style="font-size:23px;font-weight:800;color:var(--white)">0g</div><div style="font-size:10px;color:var(--grey)">Target 180g+</div><div style="height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden"><div id="forgeNutProteinBar" style="height:100%;width:0;background:var(--accent)"></div></div></div></div>'+
+   '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Calories logged</div><div id="forgeNutKcal" style="font-size:23px;font-weight:800;color:var(--white)">0</div><div style="font-size:10px;color:var(--grey)"><span id="forgeNutKcalTarget">Target 1,700–1,900 kcal</span></div><div style="height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden"><div id="forgeNutKcalBar" style="height:100%;width:0;background:var(--accent)"></div></div></div>'+
+   '<div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:11px"><div style="font-size:9px;color:var(--grey);text-transform:uppercase">Protein logged</div><div id="forgeNutProtein" style="font-size:23px;font-weight:800;color:var(--white)">0g</div><div style="font-size:10px;color:var(--grey)"><span id="forgeNutProteinTarget">Target 180g+</span></div><div style="height:5px;background:var(--border);border-radius:4px;margin-top:8px;overflow:hidden"><div id="forgeNutProteinBar" style="height:100%;width:0;background:var(--accent)"></div></div></div></div>'+
    '<div id="forgeNutStatus" style="font-size:11px;color:var(--mid);margin:10px 0 12px;line-height:1.5"></div>'+
    '<div style="font-size:10px;font-weight:800;color:var(--grey);letter-spacing:.08em;margin:8px 0">DINNER OPTIONS · CHOOSE THE ONE YOU EAT</div><div id="forgeNutMeals" style="display:flex;flex-direction:column;gap:7px"></div>'+
    '<div style="border-top:1px solid var(--border);margin-top:14px;padding-top:12px"><div style="font-size:12px;font-weight:800;color:var(--white)">Weekly consistency</div><div style="font-size:10px;color:var(--grey);margin:3px 0 8px">Based on actual entries saved in your food log. Empty days are not counted as zero.</div><div id="forgeNutWeek" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px"></div><div id="forgeNutWeekSummary" style="font-size:11px;color:var(--mid);margin-top:9px"></div></div>'+
@@ -55,25 +58,27 @@
   var first=host.querySelector('.sec-title');if(first&&first.parentNode)first.parentNode.insertBefore(box,first.nextSibling);else host.insertBefore(box,host.firstChild);
  }
  function render(){
+  var target=activeTargets();
   var log=cal(),today=log[day()]||[],t=totals(today),state=read(KEY),done=state[day()]||{};
   renderHomeSnapshot(t,done);
   var kcal=document.getElementById('forgeNutKcal'),prot=document.getElementById('forgeNutProtein');
   if(!kcal||!prot)return;
   document.getElementById('forgeNutritionDate').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   kcal.textContent=Math.round(t.kcal).toLocaleString();prot.textContent=Math.round(t.protein)+'g';
-  document.getElementById('forgeNutKcalBar').style.width=Math.min(100,t.kcal/TARGET.max*100)+'%';
-  document.getElementById('forgeNutProteinBar').style.width=Math.min(100,t.protein/TARGET.protein*100)+'%';
-  var status=t.kcal<TARGET.min?'Below calorie range by '+Math.round(TARGET.min-t.kcal)+' kcal':t.kcal>TARGET.max?'Above calorie range by '+Math.round(t.kcal-TARGET.max)+' kcal':'Inside your calorie range';
-  status+=' · '+(t.protein>=TARGET.protein?'Protein target reached':Math.round(TARGET.protein-t.protein)+'g protein to target');
+  var kt=document.getElementById('forgeNutKcalTarget'),pt=document.getElementById('forgeNutProteinTarget');if(kt)kt.textContent='Target '+target.min.toLocaleString()+'–'+target.max.toLocaleString()+' kcal';if(pt)pt.textContent='Target '+target.protein+'g+';
+  document.getElementById('forgeNutKcalBar').style.width=Math.min(100,t.kcal/target.max*100)+'%';
+  document.getElementById('forgeNutProteinBar').style.width=Math.min(100,t.protein/target.protein*100)+'%';
+  var status=t.kcal<target.min?'Below calorie range by '+Math.round(target.min-t.kcal)+' kcal':t.kcal>target.max?'Above calorie range by '+Math.round(t.kcal-target.max)+' kcal':'Inside your calorie range';
+  status+=' · '+(t.protein>=target.protein?'Protein target reached':Math.round(target.protein-t.protein)+'g protein to target');
   document.getElementById('forgeNutStatus').textContent=status;
   document.getElementById('forgeNutMeals').innerHTML=MEALS.map(function(m){
    var on=!!done[m.id];return '<div style="display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid '+(on?'var(--accent)':'var(--border)')+';border-radius:9px;padding:10px"><div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;color:var(--white)">'+esc(m.name)+'</div><div style="font-size:9px;color:var(--grey);margin-top:3px">'+esc(m.detail)+'</div><div style="font-size:10px;color:var(--accent-text);margin-top:4px">'+m.kcal+' kcal · '+m.protein+'g protein</div></div><button type="button" data-meal="'+m.id+'" style="flex-shrink:0;border:1px solid '+(on?'var(--accent)':'var(--border2)')+';background:'+(on?'var(--card)':'var(--surface)')+';color:var(--white);border-radius:8px;padding:8px 10px;font-size:10px;font-weight:800">'+(on?'✓ ADDED':'+ ADD')+'</button></div>';
   }).join('');
   var days=[],weekK=0,weekP=0;
   for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');var arr=log[k]||[],v=totals(arr),has=arr.length>0;days.push({label:d.toLocaleDateString('en-GB',{weekday:'short'}),has:has,kcal:v.kcal,protein:v.protein});if(has){weekK+=v.kcal;weekP+=v.protein;}}
-  document.getElementById('forgeNutWeek').innerHTML=days.map(function(d){var good=d.has&&d.kcal>=TARGET.min&&d.kcal<=TARGET.max&&d.protein>=TARGET.protein;return '<div style="text-align:center"><div style="height:48px;border-radius:6px;background:var(--card);border:1px solid var(--border);display:flex;align-items:end;overflow:hidden"><div style="width:100%;height:'+(d.has?Math.max(5,Math.min(100,d.kcal/TARGET.max*100)):0)+'%;background:'+(good?'var(--accent)':'var(--border2)')+'"></div></div><div style="font-size:8px;color:var(--grey);margin-top:4px">'+d.label+'</div><div style="font-size:8px;color:var(--mid)">'+(d.has?Math.round(d.kcal/100)/10+'k':'—')+'</div></div>';}).join('');
+  document.getElementById('forgeNutWeek').innerHTML=days.map(function(d){var good=d.has&&d.kcal>=target.min&&d.kcal<=target.max&&d.protein>=target.protein;return '<div style="text-align:center"><div style="height:48px;border-radius:6px;background:var(--card);border:1px solid var(--border);display:flex;align-items:end;overflow:hidden"><div style="width:100%;height:'+(d.has?Math.max(5,Math.min(100,d.kcal/target.max*100)):0)+'%;background:'+(good?'var(--accent)':'var(--border2)')+'"></div></div><div style="font-size:8px;color:var(--grey);margin-top:4px">'+d.label+'</div><div style="font-size:8px;color:var(--mid)">'+(d.has?Math.round(d.kcal/100)/10+'k':'—')+'</div></div>';}).join('');
   var count=days.filter(function(d){return d.has;}).length;
-  document.getElementById('forgeNutWeekSummary').textContent=count?count+' logged day'+(count===1?'':'s')+' · average '+Math.round(weekK/count)+' kcal and '+Math.round(weekP/count)+'g protein · '+days.filter(function(d){return d.has&&d.kcal>=TARGET.min&&d.kcal<=TARGET.max&&d.protein>=TARGET.protein;}).length+' days hit both targets':'No food entries logged this week yet.';
+  document.getElementById('forgeNutWeekSummary').textContent=count?count+' logged day'+(count===1?'':'s')+' · average '+Math.round(weekK/count)+' kcal and '+Math.round(weekP/count)+'g protein · '+days.filter(function(d){return d.has&&d.kcal>=target.min&&d.kcal<=target.max&&d.protein>=target.protein;}).length+' days hit both targets':'No food entries logged this week yet.';
  }
  function toggle(id){
   var state=read(KEY),done=state[day()]||{},log=cal(),arr=log[day()]||[],m=MEALS.find(function(x){return x.id===id;});if(!m)return;

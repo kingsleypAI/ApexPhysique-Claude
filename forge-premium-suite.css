@@ -104,3 +104,33 @@ body{font-family:'DM Sans',sans-serif!important}
 .forge-superset-tag{display:inline-flex;align-items:center;flex:0 0 auto;margin-left:5px;padding:3px 6px;border:1px solid rgba(210,220,228,.22);border-radius:5px;background:rgba(210,220,228,.08);color:#dce2e7;font-size:8px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
 #tab-program .wcard[data-superset] .whead{border-left:2px solid rgba(210,220,228,.5)}
 @media(max-width:420px){.forge-strength-plan{padding:11px}.forge-strength-grid{gap:7px}.forge-strength-grid>div{padding:8px}.forge-strength-grid span{font-size:9px}.forge-superset-tag{font-size:7px;padding:2px 4px;margin-left:3px}}
+
+/* Friend invite and personal nutrition profile. */
+.forge-personal-nutrition{margin:0 0 14px;padding:16px;border:1px solid var(--border2);border-radius:14px;background:linear-gradient(145deg,#1b2228,#101519);color:var(--white)}
+.forge-profile-eyebrow{font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--accent-text)}
+.forge-personal-nutrition h2{font-size:20px;margin:6px 0;color:var(--white)}
+.forge-profile-intro,.forge-profile-note{font-size:11px;line-height:1.6;color:var(--mid)}
+.forge-profile-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.forge-profile-form-grid label{display:flex;flex-direction:column;gap:5px;font-size:10px;color:var(--mid);font-weight:700}
+.forge-profile-form-grid input,.forge-profile-form-grid select{width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--border2);background:var(--card);color:var(--white);font:inherit;font-size:12px}
+.forge-profile-actions{display:flex;gap:8px;margin-top:12px}
+.forge-profile-primary,.forge-profile-secondary,.forge-profile-share button{padding:11px 12px;border-radius:8px;border:1px solid var(--border2);font-size:10px;font-weight:800;letter-spacing:.04em}
+.forge-profile-primary{flex:1;background:var(--accent);color:#fff;border-color:var(--accent)}
+.forge-profile-secondary,.forge-profile-share button{background:var(--surface);color:var(--white)}
+.forge-profile-macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 8px}
+.forge-profile-macros>div{padding:10px 5px;text-align:center;border:1px solid var(--border);border-radius:9px;background:var(--card)}
+.forge-profile-macros strong,.forge-profile-macros span{display:block}
+.forge-profile-macros strong{font-size:17px;color:var(--white)}
+.forge-profile-macros span{font-size:8px;color:var(--grey)}
+.forge-profile-subline{font-size:10px;color:var(--grey);margin-bottom:14px}
+.forge-personal-nutrition h3{font-size:13px;margin:14px 0 8px;color:var(--white)}
+.forge-meal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.forge-meal-grid>div{padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--card)}
+.forge-meal-grid b,.forge-meal-grid span{display:block}
+.forge-meal-grid b{font-size:10px;color:var(--white);margin-bottom:5px}
+.forge-meal-grid span{font-size:10px;line-height:1.5;color:var(--mid)}
+.forge-food-list{padding-left:18px;color:var(--mid);font-size:10px;line-height:1.7}
+.forge-profile-warning{padding:10px;border-radius:8px;background:rgba(255,170,70,.09);color:#f0bd78;font-size:10px;line-height:1.5}
+.forge-profile-share{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:9px;color:var(--grey)}
+.forge-profile-share code{flex:1;min-width:100%;overflow-wrap:anywhere;color:var(--mid);font-size:9px}
+@media(max-width:420px){.forge-profile-form-grid,.forge-meal-grid{grid-template-columns:1fr}.forge-profile-macros strong{font-size:15px}.forge-profile-actions{flex-direction:column}}

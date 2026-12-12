@@ -808,7 +808,8 @@ function renderCalories(){
   const totalProtein = entries.reduce((s,e) => s+(e.protein||0), 0);
   const totalCarbs = entries.reduce((s,e) => s+(e.carbs||0), 0);
   const totalFats = entries.reduce((s,e) => s+(e.fats||0), 0);
-  const target = CAL_TARGET;
+  const forgeTargets = typeof window.forgeGetNutritionTargets === 'function' ? window.forgeGetNutritionTargets() : null;
+  const target = forgeTargets ? forgeTargets.calories : CAL_TARGET;
   const pct = Math.min(Math.round(totalKcal/target*100), 100);
   const isOver = totalKcal > target;
   const remaining = target - totalKcal;
@@ -852,7 +853,7 @@ function renderCalories(){
       bar.className = 'cal-macro-fill' + (val > target ? ' over' : '');
     }
   };
-  setMacro('calProteinEaten', totalProtein, 180, 'calProteinBar');
+  setMacro('calProteinEaten', totalProtein, forgeTargets ? forgeTargets.protein : 180, 'calProteinBar');
   setMacro('calCarbsEaten', totalCarbs, 270, 'calCarbsBar');
   setMacro('calFatsEaten', totalFats, 80, 'calFatsBar');
 
@@ -912,11 +913,13 @@ function renderCalWeekSummary(){
 
   const avg = Math.round(days.reduce((s,d)=>s+d.kcal,0)/days.length);
   const maxKcal = Math.max(...days.map(d=>d.kcal));
+  const activeProfileTargets = typeof window.forgeGetNutritionTargets === 'function' ? window.forgeGetNutritionTargets() : null;
+  const weeklyTarget = activeProfileTargets ? activeProfileTargets.calories : 2800;
 
   let barsHtml = '<div style="display:flex;gap:4px;align-items:flex-end;height:60px;margin-bottom:6px;">';
   days.slice().reverse().forEach(d => {
     const h = Math.max(4, Math.round((d.kcal/maxKcal)*56));
-    const col = d.kcal > 2800 ? '#ff6b35' : d.kcal > 2400 ? 'var(--accent)' : '#aaaaaa';
+    const col = d.kcal > weeklyTarget+200 ? '#ff6b35' : d.kcal > weeklyTarget ? 'var(--accent)' : '#aaaaaa';
     barsHtml += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
       <div style="width:100%;height:${h}px;background:${col};border-radius:2px 2px 0 0"></div>
       <div style="font-size:8px;color:var(--grey)">${d.label}</div>
@@ -924,7 +927,7 @@ function renderCalWeekSummary(){
   });
   barsHtml += '</div>';
 
-  const diffFromTarget = avg - 2800;
+  const diffFromTarget = avg - weeklyTarget;
   const diffStr = diffFromTarget > 0 ? '+'+diffFromTarget : diffFromTarget.toString();
   const diffCol = Math.abs(diffFromTarget) < 150 ? 'var(--green)' : diffFromTarget > 0 ? '#ff6b35' : 'var(--accent)';
 
