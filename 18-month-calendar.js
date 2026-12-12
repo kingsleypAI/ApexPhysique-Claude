@@ -68,7 +68,7 @@ function buildMonthCalendar(){
     // Check if session was done (any exercises ticked that day)
     var doneThatDay = doneRaw[dateStr] ? Object.values(doneRaw[dateStr]).filter(Boolean).length : 0;
     var sessionDone = doneThatDay > 0 || !!manualSessions[dateStr]; // Any logged exercise or manual session marks training activity
-    var canToggle = !isFuture && dayType!=='rest' && !doneThatDay;
+    var canToggle = !isFuture && dayType!=='rest' && (!doneThatDay || !!manualSessions[dateStr]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+dateStr+'\')"' : ' disabled';
 
     var opacity = isFuture ? '0.25' : '1';
@@ -79,7 +79,7 @@ function buildMonthCalendar(){
     var textCol = sessionDone ? '#fff' : (isFuture ? 'var(--grey)' : 'var(--mid)');
     var dayNumCol = isToday ? 'var(--accent)' : (sessionDone ? '#fff' : 'var(--white)');
 
-    html += '<button type="button"'+click+' aria-label="'+d+(sessionDone?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:6px;padding:4px 2px;text-align:center;background:'+bg+';border:'+border+';opacity:'+opacity+';min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
+    html += '<button type="button"'+click+' aria-pressed="'+(sessionDone?'true':'false')+'" aria-label="'+d+(sessionDone?', workout logged, tap to unmark':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:6px;padding:4px 2px;text-align:center;background:'+bg+';border:'+border+';opacity:'+opacity+';min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:12px;font-weight:700;color:'+dayNumCol+';">'+d+'</div>'
       +(dayType!=='rest' ? '<div style="font-size:7px;font-weight:700;letter-spacing:0.04em;color:'+(sessionDone?'rgba(255,255,255,0.8)':colour)+';text-transform:uppercase;">'+label+'</div>' : '')
       +'</button>';

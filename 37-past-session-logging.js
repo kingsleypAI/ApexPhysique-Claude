@@ -38,7 +38,7 @@
     if(manual[key]){
       delete manual[key];
       localStorage.setItem(KEY,JSON.stringify(manual));
-      if(typeof tData==='object'&&tData)tData[tKey]=false;
+      if(!exerciseDone&&typeof tData==='object'&&tData)tData[tKey]=false;
       if(typeof saveAndRefresh==='function')saveAndRefresh();
       if(typeof renderTodayCard==='function')renderTodayCard();
       if(typeof showToast==='function')showToast('Workout unmarked for '+date.toLocaleDateString('en-GB'),2200);
