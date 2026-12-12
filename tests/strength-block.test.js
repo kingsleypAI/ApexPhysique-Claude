@@ -11,12 +11,15 @@ const nav=read('01-navigation.js');
 const shell=read('38-forge-app-shell.js');
 const worker=read('sw.js');
 
-test('top hamburger is removed while More still opens the secondary-section drawer',()=>{
+test('legacy drawer is removed and More opens its own working tools hub',()=>{
   assert.doesNotMatch(html,/id="hamburgerBtn"/);
-  assert.match(html,/id="navDrawer"/);
-  assert.match(shell,/toggleNav\(b\)/);
-  assert.match(nav,/function toggleNav\(trigger\)/);
-  assert.match(nav,/if\(!d\|\|!k\)return/);
+  assert.doesNotMatch(html,/id="navDrawer"/);
+  assert.match(shell,/id:'shopping'/);
+  assert.match(shell,/id:'more'/);
+  assert.match(shell,/more\.id='tab-more'/);
+  assert.match(shell,/data-more-action="export"/);
+  assert.match(shell,/data-more-action="import"/);
+  assert.match(shell,/window\.navTo\(b\.dataset\.target/);
 });
 
 test('accessory pairs are explicit and main compound lifts are not paired',()=>{
