@@ -12,7 +12,7 @@ const worker = read('sw.js');
 test('home dashboard script and stylesheet are loaded and cached', () => {
   assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
   assert.match(index, /36-home-dashboard\.js/);
-  assert.match(worker, /forge-static-v39/);
+  assert.match(worker, /forge-static-v40/);
   assert.ok(worker.includes('./forge-home-dashboard.css'));
   assert.ok(worker.includes('./36-home-dashboard.js'));
 });
@@ -31,4 +31,11 @@ test('home dashboard replaces stale timetable with explicit current nutrition ta
   assert.match(dashboard,/180g/);
   assert.match(theme,/forge-home-nutrition-card/);
   assert.match(theme,/forge-home-weekly-card/);
+});
+
+test('home calendar is compact while preserving tappable date cells and full-month control',()=>{
+ assert.match(theme,/#homeMiniCalGrid button\{min-height:38px!important/);
+ assert.match(theme,/#homeMiniCalGrid\{padding:7px 10px 8px!important/);
+ assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
+ assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
 });

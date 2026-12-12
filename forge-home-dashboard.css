@@ -55,3 +55,23 @@
 /* Calendar dates are direct, accessible workout toggles. */
 #homeMiniCalGrid button:focus-visible,#monthCalendar button:focus-visible{outline:2px solid #c5cbd1;outline-offset:2px}
 #homeMiniCalGrid button:disabled,#monthCalendar button:disabled{pointer-events:none}
+
+/* Compact calendar treatment: retain the workout hero, reduce calendar footprint. */
+#homeMiniCal{border-radius:15px!important;margin-bottom:10px!important}
+#homeMiniCalGrid{padding:7px 10px 8px!important}
+#homeMiniCalGrid>div:first-child[style*="grid-template-columns"]{gap:3px!important}
+#homeMiniCalGrid button{min-height:38px!important;border-radius:7px!important;padding:4px 1px!important}
+#homeMiniCalGrid button>div:first-child{font-size:8px!important;margin-bottom:1px!important}
+#homeMiniCalGrid button>div:nth-child(2){font-size:12px!important}
+#homeMiniCalGrid button>div:last-child{margin-top:2px!important;width:4px!important;height:4px!important}
+#homeMiniCalGrid>div[style*="justify-content:space-between"]{margin-top:7px!important;padding-top:7px!important}
+#homeMiniCalGrid>div[style*="justify-content:space-between"]>div>div:first-child{font-size:14px!important}
+#homeMiniCalGrid>div[style*="text-align:center;margin-top"]{margin-top:6px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"]{padding:0 10px 9px!important}
+#homeMiniCal .home-log-btn,#homeMiniCal button[onclick="goToTodayWorkout()"]{min-height:40px!important;padding:9px 10px!important}
+#homeMiniCalGrid button:focus-visible{outline-offset:1px}
+@media(max-width:420px){
+ #homeMiniCalGrid{padding:6px 8px 7px!important}
+ #homeMiniCalGrid button{min-height:35px!important}
+ #homeMiniCalGrid>div[style*="justify-content:space-between"]{margin-top:6px!important;padding-top:6px!important}
+}
