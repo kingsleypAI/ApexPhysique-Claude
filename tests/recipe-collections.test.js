@@ -27,15 +27,15 @@ test('collection switching toggles panels and accessible selected state',()=>{
   assert.match(css,/\.recipe-collection-panel\[hidden\]/);
 });
 
-test('all eight recipes remain in their intended collections',()=>{
+test('all twelve recipes remain in their intended collections',()=>{
   const everyday=html.slice(html.indexOf('id="recipeCollectionEveryday"'),html.indexOf('id="recipeCollectionSpecial"'));
   const special=html.slice(html.indexOf('id="recipeCollectionSpecial"'),html.indexOf('<!-- ===== SHOPPING ===== -->'));
   for(const name of ['Smoky Beef Chilli & Loaded Potatoes','Spiced Beef & Tomato Rice Bowl','Piri-Piri Paprika Chicken & Crispy Potatoes','Roopa-Style Tomato Chicken Curry & Rice']) assert.ok(everyday.includes(name),name);
-  for(const name of ['Sirloin with Herb Chimichurri & Charred Asparagus','Hot Honey Beef & Sweet Potato Bowls','Garlic-Herb Steak Bites & Crispy Potatoes','Steakhouse Peppercorn Sauce, Garlic Mushrooms & Greens']) assert.ok(special.includes(name),name);
+  for(const name of ['Sirloin with Herb Chimichurri & Charred Asparagus','Hot Honey Beef & Sweet Potato Bowls','Garlic-Herb Steak Bites & Crispy Potatoes','Steakhouse Peppercorn Sauce, Garlic Mushrooms & Greens','Cajun Chicken & Chorizo Jambalaya','Takeaway-Style Chinese Chicken Curry','Crispy Chilli Turkey Noodles','Creamy Peanut Satay Chicken Curry']) assert.ok(special.includes(name),name);
   assert.match(special,/aren't included in your weekly Aldi shopping totals/);
 });
 
 test('service worker cache includes the new recipe collection script',()=>{
-  assert.match(worker,/forge-static-v52/);
+  assert.match(worker,/forge-static-v53/);
   assert.match(worker,/\.\/42-recipe-collections\.js/);
 });
