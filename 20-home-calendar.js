@@ -60,7 +60,7 @@ function buildHomeWeeklyStrip(){
   var DAY_COL = {push:'var(--accent)',pull:'#aaaaaa',legs:'#777777',rest:'transparent'};
   var DAY_LETTERS = ['M','T','W','T','F','S','S'];
 
-  var out = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">';
+  var out = '<div class="home-week-dates" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">';
 
   for(var i=0;i<7;i++){
     var dt = new Date(monday);
@@ -83,7 +83,7 @@ function buildHomeWeeklyStrip(){
     var canToggle = !isFuture && !isRest && (!dayDone || !!manualSessions[ds]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
+    out += '<button class="home-week-date" type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:31px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:8px;font-weight:700;color:var(--grey);margin-bottom:1px;">'+DAY_LETTERS[i]+'</div>'
