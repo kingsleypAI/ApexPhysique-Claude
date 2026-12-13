@@ -7,7 +7,8 @@ const root = path.join(__dirname, '..');
 const source = fs.readFileSync(path.join(root, '46-training-intelligence.js'), 'utf8');
 const index = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-const sandbox = {};
+const sandbox = {document:{readyState:'loading',addEventListener(){}},addEventListener(){}};
+sandbox.window = sandbox;
 vm.runInNewContext(source, sandbox);
 const review = sandbox.forgeBuildTrainingReview;
 
