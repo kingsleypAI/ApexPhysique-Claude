@@ -244,3 +244,18 @@ body{font-family:'DM Sans',sans-serif!important}
 .forge-progress-intel-empty{font-size:10px;line-height:1.5;color:var(--mid)}
 .forge-progress-intelligence>p{font-size:9px;line-height:1.5;color:var(--grey);margin:10px 0 0}
 @media(max-width:360px){.forge-progress-intel-metrics{gap:5px}.forge-progress-intel-metrics>div{padding:8px 5px}.forge-progress-intel-metrics strong{font-size:10px}}
+
+/* FORGE Recovery Intelligence */
+.forge-recovery-card{margin:12px 0 16px;padding:15px;background:linear-gradient(145deg,#1c2329,#13181c);border:1px solid #303941;border-radius:15px;color:#f2f4f5}
+.forge-recovery-kicker{font-size:9px;font-weight:800;letter-spacing:.14em;color:#aeb8c0}
+.forge-recovery-card h3{font:700 16px 'Space Grotesk',sans-serif;margin:6px 0}
+.forge-recovery-intro{font-size:10px;line-height:1.5;color:#9da8b0;margin:0 0 12px}
+.forge-recovery-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.forge-recovery-fields label{display:block;min-width:0;font-size:10px;font-weight:700;color:#dce1e5}
+.forge-recovery-fields label span{display:block;min-height:22px;margin-top:3px;font-size:8px;font-weight:400;color:#8f9ba4}
+.forge-recovery-fields input,.forge-recovery-fields select{box-sizing:border-box;width:100%;min-width:0;margin-top:5px;padding:9px 6px;background:#0e1317;border:1px solid #39434b;border-radius:8px;color:#f3f5f6;font-size:12px}
+#forgeRecoverySave{width:100%;margin-top:10px;padding:11px;border:1px solid #58636b;border-radius:9px;background:#d8dfe4;color:#11171b;font-size:10px;font-weight:800;letter-spacing:.06em}
+.forge-recovery-result{margin-top:11px;font-size:11px;line-height:1.55;color:#e1e6e9}
+.forge-recovery-context{margin-top:7px;font-size:9px;line-height:1.5;color:#929da5}
+.forge-recovery-foot{font-size:8px;line-height:1.5;color:#78848d;margin:9px 0 0}
+@media(max-width:360px){.forge-recovery-fields{gap:5px}.forge-recovery-fields label{font-size:9px}.forge-recovery-fields label span{font-size:7px}}
