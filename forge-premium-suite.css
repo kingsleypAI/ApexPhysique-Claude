@@ -198,3 +198,15 @@ body{font-family:'DM Sans',sans-serif!important}
 .forge-intelligence-actions button{flex:1;min-height:38px;padding:8px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--white);font-size:9px;font-weight:800}
 .forge-intelligence-foot{font-size:9px;line-height:1.5;color:var(--grey);margin-top:9px}
 @media(max-width:360px){.forge-intelligence-card{padding:12px}.forge-intelligence-stat strong{font-size:13px}}
+
+
+/* Nutrition next-step coach */
+.forge-nutrition-next-step{margin:14px 0;padding:14px;background:linear-gradient(145deg,#202329,#17191d);border:1px solid var(--border2);border-radius:12px;color:var(--white)}
+.forge-nutrition-next-kicker{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--accent-text)}
+.forge-nutrition-next-title{font-size:15px;font-weight:800;margin:6px 0}
+.forge-nutrition-next-copy{font-size:11px;line-height:1.55;color:var(--mid);margin:0}
+.forge-nutrition-next-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+.forge-nutrition-next-stats>div{padding:9px;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:8px}
+.forge-nutrition-next-stats span{display:block;font-size:8px;color:var(--grey)}
+.forge-nutrition-next-stats strong{display:block;font-size:15px;color:var(--white);margin-top:4px;font-variant-numeric:tabular-nums}
+.forge-nutrition-next-note{font-size:9px;line-height:1.5;color:var(--grey);margin:9px 0 0}
