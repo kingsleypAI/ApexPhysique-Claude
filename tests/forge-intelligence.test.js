@@ -10,7 +10,7 @@ const source=read('44-forge-intelligence.js');
 test('daily briefing module is loaded and cached by the app shell',()=>{
  const html=read('index.html'),sw=read('sw.js');
  assert.match(html,/44-forge-intelligence\.js/);
- assert.match(sw,/forge-static-v56/);
+ assert.match(sw,/forge-static-v57/);
  assert.match(sw,/\.\/44-forge-intelligence\.js/);
 });
 
