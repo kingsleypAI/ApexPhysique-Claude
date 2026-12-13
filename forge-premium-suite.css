@@ -317,3 +317,20 @@ body{font-family:'DM Sans',sans-serif!important}
 .cream-rice-source a{color:var(--white);text-decoration:underline;text-underline-offset:2px}
 .cream-rice-macros{font-size:9px;color:var(--grey);margin:0 0 9px}
 @media(max-width:390px){.recipe-collection-switch{gap:4px;padding:4px}.recipe-collection-tab{padding:8px 6px;min-height:54px}.recipe-collection-tab span{font-size:8px;letter-spacing:.03em}.recipe-collection-tab small{font-size:7px}}
+
+
+/* Compact unified weekly review, nested inside the existing intelligence card */
+.forge-week-review{margin-top:12px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.forge-week-review-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;background:transparent;border:0;color:var(--white);text-align:left;cursor:pointer}
+.forge-week-review-toggle span:first-child{display:flex;flex-direction:column;gap:4px}
+.forge-week-review-toggle small{font-size:8px;letter-spacing:.13em;font-weight:800;color:var(--grey)}
+.forge-week-review-toggle strong{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700}
+.forge-week-review-chevron{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--border2);border-radius:50%;font-size:16px;color:var(--mid);flex-shrink:0}
+.forge-week-review-body{padding:0 0 12px}
+.forge-week-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.forge-week-review-metric{min-width:0;padding:9px 10px;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:3px}
+.forge-week-review-metric span{font-size:8px;letter-spacing:.09em;font-weight:800;color:var(--grey)}
+.forge-week-review-metric strong{font-family:'Space Grotesk',sans-serif;font-size:17px;line-height:1.2;color:var(--white);font-weight:700;overflow-wrap:anywhere}
+.forge-week-review-metric small{font-size:9px;color:var(--mid)}
+.forge-week-review-note{margin:10px 1px 0;font-size:10px;line-height:1.55;color:var(--mid)}
+.forge-week-review-foot{margin:8px 1px 0;font-size:8px;line-height:1.5;color:var(--grey)}
