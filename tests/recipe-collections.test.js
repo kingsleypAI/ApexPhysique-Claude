@@ -36,6 +36,6 @@ test('all twelve recipes remain in their intended collections',()=>{
 });
 
 test('service worker cache includes the new recipe collection script',()=>{
-  assert.match(worker,/forge-static-v53/);
+  assert.match(worker,/forge-static-v54/);
   assert.match(worker,/\.\/42-recipe-collections\.js/);
 });

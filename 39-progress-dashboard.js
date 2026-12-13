@@ -1,7 +1,7 @@
 /* FORGE Progress dashboard — reads existing check-ins, workout logs and exercise PRs. */
 (function(){
  'use strict';
- var TARGET=85;
+ function goalTarget(){var p=typeof window.forgeGetNutritionProfile==='function'?window.forgeGetNutritionProfile():null;var n=p&&Number(p.goalWeight);return Number.isFinite(n)&&n>=35&&n<=300?n:85;}
  function safe(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function localDate(date){var p=String(date||'').split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2],12):null;}
  function fmtDate(date){var d=localDate(date);return d&&Number.isFinite(d.getTime())?d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):safe(date);}
@@ -43,12 +43,12 @@
   var page=ensure();if(!page)return;
   var history=getHistory(),latest=history[0]||null,valid=history.filter(function(x){return num(x.weight)>0;}),first=valid.length?valid[valid.length-1]:null;
   var weight=latest?num(latest.weight):null,bf=latest?num(latest.bf):null,change=weight!==null&&first&&num(first.weight)!==null?weight-num(first.weight):null;
-  var toGoal=weight===null?null:Math.max(0,weight-TARGET);
+  var target=goalTarget(),toGoal=weight===null?null:Math.max(0,weight-target);
   var sessions=getActivity(),now=new Date(),monday=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
   var weekCount=sessions.filter(function(date){var d=localDate(date);return d&&d>=monday&&d<=now;}).length;
   var stats=[
    {label:'CURRENT WEIGHT',value:weight===null?'—':weight.toFixed(1)+'kg',note:latest?fmtDate(latest.date):'No check-in yet'},
-   {label:'TO 85KG GOAL',value:toGoal===null?'—':toGoal.toFixed(1)+'kg',note:toGoal===0?'Goal reached':'Remaining'},
+   {label:'TO '+target+'KG GOAL',value:toGoal===null?'—':toGoal.toFixed(1)+'kg',note:toGoal===0?'Goal reached':'Remaining'},
    {label:'TOTAL SESSIONS',value:String(sessions.length),note:weekCount+' this week'},
    {label:'CHECK-INS',value:String(history.length),note:'Saved readings'}
   ];
