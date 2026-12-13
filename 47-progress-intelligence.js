@@ -3,7 +3,7 @@
 (function(){
  'use strict';
  function number(v){var n=Number(v);return Number.isFinite(n)?n:null;}
- function dateValue(v){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(v||'')))return null;var p=v.split('-').map(Number);var d=new Date(p[0],p[1]-1,p[2],12);return Number.isFinite(d.getTime())?d:null;}
+ function dateValue(v){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(v||'')))return null;var p=v.split('-').map(Number);var d=new Date(p[0],p[1]-1,p[2],12);return Number.isFinite(d.getTime())?d:null;}
  function forgeBuildProgressInsights(data){
   data=data||{};var history=Array.isArray(data.history)?data.history:[],target=number(data.target);
   var rows=history.map(function(x){return x&&{date:String(x.date||''),weight:number(x.weight),bf:number(x.bf)};}).filter(function(x){return x&&dateValue(x.date)&&x.weight>0;});
