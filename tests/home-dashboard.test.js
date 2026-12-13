@@ -12,7 +12,7 @@ const worker = read('sw.js');
 test('home dashboard script and stylesheet are loaded and cached', () => {
   assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
   assert.match(index, /36-home-dashboard\.js/);
-  assert.match(worker, /forge-static-v61/);
+  assert.match(worker, /forge-static-v62/);
   assert.ok(worker.includes('./forge-home-dashboard.css'));
   assert.ok(worker.includes('./36-home-dashboard.js'));
 });
@@ -38,6 +38,8 @@ test('home calendar is compact while preserving tappable date cells and full-mon
  assert.match(theme,/#homeMiniCalGrid\{padding:7px 10px 8px!important/);
  assert.match(read('20-home-calendar.js'),/toggleCalendarView/);
  assert.match(read('20-home-calendar.js'),/forgeToggleCalendarDate/);
+ assert.match(read('20-home-calendar.js'),/home-week-workout-label/);
+ assert.match(read('20-home-calendar.js'),/FULL CALENDAR/);
 });
 
 test('home calendar uses the tighter second-pass compact layout without removing month access',()=>{
@@ -50,3 +52,5 @@ test('home calendar uses the tighter second-pass compact layout without removing
 });
 
 test('homepage nutrition targets can be refreshed from a saved personal profile',()=>{assert.match(dashboard,/forgeRefreshHomeNutritionTargets/);assert.match(dashboard,/forgeHomeTargetCalories/);assert.match(dashboard,/forgeHomeTargetProtein/);});
+
+test('compact weekly bar labels each day with its scheduled workout or rest day',()=>{const cal=read('20-home-calendar.js');assert.match(cal,/var workoutLabel = isRest \? 'REST' : String\(dtype \|\| 'TRAIN'\)\.toUpperCase\(\)/);assert.match(cal,/home-week-workout-label/);assert.match(theme,/#homeMiniCalGrid \.home-week-workout-label/);assert.match(theme,/#homeMiniCal>div\[style\*="padding:0 12px 12px"\] button\[onclick="goToTodayWorkout\(\)"\]\{display:none!important/);});

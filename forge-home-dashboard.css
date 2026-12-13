@@ -84,3 +84,33 @@
 #homeMiniCalGrid .home-week-stats{margin-top:6px!important;padding-top:6px!important}
 #forgeHomeRestDayControls{display:block!important;visibility:visible!important}
 .forge-home-schedule-settings #forgeHomeRestDayControls select{min-height:38px}
+
+
+/* Compact weekly bar: the week is a glanceable control, not a second dashboard. */
+#homeMiniCal{border-radius:14px!important;overflow:hidden}
+#homeMiniCal>div:first-child{padding:9px 12px 8px!important;min-height:62px}
+#homeMiniCal>div:first-child #todayIcon{font-size:21px!important}
+#homeMiniCal>div:first-child #todayName{font-size:14px!important}
+#homeMiniCal>div:first-child #todaySub{font-size:10px!important}
+#homeMiniCal>div:first-child #todayPhaseBig{display:none!important}
+#homeMiniCalGrid{padding:8px 9px 7px!important}
+#homeMiniCalGrid .home-week-dates{gap:5px!important}
+#homeMiniCalGrid .home-week-date{min-height:53px!important;padding:5px 1px!important;border-radius:9px!important;gap:1px}
+#homeMiniCalGrid .home-week-date>div:first-child{font-size:8px!important;letter-spacing:.04em}
+#homeMiniCalGrid .home-week-date>div:nth-child(2){font-size:13px!important;line-height:1.1}
+#homeMiniCalGrid .home-week-workout-label{font-size:7px;font-weight:800;letter-spacing:.025em;color:#aeb7be;line-height:1.1;margin-top:2px;white-space:nowrap}
+#homeMiniCalGrid .home-week-date[aria-pressed="true"] .home-week-workout-label{color:#fff}
+#homeMiniCalGrid .home-week-stats{margin-top:7px!important;padding-top:7px!important}
+#homeMiniCalGrid .home-week-stats>div>div:first-child{font-size:13px!important}
+#homeMiniCalGrid .home-week-month-link{margin-top:5px!important}
+#homeMiniCalGrid .home-week-month-link span{font-size:9px!important;letter-spacing:.08em;text-decoration:none!important;font-weight:800}
+#homeMiniCal>div[style*="padding:0 12px 12px"]{padding:0 10px 8px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"] button{min-height:36px!important;padding:8px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"] button[onclick="goToTodayWorkout()"]{display:none!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"] .home-log-btn{width:100%;min-height:36px!important}
+.forge-home-schedule-settings{margin-top:0!important}
+@media(max-width:380px){
+ #homeMiniCalGrid .home-week-dates{gap:3px!important}
+ #homeMiniCalGrid .home-week-date{min-height:49px!important}
+ #homeMiniCalGrid .home-week-workout-label{font-size:6px}
+}
