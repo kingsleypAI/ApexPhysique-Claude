@@ -114,3 +114,17 @@
  #homeMiniCalGrid .home-week-date{min-height:49px!important}
  #homeMiniCalGrid .home-week-workout-label{font-size:6px}
 }
+
+
+/* Rest-day control is a first-class Home action, not hidden in a collapsed accordion. */
+.forge-home-rest-day-card{padding:13px 14px;margin:0 0 12px;background:#151b1f;border:1px solid #303940;border-radius:14px}
+.forge-home-rest-day-card .forge-home-card-head{margin-bottom:9px}
+.forge-home-rest-title{margin-top:4px;font:700 15px/1.15 'Space Grotesk',sans-serif;color:#f1f3f5}
+.forge-home-rest-hint{font-size:9px;color:#9da7af;white-space:nowrap}
+#forgeHomeRestDayControls{display:block!important;visibility:visible!important;padding:0!important}
+#forgeHomeRestDayControls>div:first-child{display:flex!important;align-items:center;gap:7px!important}
+#forgeHomeRestDayControls label{font-size:10px!important;color:#aeb7be!important}
+#forgeHomeRestDayControls select{min-height:40px!important;flex:1!important}
+#forgeHomeRestDayControls button{min-height:40px!important}
+#weeklyRestDayStatus{font-size:10px!important;line-height:1.4;padding:2px 0}
+#forgeHomeRestDayControls>div:last-child{margin-top:5px!important}
