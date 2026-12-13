@@ -225,3 +225,22 @@ body{font-family:'DM Sans',sans-serif!important}
 .forge-training-review-item p{font-size:10px;line-height:1.5;color:var(--mid);margin:0}
 .forge-training-review-empty{font-size:10px;line-height:1.5;color:var(--mid)}
 .forge-training-review-note{font-size:9px;line-height:1.5;color:var(--grey);margin:10px 0 0}
+
+/* FORGE Progress Intelligence */
+.forge-progress-intelligence{margin:12px 0 16px;padding:14px;background:linear-gradient(145deg,#202329,#17191d);border:1px solid var(--border2);border-radius:12px;color:var(--white)}
+.forge-progress-intel-kicker{font-size:9px;font-weight:800;letter-spacing:.13em;color:var(--accent-text)}
+.forge-progress-intelligence h2{font-size:15px;margin:6px 0 11px}
+.forge-progress-intel-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.forge-progress-intel-metrics>div{min-width:0;padding:9px 7px;border:1px solid var(--border);border-radius:8px;background:rgba(255,255,255,.025)}
+.forge-progress-intel-metrics span,.forge-progress-intel-metrics strong{display:block}
+.forge-progress-intel-metrics span{font-size:8px;color:var(--grey)}
+.forge-progress-intel-metrics strong{font-size:12px;color:var(--white);margin-top:5px;overflow-wrap:anywhere}
+.forge-progress-intel-copy{font-size:10px;line-height:1.55;color:var(--mid);margin-top:10px}
+.forge-progress-intel-sub{font-size:9px;line-height:1.5;color:var(--grey);margin-top:7px}
+.forge-progress-intel-strength-title{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--accent-text);margin:13px 0 6px}
+.forge-progress-intel-best{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--border);font-size:10px;color:var(--mid)}
+.forge-progress-intel-best strong{color:var(--white);white-space:nowrap}
+.forge-progress-intel-best small{font-size:9px;color:var(--grey)}
+.forge-progress-intel-empty{font-size:10px;line-height:1.5;color:var(--mid)}
+.forge-progress-intelligence>p{font-size:9px;line-height:1.5;color:var(--grey);margin:10px 0 0}
+@media(max-width:360px){.forge-progress-intel-metrics{gap:5px}.forge-progress-intel-metrics>div{padding:8px 5px}.forge-progress-intel-metrics strong{font-size:10px}}
