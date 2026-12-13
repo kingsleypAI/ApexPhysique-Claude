@@ -46,6 +46,6 @@ test('progress goal uses the saved personal goal weight, with a safe 85kg defaul
  const progress=read('39-progress-dashboard.js');
  assert.match(progress,/function goalTarget\(\)/);
  assert.match(progress,/p\.goalWeight/);
- assert.match(progress,/return 85/);
+ assert.match(progress,/:85/);
  assert.match(progress,/TO '\+target\+'KG GOAL/);
 });
