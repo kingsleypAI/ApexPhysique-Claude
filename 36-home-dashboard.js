@@ -31,16 +31,17 @@
     intro.innerHTML='<span>YOUR DAY</span><span class="forge-home-section-line"></span>';
     home.insertBefore(intro,hero);
 
-    // Move schedule controls out of the main workout card; keep their original IDs and handlers.
+    // Keep the weekly rest-day control visible on Home: it was previously hidden
+    // inside a collapsed accordion, making the core schedule setting hard to find.
+    var scheduleSection=null;
     var restSelect=document.getElementById('weeklyRestDaySelect');
     var controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;
-    if(controls) controls.id='forgeHomeRestDayControls';
-    if(controls && controls.parentNode===hero){
-      var details=document.createElement('details');
-      details.className='forge-home-schedule-settings';
-      details.innerHTML='<summary><span>Schedule settings</span><span class="forge-home-settings-hint">Change weekly rest day</span></summary>';
-      details.appendChild(controls);
-      hero.after(details);
+    if(controls){
+      controls.id='forgeHomeRestDayControls';
+      scheduleSection=document.createElement('section');
+      scheduleSection.className='forge-home-rest-day-card';
+      scheduleSection.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">YOUR WEEK</div><div class="forge-home-rest-title">Rest day</div></div><span class="forge-home-rest-hint">Change any time</span></div>';
+      scheduleSection.appendChild(controls);
     }
 
     // The old timetable contains fixed clock times and an obsolete evening gym slot.
@@ -57,6 +58,7 @@
       +'<div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">1,700–1,900</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">180g</strong><small>daily target</small></div></div>'
       +'<p class="forge-home-note">Log what you actually eat to track progress against these targets.</p>';
     hero.after(nutrition);
+    if(scheduleSection) nutrition.after(scheduleSection);
     window.forgeRefreshHomeNutritionTargets();
 
     // Bring the existing live weekly split and water/cardio trackers out of the
