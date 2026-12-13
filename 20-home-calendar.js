@@ -104,7 +104,7 @@ function buildHomeWeeklyStrip(){
     if((allDone[ds2] && Object.values(allDone[ds2]).some(Boolean)) || manualSessions[ds2]) totalThisWeek++;
   }
 
-  out += '<div style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">'
+  out += '<div class="home-week-stats" style="display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">'
     +'<div style="text-align:center;flex:1;">'
     +'<div style="font-family:Space+Grotesk,sans-serif;font-size:16px;font-weight:800;color:var(--white);">'+totalThisWeek+'</div>'
     +'<div style="font-size:9px;color:var(--grey);text-transform:uppercase;letter-spacing:0.04em;">training days</div>'
@@ -115,7 +115,7 @@ function buildHomeWeeklyStrip(){
     +'<div style="font-size:9px;color:var(--grey);text-transform:uppercase;letter-spacing:0.04em;">to goal</div>'
     +'</div>'
     +'</div>'
-    +'<div style="text-align:center;margin-top:10px;">'
+    +'<div class="home-week-month-link" style="text-align:center;margin-top:10px;">'
     +'<span onclick="toggleCalendarView()" style="font-size:10px;color:var(--grey);text-decoration:underline;cursor:pointer;-webkit-tap-highlight-color:transparent;">See full month</span>'
     +'</div>';
 
