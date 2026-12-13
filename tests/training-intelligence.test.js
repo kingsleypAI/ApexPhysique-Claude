@@ -59,6 +59,6 @@ test('review shows only the three most recently logged eligible strength exercis
 
 test('module is loaded and cached by the offline app shell', () => {
   assert.match(index,/46-training-intelligence\.js/);
-  assert.match(sw,/forge-static-v58/);
+  assert.match(sw,/forge-static-v59/);
   assert.match(sw,/\.\/46-training-intelligence\.js/);
 });
