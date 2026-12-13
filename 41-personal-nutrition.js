@@ -40,5 +40,5 @@ function init(){profile=read();ensure();if(invite){inviteMode();if(typeof window
 window.addEventListener('storage',function(e){if(e.key===KEY){profile=read();if(profile&&document.getElementById('forgeProfileForm'))renderOutput();refreshApp();}});
 window.forgeGetNutritionTargets=()=>profile?calculate(profile):null;
 window.forgeGetNutritionProfile=()=>profile?JSON.parse(JSON.stringify(profile)):null;
-if(invite||read()){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
