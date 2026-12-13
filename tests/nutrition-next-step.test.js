@@ -13,7 +13,7 @@ vm.runInNewContext(source,{window,document});
 
 test('nutrition coach is loaded and cached offline',()=>{
  assert.match(html,/45-nutrition-next-step\.js/);
- assert.match(sw,/forge-static-v55/);
+ assert.match(sw,/forge-static-v56/);
  assert.match(sw,/\.\/45-nutrition-next-step\.js/);
 });
 
