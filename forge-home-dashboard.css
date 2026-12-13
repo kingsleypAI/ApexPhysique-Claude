@@ -7,7 +7,8 @@
 .forge-home-section-heading{display:flex;align-items:center;gap:12px;margin:2px 2px 11px;font-size:9px;font-weight:800;letter-spacing:.17em;color:#aeb7be}
 .forge-home-section-line{height:1px;flex:1;background:#2b3339}
 #homeMiniCal{margin-bottom:12px!important}
-#homeMiniCal>div:nth-child(4){display:none!important}
+/* Keep the rest-day selector visible; it is moved into the Schedule settings accordion by the dashboard script. */
+#forgeHomeRestDayControls{display:block!important;}
 .forge-home-schedule-settings{margin:0 0 16px;border:1px solid #303940;border-radius:12px;background:#111619;overflow:hidden}
 .forge-home-schedule-settings summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;color:#e3e7ea;font-size:11px;font-weight:700}
 .forge-home-schedule-settings summary::-webkit-details-marker{display:none}
@@ -75,3 +76,11 @@
  #homeMiniCalGrid button{min-height:35px!important}
  #homeMiniCalGrid>div[style*="justify-content:space-between"]{margin-top:6px!important;padding-top:6px!important}
 }
+
+
+/* Keep the Home calendar compact; the full month remains opt-in. */
+#homeMiniCalGrid .home-week-dates button{min-height:32px!important}
+#homeMiniCalGrid>div[style*="grid-template-columns:repeat(7,1fr)"] button{min-height:32px!important}
+#homeMiniCalGrid .home-week-stats{margin-top:6px!important;padding-top:6px!important}
+#forgeHomeRestDayControls{display:block!important;visibility:visible!important}
+.forge-home-schedule-settings #forgeHomeRestDayControls select{min-height:38px}
