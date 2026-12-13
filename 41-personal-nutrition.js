@@ -35,7 +35,7 @@ function inviteMode(){
  ['forgeLegacyHomeMealPlan'].forEach(id=>{var el=document.getElementById(id);if(el)el.hidden=true;});
  var dinner=document.getElementById('forgeNutMeals');if(dinner){dinner.hidden=true;if(dinner.previousElementSibling)dinner.previousElementSibling.hidden=true;}
 }
-function refreshApp(){if(window.renderCalories)window.renderCalories();if(window.renderForgeNutrition)window.renderForgeNutrition();if(window.forgeRefreshHomeNutritionTargets)window.forgeRefreshHomeNutritionTargets();}
+function refreshApp(){if(window.renderCalories)window.renderCalories();if(window.renderForgeNutrition)window.renderForgeNutrition();if(window.forgeRefreshHomeNutritionTargets)window.forgeRefreshHomeNutritionTargets();if(window.renderForgeProgressDashboard)window.renderForgeProgressDashboard();if(window.forgeRenderIntelligence)window.forgeRenderIntelligence();}
 function init(){profile=read();ensure();if(invite){inviteMode();if(typeof window.navTo==='function')window.navTo('nutrition','Nutrition');}if(profile){renderOutput();var savedForm=document.getElementById('forgeProfileForm');if(savedForm)savedForm.hidden=true;}refreshApp();}
 window.addEventListener('storage',function(e){if(e.key===KEY){profile=read();if(profile&&document.getElementById('forgeProfileForm'))renderOutput();refreshApp();}});
 window.forgeGetNutritionTargets=()=>profile?calculate(profile):null;
