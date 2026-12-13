@@ -74,6 +74,7 @@ function buildHomeWeeklyStrip(){
     var isFuture = dt > now && !isToday;
     var trained = dayDone > 0 || !!manualSessions[ds];
     var isRest = dtype === 'rest';
+    var workoutLabel = isRest ? 'REST' : String(dtype || 'TRAIN').toUpperCase();
 
     var bg = trained ? col : (isToday ? 'rgba(190,200,208,0.12)' : 'var(--surface)');
     var border = isToday ? '2px solid var(--accent)' : '1px solid var(--border)';
@@ -88,6 +89,7 @@ function buildHomeWeeklyStrip(){
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:8px;font-weight:700;color:var(--grey);margin-bottom:1px;">'+DAY_LETTERS[i]+'</div>'
       +'<div style="font-size:10px;font-weight:700;color:'+numCol+';">'+dt.getDate()+'</div>'
+      +'<div class="home-week-workout-label">'+workoutLabel+'</div>'
       +(!isRest ? '<div style="width:4px;height:4px;border-radius:50%;background:'
         +(trained?'rgba(255,255,255,0.6)':col)+';margin-top:1px;"></div>' : '<div style="width:5px;height:5px;margin-top:3px;"></div>')
       +'</button>';
@@ -116,7 +118,7 @@ function buildHomeWeeklyStrip(){
     +'</div>'
     +'</div>'
     +'<div class="home-week-month-link" style="text-align:center;margin-top:10px;">'
-    +'<span onclick="toggleCalendarView()" style="font-size:10px;color:var(--grey);text-decoration:underline;cursor:pointer;-webkit-tap-highlight-color:transparent;">See full month</span>'
+    +'<span onclick="toggleCalendarView()" style="font-size:10px;color:var(--grey);text-decoration:underline;cursor:pointer;-webkit-tap-highlight-color:transparent;">FULL CALENDAR</span>'
     +'</div>';
 
   el.innerHTML = out;
