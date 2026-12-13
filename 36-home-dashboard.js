@@ -12,6 +12,9 @@
     var hero=document.getElementById('homeMiniCal');
     if(!home||!hero||home.dataset.forgeDashboardReady==='true') return;
     home.dataset.forgeDashboardReady='true';
+    // Always start Home in its compact weekly strip; users can still open the month view on demand.
+    if(localStorage.getItem('forge_cal_expanded')==='true') localStorage.setItem('forge_cal_expanded','false');
+    if(typeof buildHomeWeeklyStrip==='function') buildHomeWeeklyStrip();
 
     var header=document.createElement('header');
     header.className='forge-home-header';
@@ -29,8 +32,10 @@
     home.insertBefore(intro,hero);
 
     // Move schedule controls out of the main workout card; keep their original IDs and handlers.
-    var controls=hero.children[3];
-    if(controls){
+    var restSelect=document.getElementById('weeklyRestDaySelect');
+    var controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;
+    if(controls) controls.id='forgeHomeRestDayControls';
+    if(controls && controls.parentNode===hero){
       var details=document.createElement('details');
       details.className='forge-home-schedule-settings';
       details.innerHTML='<summary><span>Schedule settings</span><span class="forge-home-settings-hint">Change weekly rest day</span></summary>';
