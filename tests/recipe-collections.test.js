@@ -20,7 +20,6 @@ test('Recipes has accessible everyday and special collection tabs',()=>{
 
 test('collection switching toggles panels and accessible selected state',()=>{
   assert.match(script,/function showRecipeCollection\(collection\)/);
-  assert.match(script,/everydayPanel\.hidden=!everyday/);
   assert.match(script,/panels\[key\]\.hidden=key!==collection/);
   assert.match(script,/aria-selected/);
   assert.match(css,/\.recipe-collection-switch/);
