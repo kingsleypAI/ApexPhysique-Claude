@@ -59,7 +59,7 @@
  }
  window.forgeBuildRecoveryInsight=forgeBuildRecoveryInsight;window.renderForgeRecoveryIntelligence=render;
  function init(){
-  render();window.addEventListener('storage',function(e){if(!e.key||[KEY,'apx_done_v1','forge_manual_sessions_v1','apx_calories_v1].includes(e.key))render();});
+  render();window.addEventListener('storage',function(e){if(!e.key||[KEY,'apx_done_v1','forge_manual_sessions_v1','apx_calories_v1'].includes(e.key))render();});
   document.addEventListener('forgeRecoveryLogged',render);document.addEventListener('visibilitychange',function(){if(!document.hidden)render();});
   ['logToday','logSessionForDate','calAddEntry'].forEach(function(name){var fn=window[name];if(typeof fn==='function'&&!fn.__forgeRecoveryWrapped){var wrapped=function(){var result=fn.apply(this,arguments);render();return result;};wrapped.__forgeRecoveryWrapped=true;window[name]=wrapped;}});
  }
