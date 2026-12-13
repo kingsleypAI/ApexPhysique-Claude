@@ -17,7 +17,10 @@ test('special dinner collection is separate from budget recipes and contains eig
   assert.match(section,/Sarah Cook/);
   assert.match(section,/Helen Upshall/);
   assert.match(section,/Tom Kerridge/);
-  assert.match(section,/Good Food team/);\n  assert.match(section,/Lulu Grimes/);\n  assert.match(section,/Esther Clark/);\n  assert.match(section,/Dominique Woolf/);\n  assert.match(section,/passata \(carton, not tinned\)/);
+  assert.match(section,/Good Food team/);;
+  assert.match(section,/Lulu Grimes/);
+  assert.match(section,/Esther Clark/);
+  assert.match(section,/Dominique Woolf/);\n  assert.match(section,/passata \(carton, not tinned\)/);
   assert.match(section,/aren't included in your weekly Aldi shopping totals/);
 });
 
