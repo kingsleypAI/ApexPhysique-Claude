@@ -1285,6 +1285,9 @@
     <button type="button" class="recipe-collection-tab" id="recipeTabSpecial" role="tab" aria-selected="false" aria-controls="recipeCollectionSpecial" onclick="showRecipeCollection('special')">
       <span>SPECIAL DINNERS</span><small>8 recipes · occasional treats</small>
     </button>
+    <button type="button" class="recipe-collection-tab" id="recipeTabCreamRice" role="tab" aria-selected="false" aria-controls="recipeCollectionCreamRice" onclick="showRecipeCollection('creamRice')">
+      <span>CREAM OF RICE</span><small>5 desserts · warm & chilled</small>
+    </button>
   </div>
   <div id="recipeCollectionEveryday" class="recipe-collection-panel" role="tabpanel" aria-labelledby="recipeTabEveryday">
   <div class="prep-banner">
@@ -1395,6 +1398,13 @@
 
 </div>
   </div>
+
+<div id="recipeCollectionCreamRice" class="recipe-collection-panel" role="tabpanel" aria-labelledby="recipeTabCreamRice" hidden>
+<div class="divider"><div class="div-line"></div><div class="div-text">Cream of rice desserts · warm & chilled</div><div class="div-line"></div></div>
+<div class="cream-rice-intro">Built around your plain cream of rice powder. Every recipe specifies the whey flavour and extras needed. These are adaptations of named human-created recipes, with original creators and links credited on each card.</div>
+<div id="creamRiceDessertCards"></div>
+<div class="cream-rice-footnote">Macros are estimates for adapted portions, not figures supplied by the original creators. They vary by cream of rice, whey, yoghurt and toppings. Use your own packet labels when logging.</div>
+</div>
 
 <!-- ===== SHOPPING ===== -->
 <div id="tab-shopping" class="section">
@@ -1560,5 +1570,6 @@
 <script src="./46-training-intelligence.js"></script>
 <script src="./47-progress-intelligence.js"></script>
 <script src="./48-recovery-intelligence.js"></script>
+<script src="./49-cream-rice-desserts.js"></script>
 </body>
 </html>
