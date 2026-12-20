@@ -58,7 +58,10 @@
       +'<div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">1,700–1,900</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">180g</strong><small>daily target</small></div></div>'
       +'<p class="forge-home-note">Log what you actually eat to track progress against these targets.</p>';
     hero.after(nutrition);
-    if(scheduleSection) nutrition.after(scheduleSection);
+    // Keep the schedule control directly under the compact week strip so it is
+    // immediately discoverable rather than buried below nutrition cards.
+    if(scheduleSection) hero.after(scheduleSection);
+    if(typeof window.refreshWeeklyRestDayControl==='function') window.refreshWeeklyRestDayControl();
     window.forgeRefreshHomeNutritionTargets();
 
     // Bring the existing live weekly split and water/cardio trackers out of the
