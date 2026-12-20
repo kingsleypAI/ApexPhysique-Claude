@@ -27,6 +27,7 @@ function createHarness(today = '2026-11-16T12:00:00') {
     localStorage,
     alert(message) { alerts.push(String(message)); },
     location: { reload() { reloads++; } },
+    document: { readyState: 'complete', getElementById() { return null; }, addEventListener() {} },
     forgeLocalDateKey(date) {
       const d = date instanceof Date ? date : new Date(date);
       return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -156,7 +157,7 @@ test('picker preview leaves persisted rest day unchanged until Apply', () => {
   assert.equal(h.api.getWorkoutRestDayWeekday('2026-11-21T12:00:00'), 4);
   assert.equal(h.api.applyWeeklyRestDaySelection(), true);
   assert.equal(h.api.getWorkoutRestDayWeekday('2026-11-21T12:00:00'), 5);
-  assert.equal(h.reloads, 1);
+  assert.equal(h.reloads, 0);
 });
 
 
@@ -203,4 +204,26 @@ test('dinner-first Aldi plan includes lean beef, existing protein powder and wee
   assert.match(smart, /beefDinner/);
   assert.match(smart, /Log your actual office breakfast and lunch manually/);
   assert.doesNotMatch(nutrition + shopping, /~1,870 kcal · ~187g protein daily/);
+});
+
+test('rest-day control hydrates from saved schedule and applies without a page reload', () => {
+  const h = createHarness('2026-11-21T12:00:00');
+  h.values.set('forge_weekly_rest_days_v1', JSON.stringify({ '2026-11-16': '2026-11-20' }));
+  const status = { textContent: '' }, select = { value: '' }, apply = { disabled: false };
+  h.api.document = { readyState: 'complete', getElementById(id) { return id === 'weeklyRestDaySelect' ? select : id === 'weeklyRestDayStatus' ? status : id === 'weeklyRestDayApply' ? apply : null; }, addEventListener() {} };
+  h.api.refreshWeeklyRestDayControl();
+  assert.equal(select.value, '5');
+  assert.equal(h.api.moveWorkoutRestDayToWeekday(4), true);
+  assert.equal(h.api.getWorkoutRestDayWeekday('2026-11-21T12:00:00'), 4);
+  assert.equal(h.reloads, 0);
+});
+
+test('rest-day selector is placed directly below the Home week strip and refreshed on load', () => {
+  const dashboard = fs.readFileSync(path.join(__dirname, '..', '36-home-dashboard.js'), 'utf8');
+  const schedule = source;
+  assert.match(dashboard, /hero\.after\(scheduleSection\)/);
+  assert.match(dashboard, /refreshWeeklyRestDayControl\(\)/);
+  assert.match(schedule, /window\.refreshWeeklyRestDayControl\(\);/);
+  assert.match(schedule, /window\.renderHomeWeeklySplit\(\)/);
+  assert.match(schedule, /window\.buildHomeWeeklyStrip\(\)/);
 });
