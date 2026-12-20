@@ -170,7 +170,7 @@
     var apply=document.getElementById('weeklyRestDayApply');
     if(apply) apply.disabled=false;
     if(status && restAlreadyPassed) status.textContent=names[selected]+' is recorded as this week’s rest day · resets to Thursday next week';
-    Array.prototype.forEach.call(select.options,function(option){
+    Array.prototype.forEach.call(select.options || [],function(option){
       var day=new Date(monday);day.setDate(day.getDate()+((Number(option.value)+6)%7));
       var dayKey=key(day),done=forgeSafeJSON(localStorage.getItem('apx_done_v1')||'{}',{});
       option.disabled=day<today && !!(done[dayKey] && Object.values(done[dayKey]).some(Boolean));
