@@ -128,3 +128,15 @@
 #forgeHomeRestDayControls button{min-height:40px!important}
 #weeklyRestDayStatus{font-size:10px!important;line-height:1.4;padding:2px 0}
 #forgeHomeRestDayControls>div:last-child{margin-top:5px!important}
+
+/* Friend invite card — persistent, easy-to-find Home sharing entry point. */
+.forge-home-friend-share{padding:15px;margin:0 0 14px;background:linear-gradient(145deg,#1b2227,#12171a);border:1px solid #3a444b;border-radius:16px}
+.forge-home-friend-share .forge-home-card-head{margin-bottom:8px}
+.forge-home-friend-share>p:not(.forge-home-share-status){font-size:11px;line-height:1.55;color:#aeb7be;margin:0 0 11px}
+.forge-home-share-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #46515a;border-radius:9px;color:#e5e9ec;font-size:17px}
+.forge-home-share-url{padding:10px 11px;margin-bottom:10px;background:#0d1114;border:1px solid #303940;border-radius:9px;color:#cbd2d8;font-size:10px;line-height:1.45;overflow-wrap:anywhere;user-select:all}
+.forge-home-share-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.forge-home-share-actions button{min-height:42px;padding:10px;border:1px solid #59636b;border-radius:9px;background:#d1d5db;color:#101417;font-size:10px;font-weight:800;letter-spacing:.07em;cursor:pointer}
+.forge-home-share-actions button+button{background:#20272c;color:#e8ecef;border-color:#46515a}
+.forge-home-share-actions button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.forge-home-share-status{min-height:14px;margin:8px 0 0!important;color:#cbd2d8!important;font-size:10px!important}
