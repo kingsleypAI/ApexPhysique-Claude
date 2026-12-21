@@ -64,15 +64,20 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     documentElement: { classList: { add() {} } },
     addEventListener(name, fn) { (listeners[name] ||= []).push(fn); },
     getElementById(id) {
-      const direct = { 'tab-nutrition': nutritionHost, 'tab-program': programHost, forgePersonalNutrition: panel,
-        forgeProfileForm: form, forgeProfileOutput: output, forgeProfileReset: reset,
-        forgeInviteUrl: inviteUrl, forgeCopyInvite: copyInvite };
+      const direct = { 'tab-nutrition': nutritionHost, 'tab-program': programHost };
       if (direct[id]) return direct[id];
-      const all = [nutritionHost, programHost, panel, ...nutritionHost.children, ...programHost.children];
+      const mountedPanel = nutritionHost.children.find(item => item.id === 'forgePersonalNutrition');
+      if (id === 'forgePersonalNutrition') return mountedPanel || null;
+      if (mountedPanel) {
+        const nested = { forgeProfileForm: form, forgeProfileOutput: output, forgeProfileReset: reset,
+          forgeInviteUrl: inviteUrl, forgeCopyInvite: copyInvite };
+        if (nested[id]) return nested[id];
+      }
+      const all = [...nutritionHost.children, ...programHost.children];
       return all.find(item => item.id === id) || null;
     },
     createElement() {
-      const created = element('');
+      const created = panel;
       created.ownerDocument = document;
       const baseQuery = created.querySelector;
       created.querySelector = function(selector) {
