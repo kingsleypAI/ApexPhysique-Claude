@@ -57,6 +57,6 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
 else init();
-var observer=new MutationObserver(function(){if(document.getElementById('forgePersonalNutrition'))addPrivacyControls();if(isTeen())addTeenNavigation();});
+var observer=new MutationObserver(function(){if(document.getElementById('forgePersonalNutrition'))addPrivacyControls();if(isTeen()){isolateTeenInvite();addTeenNavigation();}});
 if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
 })();
