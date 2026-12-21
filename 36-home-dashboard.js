@@ -7,19 +7,50 @@
     if(kcal)kcal.textContent=t?t.calories.toLocaleString('en-GB'):'1,700–1,900';
     if(protein)protein.textContent=t?t.protein+'g':'180g';
   };
+  function getFriendInviteUrl(){return location.origin+location.pathname+'?forge=join';}
+  function copyFriendInvite(url,status,button){
+    var copied=function(){if(status)status.textContent='Invite link copied. Send it to your friend.';if(button)button.textContent='COPIED';};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(copied).catch(function(){window.prompt('Copy your FORGE invite link',url);if(status)status.textContent='Copy the link from the prompt to share it.';});
+    }else{
+      window.prompt('Copy your FORGE invite link',url);
+      if(status)status.textContent='Copy the link from the prompt to share it.';
+    }
+  }
+  function addFriendShareCard(home,nutrition){
+    if(document.getElementById('forgeHomeFriendShare'))return;
+    var url=getFriendInviteUrl(),card=document.createElement('section');
+    card.id='forgeHomeFriendShare';
+    card.className='forge-home-friend-share';
+    card.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">GROW THE COMMUNITY</div><div class="forge-home-card-title">Bring a friend to FORGE</div></div><span class="forge-home-share-mark" aria-hidden="true">↗</span></div>'
+      +'<p>Invite someone to create their own FORGE profile. Their details and nutrition plan stay separate from yours.</p>'
+      +'<div class="forge-home-share-url" id="forgeHomeFriendShareUrl"></div>'
+      +'<div class="forge-home-share-actions"><button type="button" id="forgeHomeFriendShareButton">SHARE INVITE</button><button type="button" id="forgeHomeFriendCopyButton">COPY LINK</button></div>'
+      +'<p class="forge-home-share-status" id="forgeHomeFriendShareStatus" role="status" aria-live="polite"></p>';
+    nutrition.after(card);
+    card.querySelector('#forgeHomeFriendShareUrl').textContent=url;
+    var status=card.querySelector('#forgeHomeFriendShareStatus');
+    var copy=card.querySelector('#forgeHomeFriendCopyButton');
+    copy.addEventListener('click',function(){copyFriendInvite(url,status,copy);});
+    card.querySelector('#forgeHomeFriendShareButton').addEventListener('click',function(){
+      if(navigator.share){
+        navigator.share({title:'Join me on FORGE',text:'Set up your own FORGE fitness and nutrition profile.',url:url})
+          .then(function(){status.textContent='Share sheet opened.';})
+          .catch(function(error){if(error&&error.name!=='AbortError')copyFriendInvite(url,status,copy);});
+      }else copyFriendInvite(url,status,copy);
+    });
+  }
   function initForgeHomeDashboard(){
     var home=document.getElementById('tab-schedule');
     var hero=document.getElementById('homeMiniCal');
     if(!home||!hero||home.dataset.forgeDashboardReady==='true') return;
     home.dataset.forgeDashboardReady='true';
-    // Always start Home in its compact weekly strip; users can still open the month view on demand.
     if(localStorage.getItem('forge_cal_expanded')==='true') localStorage.setItem('forge_cal_expanded','false');
     if(typeof buildHomeWeeklyStrip==='function') buildHomeWeeklyStrip();
 
     var header=document.createElement('header');
     header.className='forge-home-header';
-    var now=new Date();
-    var hour=now.getHours();
+    var now=new Date(),hour=now.getHours();
     var greeting=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
     header.innerHTML='<div class="forge-home-kicker">FORGE / YOUR TRAINING HQ</div>'
       +'<div class="forge-home-heading">'+greeting+'</div>'
@@ -31,10 +62,7 @@
     intro.innerHTML='<span>YOUR DAY</span><span class="forge-home-section-line"></span>';
     home.insertBefore(intro,hero);
 
-    // Keep the weekly rest-day control visible on Home: it was previously hidden
-    // inside a collapsed accordion, making the core schedule setting hard to find.
-    var scheduleSection=null;
-    var restSelect=document.getElementById('weeklyRestDaySelect');
+    var scheduleSection=null,restSelect=document.getElementById('weeklyRestDaySelect');
     var controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;
     if(controls){
       controls.id='forgeHomeRestDayControls';
@@ -44,8 +72,6 @@
       scheduleSection.appendChild(controls);
     }
 
-    // The old timetable contains fixed clock times and an obsolete evening gym slot.
-    // Keep it in the document for reference, but remove it from the live dashboard.
     Array.from(home.children).forEach(function(node){
       if(node!==header&&node!==intro&&node!==hero&&node.textContent&&/Today's Meal Plan/.test(node.textContent)){
         node.classList.add('forge-home-legacy-meal-timeline');
@@ -58,14 +84,11 @@
       +'<div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">1,700–1,900</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">180g</strong><small>daily target</small></div></div>'
       +'<p class="forge-home-note">Log what you actually eat to track progress against these targets.</p>';
     hero.after(nutrition);
-    // Keep the schedule control directly under the compact week strip so it is
-    // immediately discoverable rather than buried below nutrition cards.
+    addFriendShareCard(home,nutrition);
     if(scheduleSection) hero.after(scheduleSection);
     if(typeof window.refreshWeeklyRestDayControl==='function') window.refreshWeeklyRestDayControl();
     window.forgeRefreshHomeNutritionTargets();
 
-    // Bring the existing live weekly split and water/cardio trackers out of the
-    // secondary accordion so the dashboard shows useful actions without extra data copies.
     var weekly=document.getElementById('homeWeeklySplit');
     if(weekly){
       var weeklyWrap=document.createElement('section');
@@ -81,7 +104,6 @@
       (weekly?weekly.parentNode:nutrition).after(trackers);
     }
 
-    // A short section label separates the remaining progress cards from the daily actions.
     var trend=document.getElementById('trendSparkline');
     if(trend){
       var trendCard=trend.closest('div[style*="background:var(--card)"]');
