@@ -115,7 +115,14 @@
     // schedule engine's week starts Monday. Convert before offsetting.
     target.setDate(target.getDate()+((n+6)%7));
     if(!window.setWorkoutRestDay(target)) return false;
-    location.reload();
+    // Repaint the live schedule in place; a full reload made the picker feel unreliable
+    // and could leave the compact Home strip showing yesterday's assignment.
+    if(typeof window.refreshWeeklyRestDayControl==='function') window.refreshWeeklyRestDayControl();
+    if(typeof window.renderHomeWeeklySplit==='function') window.renderHomeWeeklySplit();
+    if(typeof window.buildHomeWeeklyStrip==='function') window.buildHomeWeeklyStrip();
+    else if(typeof window.buildHomeMiniCal==='function') window.buildHomeMiniCal();
+    if(typeof window.initWorkoutView==='function') window.initWorkoutView();
+    if(typeof window.applyABVariant==='function') window.applyABVariant();
     return true;
   };
   // Keep an in-progress dropdown choice separate from the saved value.
@@ -139,6 +146,7 @@
     if(status) status.textContent='Saving '+names[n]+' as your rest day…';
     var saved=window.moveWorkoutRestDayToWeekday(n);
     if(!saved && status) status.textContent='Not saved · choose a valid day and try APPLY again';
+    else if(saved && status) status.textContent=names[n]+' saved as your rest day';
     return saved;
   };
   window.refreshWeeklyRestDayControl=function(){
@@ -162,7 +170,7 @@
     var apply=document.getElementById('weeklyRestDayApply');
     if(apply) apply.disabled=false;
     if(status && restAlreadyPassed) status.textContent=names[selected]+' is recorded as this week’s rest day · resets to Thursday next week';
-    Array.prototype.forEach.call(select.options,function(option){
+    Array.prototype.forEach.call(select.options || [],function(option){
       var day=new Date(monday);day.setDate(day.getDate()+((Number(option.value)+6)%7));
       var dayKey=key(day),done=forgeSafeJSON(localStorage.getItem('apx_done_v1')||'{}',{});
       option.disabled=day<today && !!(done[dayKey] && Object.values(done[dayKey]).some(Boolean));
@@ -172,6 +180,9 @@
   // Compatibility API used by the existing Today toggle. Switching today's
   // rest to training moves the recovery slot to tomorrow, but never across
   // the Monday-Sunday boundary or after the weekly rest day has passed.
+  // Hydrate the picker from the persisted schedule whenever the app opens.
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',window.refreshWeeklyRestDayControl,{once:true});
+  else window.refreshWeeklyRestDayControl();
   window.setWorkoutRestOverride=function(date,makeRest){
     var d=date instanceof Date?date:new Date(date),monday=mondayOf(d);
     var restDays=readRestDays(),current=validRestDay(monday,restDays[key(monday)])||new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+3,12);

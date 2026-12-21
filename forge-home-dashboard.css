@@ -7,7 +7,7 @@
 .forge-home-section-heading{display:flex;align-items:center;gap:12px;margin:2px 2px 11px;font-size:9px;font-weight:800;letter-spacing:.17em;color:#aeb7be}
 .forge-home-section-line{height:1px;flex:1;background:#2b3339}
 #homeMiniCal{margin-bottom:12px!important}
-/* Keep the rest-day selector visible; it is moved into the Schedule settings accordion by the dashboard script. */
+/* Keep the rest-day selector visible as a first-class Home control below the weekly strip. */
 #forgeHomeRestDayControls{display:block!important;}
 .forge-home-schedule-settings{margin:0 0 16px;border:1px solid #303940;border-radius:12px;background:#111619;overflow:hidden}
 .forge-home-schedule-settings summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;color:#e3e7ea;font-size:11px;font-weight:700}
