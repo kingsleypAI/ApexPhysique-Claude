@@ -1,0 +1,13 @@
+
+/* Privacy, teen boundaries and accessibility refinements */
+:focus-visible{outline:3px solid #f1f3f5!important;outline-offset:3px!important;box-shadow:0 0 0 2px #0a0a0a!important}
+button,[role="button"],select,input{touch-action:manipulation}
+button,.nav-item,.tab{min-height:40px}
+label{line-height:1.45}
+.forge-privacy-controls{margin-top:18px;padding:16px;background:var(--surface,#111);border:1px solid var(--border2,#333);border-radius:10px}
+.forge-privacy-controls h3{font-size:15px;margin-bottom:8px;color:var(--white,#fff)}
+.forge-privacy-controls p{font-size:12px;line-height:1.65;color:var(--mid,#aaa);margin:8px 0 12px}
+.forge-privacy-controls button{min-height:44px;width:100%;white-space:normal}
+.forge-teen-invite-mode .nav-item[hidden],.forge-teen-invite-mode .section[hidden]{display:none!important}
+.forge-teen-invite-mode #tab-program,.forge-teen-invite-mode #tab-nutrition{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
