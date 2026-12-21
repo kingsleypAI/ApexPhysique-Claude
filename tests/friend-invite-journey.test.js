@@ -63,7 +63,7 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     documentElement: { classList: { add() {} } },
     addEventListener(name, fn) { (listeners[name] ||= []).push(fn); },
     getElementById(id) {
-      const direct = { tab-nutrition: nutritionHost, tab-program: programHost, forgePersonalNutrition: panel,
+      const direct = { 'tab-nutrition': nutritionHost, 'tab-program': programHost, forgePersonalNutrition: panel,
         forgeProfileForm: form, forgeProfileOutput: output, forgeProfileReset: reset,
         forgeInviteUrl: inviteUrl, forgeCopyInvite: copyInvite };
       if (direct[id]) return direct[id];
@@ -73,6 +73,11 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     createElement() {
       const created = element('');
       created.ownerDocument = document;
+      const baseQuery = created.querySelector;
+      created.querySelector = function(selector) {
+        if (selector === '#forgeClearProfile') return (this.queries ||= {})[selector] ||= element('forgeClearProfile');
+        return baseQuery.call(this, selector);
+      };
       return created;
     },
     querySelectorAll(selector) {
