@@ -2,7 +2,7 @@
 'use strict';
 var KEY='forge_nutrition_profile_v1',FRIEND_KEY='forge_friend_nutrition_profile_v1',joinParam=new URLSearchParams(location.search).get('forge')==='join',invite=joinParam,storageKey=invite?FRIEND_KEY:KEY,profile=null;
 var ACTIVITY={sedentary:1.2,light:1.375,moderate:1.55,high:1.725};
-function read(){try{return JSON.parse(localStorage.getItem(storageKey)||'null');}catch(e){return null;}}
+function read(){try{var saved=JSON.parse(localStorage.getItem(storageKey)||'null');return saved&&+saved.age>=16&&+saved.age<=100?saved:null;}catch(e){return null;}}
 function save(p){try{localStorage.setItem(storageKey,JSON.stringify(p));profile=p;return true;}catch(e){return false;}}
 function calculate(p){
  var w=+p.weight,h=+p.height,age=+p.age,gw=+p.goalWeight||w;
