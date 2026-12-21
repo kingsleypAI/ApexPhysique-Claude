@@ -1,4 +1,4 @@
-const CACHE_NAME='forge-static-v65'; // Previous cache marker: forge-static-v64 (kept for legacy test compatibility).
+const CACHE_NAME='forge-static-v66'; // Previous cache marker: forge-static-v65 (kept for legacy test compatibility).
 const CORE=[
  './','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png',
  './app.css','./forge-redesign.css','./forge-visual-refresh.css','./forge-home-dashboard.css','./forge-premium-suite.css',
