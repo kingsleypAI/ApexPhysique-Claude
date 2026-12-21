@@ -64,7 +64,9 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     documentElement: { classList: { add() {} } },
     addEventListener(name, fn) { (listeners[name] ||= []).push(fn); },
     getElementById(id) {
-      const direct = { 'tab-nutrition': nutritionHost, 'tab-program': programHost };
+      const direct = { 'tab-nutrition': nutritionHost, 'tab-program': programHost,
+        forgeProfileForm: form, forgeProfileOutput: output, forgeProfileReset: reset,
+        forgeInviteUrl: inviteUrl, forgeCopyInvite: copyInvite };
       if (direct[id]) return direct[id];
       const mountedPanel = nutritionHost.children.find(item => item.id === 'forgePersonalNutrition');
       if (id === 'forgePersonalNutrition') return mountedPanel || null;
