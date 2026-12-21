@@ -35,6 +35,7 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     removeItem(key) { values.delete(key); }
   };
   const listeners = {};
+  const observerCallbacks = [];
   const navCalls = [];
   const navItems = ['nav-schedule', 'nav-program', 'nav-nutrition', 'nav-recipes', 'nav-shopping'].map(element);
   const sections = ['tab-schedule', 'tab-program', 'tab-nutrition', 'tab-recipes', 'tab-shopping'].map(element);
@@ -94,7 +95,7 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     confirm() { return true; },
     prompt() {}
   };
-  class MutationObserver { observe() {} }
+  class MutationObserver { constructor(callback) { observerCallbacks.push(callback); } observe() {} }
   class FormDataMock {
     constructor(source) { this.source = source; }
     get(name) { return this.source.submittedData[name] ?? ''; }
@@ -114,12 +115,13 @@ function journey({ search = '?forge=join', age = 17, ownerAge = 28 } = {}) {
     goal: age < 18 ? 'build' : 'maintain', diet: 'omnivore', budget: ''
   };
   return { context, document, window, localStorage, storageWrites, navCalls, navItems, sections,
-    form, output, panel, fields, copyInvite, values };
+    form, output, panel, fields, copyInvite, values, observerCallbacks };
 }
 
 test('teen friend invite completes onboarding in its own namespace and enters the restricted experience', () => {
   const h = journey({ age: 17, ownerAge: 28 });
   h.form.listeners.submit({ preventDefault() {} });
+  h.observerCallbacks.forEach(callback => callback());
   const friend = JSON.parse(h.localStorage.getItem('forge_friend_nutrition_profile_v1'));
   const owner = JSON.parse(h.localStorage.getItem('forge_nutrition_profile_v1'));
   assert.equal(friend.age, 17);
