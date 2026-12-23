@@ -16,7 +16,7 @@
 .forge-home-fuel-group{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
 .forge-home-fuel-group #forgeHomeNutritionSnapshot,.forge-home-fuel-group .forge-home-nutrition-card{margin:0!important}
 .forge-intelligence-accordion{margin:0 0 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
-.forge-intelligence-accordion>summary,.forge-strength-plan-drawer>summary{display:flex;flex-direction:column;gap:4px;padding:13px 14px;cursor:pointer;list-style:none;color:var(--white);font-size:10px;font-weight:800;letter-spacing:.1em}
+.forge-intelligence-accordion>summary,.forge-strength-plan-drawer>summary{position:relative;display:flex;flex-direction:column;gap:4px;padding:13px 14px;cursor:pointer;list-style:none;color:var(--white);font-size:10px;font-weight:800;letter-spacing:.1em}
 .forge-intelligence-accordion>summary::-webkit-details-marker,.forge-strength-plan-drawer>summary::-webkit-details-marker{display:none}
 .forge-intelligence-accordion>summary:after,.forge-strength-plan-drawer>summary:after{content:'＋';float:right;position:absolute;right:16px;color:var(--accent-text)}
 .forge-intelligence-accordion[open]>summary:after,.forge-strength-plan-drawer[open]>summary:after{content:'−'}
@@ -45,7 +45,7 @@
 #tab-program .whead{display:flex!important;min-width:0!important}
 #tab-program .whead .wname{flex:1 1 0!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.25!important}
 #tab-program .whead .wmeta{flex:0 0 auto!important;white-space:nowrap!important;min-width:max-content!important}
-#tab-program .whead .forge-easy-demo-button{flex:0 0 auto!important;min-width:max-content!important;white-space:nowrap!important;shrink:0}
+#tab-program .whead .forge-easy-demo-button{flex:0 0 auto!important;min-width:max-content!important;white-space:nowrap!important}
 #tab-program .whead .ex-tick,#tab-program .whead .warrow{flex:0 0 auto!important}
 #tab-program .forge-active-session-notes{margin:16px 0 20px;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--card)}
 .forge-active-notes-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:10px}
