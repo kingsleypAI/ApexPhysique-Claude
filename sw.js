@@ -1,7 +1,7 @@
-const CACHE_NAME='forge-static-v79'; // Historical marker: forge-static-v74 // Historical marker strings retained for older regression assertions: forge-static-v64; const CACHE_NAME='forge-static-v65'.
+const CACHE_NAME='forge-static-v80'; // Historical marker: forge-static-v74 // Historical marker strings retained for older regression assertions: forge-static-v64; const CACHE_NAME='forge-static-v65'.
 const CORE=[
  './','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png',
- './app.css','./forge-redesign.css','./forge-visual-refresh.css','./forge-home-dashboard.css','./forge-premium-suite.css','./forge-strength-dashboard.css','./forge-easy-access.css','./forge-easy-access-2.css','./forge-mobile-refinement.css','./forge-mobile-first.css','./forge-mobile-final-pass.css','./forge-calendar-refinement.css','./forge-workout-ux.css','./forge-progress-strength-refinement.css','./forge-nutrition-experience.css',
+ './app.css','./forge-redesign.css','./forge-visual-refresh.css','./forge-home-dashboard.css','./forge-premium-suite.css','./forge-strength-dashboard.css','./forge-easy-access.css','./forge-easy-access-2.css','./forge-mobile-refinement.css','./forge-mobile-first.css','./forge-mobile-final-pass.css','./forge-calendar-refinement.css','./forge-workout-ux.css','./forge-progress-strength-refinement.css','./forge-nutrition-experience.css','./forge-settings-refinement.css',
  './00-core.js','./01-navigation.js','./02-main-features.js','./03-body-tracking.js','./04-pwa-register.js',
  './05-food-scanner.js','./06-backup-restore.js','./07-workout-badges.js','./08-manual-week.js',
  './09-checkins.js','./10-today-workout.js','./11-rest-timer.js','./12-exercise-checklist.js',
