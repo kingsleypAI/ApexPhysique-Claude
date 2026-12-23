@@ -12,7 +12,7 @@ const sw=read('sw.js');
 test('first-time layout assets load and are cached',()=>{
  assert.match(index,/57-first-time-layout\.js/);
  assert.match(index,/forge-first-time-layout\.css/);
- assert.match(sw,/forge-static-v82/);
+ assert.match(sw,/forge-static-v83/);
  assert.match(sw,/\.\/57-first-time-layout\.js/);
  assert.match(sw,/\.\/forge-first-time-layout\.css/);
 });
