@@ -118,7 +118,7 @@ function buildHomeWeeklyStrip(){
     +'</div>'
     +'</div>'
     +'<div class="home-week-month-link" style="text-align:center;margin-top:10px;">'
-    +'<span onclick="toggleCalendarView()" style="font-size:10px;color:var(--grey);text-decoration:underline;cursor:pointer;-webkit-tap-highlight-color:transparent;">FULL CALENDAR</span>'
+    +'<button type="button" class="forge-calendar-view-toggle" onclick="toggleCalendarView()" aria-controls="homeMiniCalGrid" aria-expanded="false">FULL CALENDAR</button>'
     +'</div>';
 
   el.innerHTML = out;
@@ -154,9 +154,9 @@ function buildHomeMiniCal(){
   var DAY_COL = {push:'var(--accent)',pull:'#aaaaaa',legs:'#777777',rest:'transparent'};
 
   var out = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">'
-    +'<button onclick="homeCalPrev()" style="background:none;border:none;color:var(--grey);font-size:20px;cursor:pointer;padding:0 6px;-webkit-tap-highlight-color:transparent;line-height:1;">‹</button>'
+    +'<button type="button" class="forge-calendar-month-nav" onclick="homeCalPrev()" aria-label="Previous month">‹</button>'
     +'<div style="font-family:Space+Grotesk,sans-serif;font-size:13px;font-weight:800;color:var(--white);">'+fullMonthNames[month]+' '+year+'</div>'
-    +'<button onclick="homeCalNext()" style="background:none;border:none;color:var(--grey);font-size:20px;cursor:pointer;padding:0 6px;-webkit-tap-highlight-color:transparent;line-height:1;">›</button>'
+    +'<button type="button" class="forge-calendar-month-nav" onclick="homeCalNext()" aria-label="Next month">›</button>'
     +'</div>';
 
   out += '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:3px;">';
