@@ -22,7 +22,7 @@ test('easy access remains presentation-only and assets are loaded and cached',()
  assert.match(js,/toggleCard\(card\)/);
  assert.match(html,/forge-easy-access\.css/);
  assert.match(html,/53-easy-access\.js/);
- assert.match(sw,/forge-static-v73/);
+ assert.match(sw,/forge-static-v74/);
  assert.match(sw,/forge-easy-access\.css/);
  assert.match(sw,/53-easy-access\.js/);
 });
