@@ -29,7 +29,7 @@
 .forge-more-setting-group>p{margin:0 0 10px;color:#aeb8bf;font-size:10px;line-height:1.55}
 #forgeMoreSettings #forgeHomeRestDayControls{display:block!important;visibility:visible!important;padding:0!important}
 #forgeMoreSettings #forgeHomeRestDayControls select{min-height:42px!important}
-#forgeMoreSettings #forgeHomeFriendShare{margin:12px 0!important}
+#forgeMoreSettings #forgeMoreFriendShare{margin:12px 0!important}
 #forgeClearNutritionProfile{width:100%;min-height:44px;padding:10px 12px;border:1px solid #765454;border-radius:9px;background:#302020;color:#f0dada;font-size:10px;font-weight:800;letter-spacing:.06em}
 .forge-more-quick-links{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:12px 0!important}
 .forge-more-quick-links button{min-height:46px!important;padding:10px!important;border:1px solid var(--border2)!important;border-radius:9px!important;background:var(--surface)!important;color:var(--white)!important}
