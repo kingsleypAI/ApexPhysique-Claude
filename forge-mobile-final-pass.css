@@ -28,7 +28,6 @@ button,input,select,textarea{max-width:100%;min-width:0}
 #homeMiniCal button,#homeMiniCal select{min-height:44px}
 #forgeLegacyHomeMealPlan{display:none!important}
 #forgeLegacyHomeMealPlan + div{display:none!important}
-#tab-schedule :has(>#homeStatWeight){display:none!important}
-#tab-schedule :has(>#nextCheckinDate){display:none!important}
+#tab-schedule > div:has(#homeStatWeight),#tab-schedule > div:has(#nextCheckinDate){display:none!important}
 @media(max-width:380px){#tab-program .whead{gap:4px!important;padding-inline:8px!important}#tab-program .wmeta{font-size:9px!important}#tab-program .wbody [onclick*="openYT("]{grid-template-columns:58px minmax(0,1fr) 18px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
