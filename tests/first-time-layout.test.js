@@ -18,7 +18,7 @@ test('first-time layout assets load and are cached',()=>{
 });
 test('Home groups workout actions, daily briefing, fuel and collapsed intelligence',()=>{
  for(const id of ['forgeHomeSessionActions','forgeDailyBriefing','forgeHomeFuelGroup','forgeIntelligenceAccordion'])assert.match(layout,new RegExp(id));
- assert.match(layout,/accordion\.open=false/);
+ assert.match(layout,/intelligenceAccordion\.open=false/);
  assert.match(layout,/PRS · RULES · SUPPLEMENTS · TARGETS/);
  assert.match(layout,/forgeHomeRestDayControls/);
  assert.match(layout,/settingsPanel\.appendChild\(heading\)/);
