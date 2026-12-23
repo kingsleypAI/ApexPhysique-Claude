@@ -31,14 +31,17 @@ function updateHomeRealStats(){
     }
 
     if(hasWeight){
-      var gymStart = 102.0, target = 85.0;
-      var downFromStart = +(gymStart - weight).toFixed(1);
+      // The user's actual starting weight is 120kg; 102kg was the first
+      // recorded gym check-in, not the start of the overall journey.
+      var startingWeight = 120.0, firstGymCheckin = 102.0, target = 85.0;
+      var totalLost = +(startingWeight - weight).toFixed(1);
+      var sinceGymCheckin = +(firstGymCheckin - weight).toFixed(1);
       var toGo = Math.max(0, +(weight - target).toFixed(1));
       var headline = document.getElementById('progBannerHeadline');
       var sub = document.getElementById('progBannerSub');
       var kgNow = document.getElementById('progBannerKgNow');
-      if(headline) headline.textContent = '🔥 '+downFromStart.toFixed(1)+'kg down'+(hasBF?' · '+bf.toFixed(1)+'% BF':'')+' · 85kg target';
-      if(sub) sub.innerHTML = '120kg pre-tracking → 102.0kg gym start → <strong style="color:var(--accent-text);">'+weight.toFixed(1)+'kg</strong> → 85kg target. '+(toGo===0?'Goal reached!':toGo.toFixed(1)+'kg to go.');
+      if(headline) headline.textContent = totalLost.toFixed(1)+'kg total lost'+(hasBF?' · '+bf.toFixed(1)+'% BF':'')+' · 85kg next milestone';
+      if(sub) sub.innerHTML = '120kg starting weight → 102kg first gym check-in → <strong style="color:var(--accent-text);">'+weight.toFixed(1)+'kg</strong> now → 85kg next milestone. '+(sinceGymCheckin>=0?sinceGymCheckin.toFixed(1)+'kg down since first gym check-in. ':'')+(toGo===0?'85kg milestone reached!':toGo.toFixed(1)+'kg to go.');
       if(kgNow) kgNow.textContent = weight.toFixed(1);
     }
   }catch(e){}
