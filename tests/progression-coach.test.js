@@ -40,3 +40,11 @@ test('service worker caches the coach and advances the offline shell cache', () 
 });
 
 test('next workout pre-fills the previous saved weight and rep result',()=>{assert.match(coach,/if\(last\)\{if\(!weightInput\.value\)weightInput\.value=String\(last\.weight\);if\(last\.reps!==null\)repsField\.querySelector\('input'\)\.value=String\(last\.reps\);\}/);});
+
+test('workout logger clearly labels one shared load for all working sets and best-set reps',()=>{
+ assert.match(coach,/inputmode','decimal'/);
+ assert.match(coach,/Weight in kilograms for all working sets of/);
+ assert.match(coach,/One weight for every working set/);
+ assert.match(coach,/Best-set reps/);
+ assert.match(coach,/aria-describedby/);
+});
