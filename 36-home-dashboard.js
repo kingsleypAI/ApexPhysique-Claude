@@ -31,6 +31,7 @@
     var home=document.getElementById('tab-schedule'),hero=document.getElementById('homeMiniCal');
     if(!home||!hero||home.dataset.forgeDashboardReady==='true')return;
     home.dataset.forgeDashboardReady='true';
+    if(localStorage.getItem('forge_cal_expanded')==='true')localStorage.setItem('forge_cal_expanded','false');
     if(typeof buildHomeWeeklyStrip==='function')buildHomeWeeklyStrip();
 
     var header=document.createElement('header');header.className='forge-home-header';
@@ -39,22 +40,23 @@
     home.insertBefore(header,hero);
 
     var quick=document.createElement('nav');quick.id='forgeHomeQuickActions';quick.className='forge-home-quick-actions';quick.setAttribute('aria-label','Quick access');
-    quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span><b>›</b></button>';
-    quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){var dest=button.getAttribute('data-forge-dest');if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');});});
+    quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="workout"><span aria-hidden="true">🏋️</span><span>TODAY’S WORKOUT</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span><b>›</b></button>';
+    quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){var dest=button.getAttribute('data-forge-dest');if(dest==='workout'){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');}else if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');});});
     hero.before(quick);
 
     // The existing weekly selector remains available, but no longer competes with Start Workout.
-    var restSelect=document.getElementById('weeklyRestDaySelect'),controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;
-    if(controls&&!document.getElementById('forgeHomeRestDaySettings')){
+    var restSelect=document.getElementById('weeklyRestDaySelect'),controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null,scheduleSection=null;
+    if(controls){
       controls.id='forgeHomeRestDayControls';
-      var details=document.createElement('details');details.id='forgeHomeRestDaySettings';details.className='forge-home-schedule-settings';
-      details.innerHTML='<summary><span>Adjust weekly rest day</span><span class="forge-home-settings-hint">Optional <span aria-hidden="true">＋</span></span></summary>';
-      details.appendChild(controls);hero.after(details);
+      scheduleSection=document.createElement('section');scheduleSection.className='forge-home-rest-day-card';
+      scheduleSection.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">YOUR WEEK</div><div class="forge-home-rest-title">Rest day</div></div><span class="forge-home-rest-hint">Change any time</span></div>';
+      scheduleSection.appendChild(controls);hero.after(scheduleSection);
     }
 
     var nutrition=document.createElement('section');nutrition.className='forge-home-nutrition-card';
     nutrition.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">NUTRITION</div><div class="forge-home-card-title">Daily targets</div></div><button type="button" class="forge-home-text-action" onclick="navTo(\'nutrition\',\'Nutrition\')">OPEN LOG ›</button></div><div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">Set up plan</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">—</strong><small>daily target</small></div></div><p class="forge-home-note">Personal targets appear after setup.</p>';
     hero.after(nutrition);addFriendShareCard(nutrition);
+    if(scheduleSection&&scheduleSection.parentNode!==hero.parentNode)hero.after(scheduleSection);
     if(typeof window.refreshWeeklyRestDayControl==='function')window.refreshWeeklyRestDayControl();
     window.forgeRefreshHomeNutritionTargets();
 
