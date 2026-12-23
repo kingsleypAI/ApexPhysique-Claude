@@ -50,8 +50,8 @@
   function setMode(next){
     mode=next==='monthly'?'monthly':'weekly';
     document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'var(--card)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
-    document.getElementById('forgeShopSpendLabel').textContent=mode==='weekly'?'Checked this week':'Checked basket value';
-    document.getElementById('forgeShopBudgetLabel').textContent=mode==='weekly'?'Weekly allowance':'Monthly ceiling';
+    document.getElementById('forgeShopSpendLabel').textContent='Checked';
+    document.getElementById('forgeShopBudgetLabel').textContent='Remaining allowance';
     document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?34.62:MONTHLY_BUDGET);
     document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide to dinner portions. Frozen and cupboard items are stock-ups, not automatic weekly repurchases. Chilled beef and fresh produce are bought weekly; check dates and freeze beef portions before use-by if needed.':'Full 30-day estimate for seven dinners per week, optional breakfast basics and the one-off £20 pantry setup. Protein powder and your existing 2kg cream of rice are excluded because you already have them.';
     rows().forEach(function(row){
@@ -78,7 +78,7 @@
     if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(spend)+' checked';
     document.getElementById('forgeShopSpendValue').textContent=money(spend);
     var limit=mode==='weekly'?34.62:MONTHLY_BUDGET,remaining=limit-spend;
-    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(Math.max(0,remaining))+' left';
+    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(Math.max(0,remaining));
     budget.style.color=remaining<0?'#ff8585':'var(--accent-text)';
   }
   function toggle(btn,id){

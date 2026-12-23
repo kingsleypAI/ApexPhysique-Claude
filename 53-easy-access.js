@@ -6,9 +6,10 @@
  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
  function addWorkoutGuide(){
   var program=document.getElementById('tab-program');
-  if(!program||document.getElementById('forgeEasyWorkoutGuide'))return;
-  var guide=el('aside','forge-easy-workout-guide','<span class="forge-easy-guide-icon" aria-hidden="true">ⓘ</span><div><strong>Need to see how an exercise is done?</strong><p>Tap the exercise card or its <b>VIEW DEMO</b> button. The video and coaching tips are inside.</p></div>');
+  if(!program||document.getElementById('forgeEasyWorkoutGuide')||localStorage.getItem(HELP_KEY)==='true')return;
+  var guide=el('aside','forge-easy-workout-guide','<span class="forge-easy-guide-icon" aria-hidden="true">ⓘ</span><div class="forge-easy-guide-copy"><strong>Need to see how an exercise is done?</strong><p>Tap the exercise card or its <b>VIEW DEMO</b> button. The video and coaching tips are inside.</p></div><button type="button" class="forge-easy-guide-dismiss" aria-label="Dismiss workout tip">×</button>');
   guide.id='forgeEasyWorkoutGuide';
+  guide.querySelector('.forge-easy-guide-dismiss').addEventListener('click',function(){localStorage.setItem(HELP_KEY,'true');guide.remove();});
   var header=program.querySelector('#todayWorkoutHeader');
   if(header)header.insertAdjacentElement('afterend',guide);else program.insertBefore(guide,program.firstChild);
  }

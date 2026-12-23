@@ -1,0 +1,74 @@
+/* First-time user layout refinements. Dark graphite palette and existing feature behavior are retained. */
+#tab-schedule #forgeHomeQuickActions{display:none!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"]{display:none!important}
+#homeMiniCal{margin-bottom:10px!important}
+.forge-home-session-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px;align-items:stretch;margin:0 0 12px;padding:12px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.forge-home-session-copy{grid-column:1/-1;display:flex;flex-direction:column;gap:3px}
+.forge-home-session-copy b{font:700 14px 'Space Grotesk',sans-serif;color:var(--white)}
+.forge-home-session-copy span{font-size:10px;line-height:1.5;color:var(--mid)}
+.forge-home-session-actions button{min-width:0;min-height:44px!important;width:100%;padding:10px!important;border-radius:9px!important;font-size:10px!important;font-weight:800!important}
+.forge-home-session-actions .forge-home-start-button{background:var(--accent)!important;border:1px solid var(--accent)!important;color:#111!important}
+.forge-home-session-actions .forge-home-log-button{background:var(--surface)!important;border:1px solid var(--border2)!important;color:var(--white)!important}
+.forge-daily-briefing{margin:0 0 12px;padding:14px;background:var(--card);border:1px solid var(--border);border-radius:13px}
+.forge-daily-briefing-kicker,.forge-active-notes-kicker{font-size:9px;font-weight:800;letter-spacing:.15em;color:var(--accent-text)}
+.forge-daily-briefing h2{margin:5px 0 7px;font:700 17px 'Space Grotesk',sans-serif;color:var(--white)}
+.forge-daily-briefing .forge-intelligence-message{margin:0!important;font-size:11px;line-height:1.6;color:var(--mid)}
+.forge-home-fuel-group{display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.forge-home-fuel-group #forgeHomeNutritionSnapshot,.forge-home-fuel-group .forge-home-nutrition-card{margin:0!important}
+.forge-intelligence-accordion{margin:0 0 14px;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.forge-intelligence-accordion>summary,.forge-strength-plan-drawer>summary{display:flex;flex-direction:column;gap:4px;padding:13px 14px;cursor:pointer;list-style:none;color:var(--white);font-size:10px;font-weight:800;letter-spacing:.1em}
+.forge-intelligence-accordion>summary::-webkit-details-marker,.forge-strength-plan-drawer>summary::-webkit-details-marker{display:none}
+.forge-intelligence-accordion>summary:after,.forge-strength-plan-drawer>summary:after{content:'＋';float:right;position:absolute;right:16px;color:var(--accent-text)}
+.forge-intelligence-accordion[open]>summary:after,.forge-strength-plan-drawer[open]>summary:after{content:'−'}
+.forge-intelligence-accordion>summary small,.forge-strength-plan-drawer>summary small{font-size:9px;font-weight:500;letter-spacing:0;color:var(--grey)}
+.forge-intelligence-accordion[open]>summary{border-bottom:1px solid var(--border)}
+.forge-intelligence-accordion .forge-intelligence-card{margin:0!important;border:0!important;border-radius:0!important}
+.forge-home-rest-day-card{display:none!important}
+.forge-more-setting-group{margin:12px 0;padding:13px;border:1px solid #39444c;border-radius:12px;background:#151c21}
+.forge-more-setting-group>b{display:block;margin-bottom:5px;color:var(--white);font-size:11px}
+.forge-more-setting-group>p{margin:0 0 10px;color:#aeb8bf;font-size:10px;line-height:1.55}
+#forgeMoreSettings #forgeHomeRestDayControls{display:block!important;visibility:visible!important;padding:0!important}
+#forgeMoreSettings #forgeHomeRestDayControls select{min-height:42px!important}
+#forgeMoreSettings #forgeHomeFriendShare{margin:12px 0!important}
+#forgeClearNutritionProfile{width:100%;min-height:44px;padding:10px 12px;border:1px solid #765454;border-radius:9px;background:#302020;color:#f0dada;font-size:10px;font-weight:800;letter-spacing:.06em}
+.forge-more-quick-links{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin:12px 0!important}
+.forge-more-quick-links button{min-height:46px!important;padding:10px!important;border:1px solid var(--border2)!important;border-radius:9px!important;background:var(--surface)!important;color:var(--white)!important}
+.forge-nutrition-share-control{margin:0 0 14px;padding:12px 13px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.forge-nutrition-share-control summary{cursor:pointer;list-style:none;color:var(--white);font-size:11px;font-weight:800}
+.forge-nutrition-share-control summary::-webkit-details-marker{display:none}
+.forge-nutrition-share-control summary span{display:block;margin-top:4px;color:var(--grey);font-size:9px;font-weight:500}
+.forge-share-control-body p{font-size:10px;line-height:1.5;color:var(--mid)}
+.forge-share-control-body button{width:100%;min-height:44px;border:1px solid var(--border2);border-radius:9px;background:var(--card);color:var(--white);font-size:10px;font-weight:800}
+.forge-strength-plan-drawer{margin:0 0 12px;border:1px solid var(--border);border-radius:11px;background:var(--surface);overflow:hidden}
+.forge-strength-plan-drawer[open] .forge-strength-plan{margin:0!important;border:0!important;border-top:1px solid var(--border)!important;border-radius:0!important}
+#tab-program .forge-strength-plan-drawer .forge-strength-plan{padding:13px!important}
+#tab-program .whead{display:flex!important;min-width:0!important}
+#tab-program .whead .wname{flex:1 1 0!important;min-width:0!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important;line-height:1.25!important}
+#tab-program .whead .wmeta{flex:0 0 auto!important;white-space:nowrap!important;min-width:max-content!important}
+#tab-program .whead .forge-easy-demo-button{flex:0 0 auto!important;min-width:max-content!important;white-space:nowrap!important;shrink:0}
+#tab-program .whead .ex-tick,#tab-program .whead .warrow{flex:0 0 auto!important}
+#tab-program .forge-active-session-notes{margin:16px 0 20px;padding:14px;border:1px solid var(--border);border-radius:13px;background:var(--card)}
+.forge-active-notes-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:10px}
+.forge-active-notes-head h3{margin:4px 0 0;font:700 14px 'Space Grotesk',sans-serif;color:var(--white)}
+.forge-active-notes-head label{font-size:9px;color:var(--grey)}
+#forgeSessionNotesDay{grid-column:2;min-height:36px;padding:6px 8px;border:1px solid var(--border2);border-radius:7px;background:var(--surface);color:var(--white)}
+#forgeSessionNotesInput{width:100%;min-height:92px;box-sizing:border-box;padding:11px;border:1px solid var(--border2);border-radius:9px;background:var(--surface);color:var(--white);font:13px 'DM Sans',sans-serif;resize:vertical}
+#forgeSessionNotesStatus{min-height:14px;margin:5px 0 0;color:var(--grey);font-size:9px}
+#tab-shopping .shop-item{display:grid!important;grid-template-columns:24px minmax(0,1fr) auto!important;gap:9px!important;align-items:center!important}
+#tab-shopping .shop-item-info{flex:initial!important;min-width:0!important;width:auto!important}
+#tab-shopping .shop-item-name{word-break:normal!important;overflow-wrap:normal!important;line-height:1.35!important}
+#tab-shopping .shop-item-qty{flex:0 0 auto!important;max-width:92px;white-space:normal!important;text-align:right;line-height:1.3}
+@media(max-width:420px){
+ #tab-shopping .shop-item{grid-template-columns:22px minmax(0,1fr) minmax(62px,auto)!important;gap:7px!important}
+ #tab-shopping .shop-item-name{font-size:12px!important}
+ #tab-shopping .shop-item-qty{font-size:10px!important;max-width:82px}
+ #tab-program .whead{gap:5px!important;padding-inline:8px!important}
+ #tab-program .whead .wname{font-size:12px!important}
+ #tab-program .whead .wmeta{font-size:9px!important}
+ #tab-program .whead .forge-easy-demo-button{padding:7px 8px!important;font-size:8px!important}
+}
+
+.forge-easy-workout-guide{display:flex!important;align-items:flex-start!important;gap:10px!important;padding:12px 13px!important;border:1px solid var(--border2)!important;border-radius:11px!important;background:var(--surface)!important}
+.forge-easy-guide-copy{flex:1 1 auto;min-width:0}
+.forge-easy-guide-dismiss{flex:0 0 30px;width:30px;height:30px;border:1px solid var(--border2);border-radius:8px;background:var(--card);color:var(--mid);font-size:19px;line-height:1;cursor:pointer}
+.forge-easy-workout-guide[hidden]{display:none!important}

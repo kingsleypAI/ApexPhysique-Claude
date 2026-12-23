@@ -45,6 +45,7 @@ function inviteMode(){
 function refreshApp(){if(window.renderCalories)window.renderCalories();if(window.renderForgeNutrition)window.renderForgeNutrition();if(window.forgeRefreshHomeNutritionTargets)window.forgeRefreshHomeNutritionTargets();if(window.renderForgeProgressDashboard)window.renderForgeProgressDashboard();if(window.forgeRenderIntelligence)window.forgeRenderIntelligence();}
 function init(){profile=read();ensure();if(invite){inviteMode();if(typeof window.navTo==='function')window.navTo('nutrition','Nutrition');}if(profile){renderOutput();var savedForm=document.getElementById('forgeProfileForm');if(savedForm)savedForm.hidden=true;}refreshApp();}
 window.addEventListener('storage',function(e){if(e.key===storageKey){profile=read();if(profile&&document.getElementById('forgeProfileForm'))renderOutput();refreshApp();}});
+window.forgeClearNutritionProfile=function(){try{localStorage.removeItem(storageKey);profile=null;var form=document.getElementById('forgeProfileForm'),output=document.getElementById('forgeProfileOutput');if(form){form.reset();form.hidden=false;if(form.elements.age)form.elements.age.dispatchEvent(new Event('input'));}if(output)output.innerHTML='';refreshApp();return true;}catch(e){return false;}};
 window.forgeGetNutritionTargets=()=>profile?calculate(profile):null;
 window.forgeGetNutritionProfile=()=>profile?JSON.parse(JSON.stringify(profile)):null;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
