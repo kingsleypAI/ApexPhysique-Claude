@@ -39,7 +39,7 @@ test('service worker caches the coach and advances the offline shell cache', () 
   assert.match(serviceWorker, /event\.waitUntil\(update/);
 });
 
-test('next workout pre-fills the previous saved weight and rep result',()=>{assert.match(coach,/if\(last\)\{if\(!weightInput\.value\)weightInput\.value=String\(last\.weight\);if\(last\.reps!==null\)repsField\.querySelector\('input'\)\.value=String\(last\.reps\);\}/);});
+test('next workout pre-fills the previous saved weight and rep result',()=>{assert.match(coach,/if\(last\)\{if\(!weightInput\.value\)weightInput\.value=String\(last\.weight\);if\(last\.reps!==null\)repsInput\.value=String\(last\.reps\);\}/);});
 
 test('workout logger clearly labels one shared load for all working sets and best-set reps',()=>{
  assert.match(coach,/inputmode','decimal'/);
