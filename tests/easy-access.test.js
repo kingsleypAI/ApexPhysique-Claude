@@ -4,13 +4,14 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const js=fs.readFileSync(path.join(__dirname,'..','53-easy-access.js'),'utf8');
+const home=fs.readFileSync(path.join(__dirname,'..','36-home-dashboard.js'),'utf8');
 const css=fs.readFileSync(path.join(__dirname,'..','forge-easy-access.css'),'utf8');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
-test('easy access adds a clear home start action and optional guide',()=>{
- assert.match(js,/START TODAY’S WORKOUT/);
- assert.match(js,/HOW IT WORKS/);
- assert.match(js,/forgeEasySteps/);
+test('Home has one consistent workout entry point without a duplicate welcome CTA',()=>{
+ assert.match(home,/data-forge-dest="workout"><span aria-hidden="true">🏋️<\/span><span>START WORKOUT<\/span>/);
+ assert.equal((home.match(/data-forge-dest="workout"/g)||[]).length,1);
+ assert.doesNotMatch(js,/START TODAY’S WORKOUT|forgeEasyAccessHome|addHomeGuide/);
 });
 test('exercise cards expose an explicit demo action and keyboard-accessible video',()=>{
  assert.match(js,/VIEW DEMO/);
