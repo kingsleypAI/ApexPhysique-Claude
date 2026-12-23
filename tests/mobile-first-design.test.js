@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.join(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const css=read('forge-mobile-first.css'),html=read('index.html'),sw=read('sw.js');
 test('mobile-first stylesheet loads after all legacy presentation layers and is cached',()=>{
- assert.match(html,/forge-mobile-first\.css/);assert.match(sw,/forge-mobile-first\.css/);assert.match(sw,/forge-static-v80/);
+ assert.match(html,/forge-mobile-first\.css/);assert.match(sw,/forge-mobile-first\.css/);assert.match(sw,/forge-static-v81/);
 });
 test('mobile layouts reflow without forcing horizontal page overflow',()=>{
  assert.match(css,/max-width:100%/);assert.match(css,/overflow-x:hidden!important/);assert.match(css,/@media\(max-width:360px\)/);
