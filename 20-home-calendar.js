@@ -85,7 +85,8 @@ function buildHomeWeeklyStrip(){
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
     var weekDateLabel=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-    var weekStatus=isRest?'rest day':trained?'workout logged':isFuture?'future date':'tap to log workout';\n    out += '<button class="home-week-date" type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'"'+(isToday?' aria-current="date"':'')+' aria-label="'+weekDateLabel+': '+weekStatus+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
+    var weekStatus=isRest?'rest day':trained?'workout logged':isFuture?'future date':'tap to log workout';
+    out += '<button class="home-week-date" type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'"'+(isToday?' aria-current="date"':'')+' aria-label="'+weekDateLabel+': '+weekStatus+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:31px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:8px;font-weight:700;color:var(--grey);margin-bottom:1px;">'+DAY_LETTERS[i]+'</div>'
