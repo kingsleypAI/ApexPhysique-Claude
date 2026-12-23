@@ -1,0 +1,45 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const layout=read('57-first-time-layout.js');
+const css=read('forge-first-time-layout.css');
+const index=read('index.html');
+const sw=read('sw.js');
+test('first-time layout assets load and are cached',()=>{
+ assert.match(index,/57-first-time-layout\.js/);
+ assert.match(index,/forge-first-time-layout\.css/);
+ assert.match(sw,/forge-static-v82/);
+ assert.match(sw,/\.\/57-first-time-layout\.js/);
+ assert.match(sw,/\.\/forge-first-time-layout\.css/);
+});
+test('Home groups workout actions, daily briefing, fuel and collapsed intelligence',()=>{
+ for(const id of ['forgeHomeSessionActions','forgeDailyBriefing','forgeHomeFuelGroup','forgeIntelligenceAccordion'])assert.match(layout,new RegExp(id));
+ assert.match(layout,/accordion\.open=false/);
+ assert.match(layout,/PRS · RULES · SUPPLEMENTS · TARGETS/);
+ assert.match(layout,/forgeHomeRestDayControls/);
+});
+test('Workouts use one dismissible tip, a strength drawer and one shared notes panel',()=>{
+ assert.match(read('53-easy-access.js'),/forge-easy-guide-dismiss/);
+ assert.match(read('54-easy-access-2.js'),/forgeEasyWorkoutGuide/);
+ assert.match(layout,/forgeStrengthPlanDrawer/);
+ assert.match(layout,/forgeActiveSessionNotes/);
+ assert.match(layout,/saveSessionNote\(day,value\)/);
+ assert.match(css,/min-width:0!important/);
+ assert.match(css,/forge-easy-demo-button\{flex:0 0 auto/);
+});
+test('Nutrition reset remains scoped to the active owner or friend profile and is confirmed',()=>{
+ assert.match(read('41-personal-nutrition.js'),/forgeClearNutritionProfile/);
+ assert.match(layout,/window\.confirm\('Clear this nutrition profile/);
+ assert.match(layout,/forgeMoreFriendShare/);
+ assert.match(layout,/OPEN SHARE SETTINGS/);
+});
+test('Shopping uses concise checked and remaining allowance labels and wider mobile titles',()=>{
+ assert.match(read('33-shopping-budget.js'),/textContent='Checked'/);
+ assert.match(read('33-shopping-budget.js'),/textContent='Remaining allowance'/);
+ assert.match(read('33-shopping-budget.js'),/money\(Math\.max\(0,remaining\)\)/);
+ assert.match(css,/grid-template-columns:24px minmax\(0,1fr\) auto/);
+});
