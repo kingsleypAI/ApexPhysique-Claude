@@ -16,5 +16,5 @@ test('Home never presents generic calorie or protein numbers as personal targets
  assert.doesNotMatch(dash,/:'1,700–1,900'/);assert.doesNotMatch(dash,/:'180g'/);
 });
 test('daily-flow assets are included in the refreshed offline cache',()=>{
- assert.match(sw,/forge-static-v73/);assert.match(sw,/55-daily-flow\.js/);assert.match(sw,/forge-daily-flow\.css/);
+ assert.match(sw,/forge-static-v74/);assert.match(sw,/55-daily-flow\.js/);assert.match(sw,/forge-daily-flow\.css/);
 });
