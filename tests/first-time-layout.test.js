@@ -20,13 +20,18 @@ test('Home groups workout actions, daily briefing, fuel and collapsed intelligen
  for(const id of ['forgeHomeSessionActions','forgeDailyBriefing','forgeHomeFuelGroup','forgeIntelligenceAccordion'])assert.match(layout,new RegExp(id));
  assert.match(layout,/accordion\.open=false/);
  assert.match(layout,/PRS · RULES · SUPPLEMENTS · TARGETS/);
- assert.match(layout,/forgeHomeRestDayControls/);\n assert.match(layout,/settingsPanel\.appendChild\(heading\)/);\n assert.match(layout,/settingsPanel\.appendChild\(friend\)/);\n assert.match(layout,/accordionAnchor\.insertAdjacentElement/);\n assert.match(layout,/brief\.appendChild\(nutritionBrief\)/);
+ assert.match(layout,/forgeHomeRestDayControls/);
+ assert.match(layout,/settingsPanel\.appendChild\(heading\)/);
+ assert.match(layout,/settingsPanel\.appendChild\(friend\)/);
+ assert.match(layout,/accordionAnchor\.insertAdjacentElement/);
+ assert.match(layout,/brief\.appendChild\(nutritionBrief\)/);
 });
 test('Workouts use one dismissible tip, a strength drawer and one shared notes panel',()=>{
  assert.match(read('53-easy-access.js'),/forge-easy-guide-dismiss/);
- assert.match(read('54-easy-access-2.js'),/forgeEasyWorkoutGuide/);
+ assert.doesNotMatch(read('54-easy-access-2.js'),/forge-workout-howto|addWorkoutProgress/);
  assert.match(layout,/forgeStrengthPlanDrawer/);
- assert.match(layout,/forgeActiveSessionNotes/);\n assert.match(layout,/target\.appendChild\(card\)/);
+ assert.match(layout,/forgeActiveSessionNotes/);
+ assert.match(layout,/target\.appendChild\(card\)/);
  assert.match(layout,/saveSessionNote\(day,value\)/);
  assert.match(css,/min-width:0!important/);
  assert.match(css,/forge-easy-demo-button\{flex:0 0 auto/);
@@ -34,7 +39,8 @@ test('Workouts use one dismissible tip, a strength drawer and one shared notes p
 test('Nutrition reset remains scoped to the active owner or friend profile and is confirmed',()=>{
  assert.match(read('41-personal-nutrition.js'),/forgeClearNutritionProfile/);
  assert.match(layout,/window\.confirm\('Clear this nutrition profile/);
- assert.match(layout,/forgeMoreFriendShare/);\n assert.match(layout,/COPY INVITE LINK/);
+ assert.match(layout,/forgeMoreFriendShare/);
+ assert.match(layout,/COPY INVITE LINK/);
  assert.match(layout,/OPEN SHARE SETTINGS/);
 });
 test('Shopping uses concise checked and remaining allowance labels and wider mobile titles',()=>{
