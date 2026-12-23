@@ -31,7 +31,7 @@ test('future dates stay disabled and rest-day schedule logic remains untouched',
 test('calendar refinement loads after legacy styles and is cached offline',()=>{
  const html=read('index.html'),sw=read('sw.js'),css=read('forge-calendar-refinement.css');
  assert.ok(html.indexOf('forge-calendar-refinement.css')>html.indexOf('forge-mobile-final-pass.css'));
- assert.match(sw,/forge-static-v80/);
+ assert.match(sw,/forge-static-v81/);
  assert.match(sw,/\.\/forge-calendar-refinement\.css/);
  assert.match(css,/min-height:42px/);
  assert.match(css,/:focus-visible/);
