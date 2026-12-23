@@ -32,26 +32,28 @@
    share.appendChild(profileShare);
   }
   var briefingHost=home;
-  var intelligence=document.getElementById('forgeIntelligence');
+  var intelligence=document.getElementById('forgeIntelligence'),intelligenceAccordion=null;
   if(intelligence){
-   var training=intelligence.querySelector('#forgeIntelligenceTraining');
+   var training=intelligence.querySelector('#forgeIntelligenceTraining'),nutritionBrief=intelligence.querySelector('#forgeIntelligenceNutrition');
    var brief=el('section','forge-daily-briefing','<div class="forge-daily-briefing-kicker">DAILY BRIEFING</div><h2>Today at a glance</h2>');
    brief.id='forgeDailyBriefing';
    if(training)brief.appendChild(training);
+   if(nutritionBrief)brief.appendChild(nutritionBrief);
    var action=home.querySelector('#forgeHomeSessionActions');
    if(action)action.insertAdjacentElement('afterend',brief);else hero.insertAdjacentElement('afterend',brief);
-   var accordion=el('details','forge-intelligence-accordion');
-   accordion.id='forgeIntelligenceAccordion';
+   intelligenceAccordion=el('details','forge-intelligence-accordion');
+   intelligenceAccordion.id='forgeIntelligenceAccordion';
    var summary=el('summary','','<span>FORGE INTELLIGENCE</span><small>Insights from your training, food logs and check-ins</small>');
-   accordion.appendChild(summary);accordion.appendChild(intelligence);
-   accordion.open=false;
-   intelligence.replaceWith(accordion);
+   intelligenceAccordion.appendChild(summary);intelligenceAccordion.appendChild(intelligence);
+   intelligenceAccordion.open=false;
+   intelligence.replaceWith(intelligenceAccordion);
   }
   var fuel=document.getElementById('forgeHomeNutritionSnapshot'),targets=home.querySelector('.forge-home-nutrition-card');
   var fuelGroup=el('section','forge-home-fuel-group');fuelGroup.id='forgeHomeFuelGroup';
   if(fuel){fuelGroup.appendChild(fuel);}
   if(targets){fuelGroup.appendChild(targets);}
   if(fuelGroup.children.length){var anchor=document.getElementById('forgeDailyBriefing')||document.getElementById('forgeHomeSessionActions')||hero;anchor.insertAdjacentElement('afterend',fuelGroup);}
+  if(intelligenceAccordion){var accordionAnchor=fuelGroup.children.length?fuelGroup:(document.getElementById('forgeDailyBriefing')||document.getElementById('forgeHomeSessionActions')||hero);accordionAnchor.insertAdjacentElement('afterend',intelligenceAccordion);}
   var moreBtn=document.getElementById('homeMoreBtn'),moreContent=document.getElementById('homeMoreContent');
   if(moreBtn&&moreContent){var label=moreBtn.querySelector('span:first-child');if(label)label.textContent='PRS · RULES · SUPPLEMENTS · TARGETS';moreContent.style.display='none';moreBtn.setAttribute('aria-expanded','false');}
   var settingsShare=more.querySelector('#forgeHomeFriendShare');
@@ -65,8 +67,10 @@
     reset.querySelector('p').textContent=cleared?'Nutrition profile cleared. Your food logs and workout history are unchanged.':'Could not clear the nutrition profile. Please try again.';
    });
   }
-  var shareButton=more.querySelector('#forgeMoreFriendShareButton');
+  var shareButton=more.querySelector('#forgeHomeFriendShareButton');
   if(shareButton)shareButton.textContent='SHARE INVITE';
+  var copyButton=more.querySelector('#forgeHomeFriendCopyButton');
+  if(copyButton)copyButton.textContent='COPY INVITE LINK';
  }
  function openSettings(section){
   var panel=document.getElementById('forgeMoreSettings'),button=document.querySelector('[data-more-action="settings"]');
@@ -87,13 +91,13 @@
    plan.parentNode.insertBefore(drawer,plan);drawer.appendChild(plan);drawer.open=false;
   }
   var notes=NOTE_DAYS.map(function(day){var ta=document.getElementById('note-'+day);return ta&&ta.closest('div[style*="margin-top:16px"]');}).filter(Boolean);
-  if(!notes.length||document.getElementById('forgeActiveSessionNotes'))return;
+  if(document.getElementById('forgeActiveSessionNotes'))return;
   var archive=el('div');archive.id='forgeSessionNotesArchive';archive.hidden=true;
   notes.forEach(function(n){n.hidden=true;archive.appendChild(n);});
   var card=el('section','forge-active-session-notes','<div class="forge-active-notes-head"><div><div class="forge-active-notes-kicker">WORKOUT JOURNAL</div><h3>SESSION NOTES</h3></div><label for="forgeSessionNotesDay">Session</label><select id="forgeSessionNotesDay"><option value="push">Push</option><option value="pull">Pull</option><option value="legs">Legs</option></select></div><textarea id="forgeSessionNotesInput" placeholder="How did it feel? Any PRs? Anything tight or sore? Notes save automatically..."></textarea><p id="forgeSessionNotesStatus" role="status" aria-live="polite"></p>');
   card.id='forgeActiveSessionNotes';program.appendChild(archive);program.appendChild(card);
   var select=card.querySelector('#forgeSessionNotesDay'),input=card.querySelector('#forgeSessionNotesInput'),status=card.querySelector('#forgeSessionNotesStatus');
-  var today=(document.getElementById('todayName')?.textContent||'').toLowerCase(),initial=today.includes('pull')?'pull':today.includes('leg')?'legs':'push';select.value=initial;
+  var today=(document.getElementById('todayName')?.textContent||'').toLowerCase(),planned=typeof window.getWorkoutForDate==='function'?String(window.getWorkoutForDate(new Date())).toLowerCase():today,initial=planned.includes('pull')?'pull':planned.includes('leg')?'legs':planned.includes('push')?'push':today.includes('pull')?'pull':today.includes('leg')?'legs':'push';select.value=initial;
   function load(){var all=readNotes(),entry=all[dateKey()]||{};input.value=entry[select.value]||'';status.textContent='';}
   select.addEventListener('change',load);
   input.addEventListener('input',function(){var day=select.value,value=input.value;var save=function(){if(typeof window.saveSessionNote==='function')window.saveSessionNote(day,value);status.textContent='Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});};if(typeof window.debounce==='function')window.debounce('forge-active-session-notes',save,300);else save();});

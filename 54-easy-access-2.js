@@ -57,12 +57,8 @@
    body.appendChild(button);
   });
  }
- function addWorkoutProgress(){
-  var host=document.getElementById('tab-program');if(!host||host.querySelector('.forge-workout-howto')||document.getElementById('forgeEasyWorkoutGuide')||localStorage.getItem('forge_easy_access_help_dismissed_v1')==='true')return;
-  var guide=node('aside','forge-workout-howto','<span aria-hidden="true">ⓘ</span><div><strong>First time here?</strong><p>Each exercise is a card. Tap <b>VIEW DEMO</b> to open it and find the video, coaching tips and logging controls. Use <b>NEXT EXERCISE</b> to move through your session.</p></div>');
-  var header=host.querySelector('#todayWorkoutHeader');if(header)header.insertAdjacentElement('afterend',guide);
- }
- function init(){setupInvite();addWorkoutProgress();enhanceNextExercise();}
+
+ function init(){setupInvite();enhanceNextExercise();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
  var observer=new MutationObserver(function(){if(invite)setupInvite();enhanceNextExercise();});
  if(document.documentElement)observer.observe(document.documentElement,{childList:true,subtree:true});
