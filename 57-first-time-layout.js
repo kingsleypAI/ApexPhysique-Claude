@@ -25,10 +25,11 @@
   if(rest){var oldCard=rest.closest('.forge-home-rest-day-card');if(oldCard)oldCard.remove();var heading=el('div','forge-more-setting-group','<b>Weekly rest day</b><p>Choose your regular recovery day. Your existing schedule and logged sessions are preserved.</p>');heading.appendChild(rest);more.appendChild(heading);}
   var friend=document.getElementById('forgeHomeFriendShare');if(friend)more.appendChild(friend);
   var profileShare=document.querySelector('#forgePersonalNutrition .forge-profile-share');
-  if(profileShare){
-   var share=el('details','forge-nutrition-share-control','<summary>Share FORGE <span>Invite a friend to create a separate profile</span></summary><div class="forge-share-control-body"><p>Invite links and copying are managed in More → Settings & profile.</p><button type="button" data-open-forge-share>OPEN SHARE SETTINGS</button></div>');
+  if(profileShare&&!document.getElementById('forgeNutritionShareControl')){
+   var share=el('details','forge-nutrition-share-control','<summary>SHARE <span>Invite a friend to create their own FORGE profile</span></summary>');
+   share.id='forgeNutritionShareControl';
    profileShare.replaceWith(share);
-   share.querySelector('[data-open-forge-share]').addEventListener('click',function(){openSettings('share');});
+   share.appendChild(profileShare);
   }
   var briefingHost=home;
   var intelligence=document.getElementById('forgeIntelligence');
@@ -60,8 +61,8 @@
    more.appendChild(reset);
    reset.querySelector('button').addEventListener('click',function(){
     if(!window.confirm('Clear this nutrition profile from this device? Your food logs and workout history will remain.'))return;
-    if(typeof window.forgeClearNutritionProfile==='function')window.forgeClearNutritionProfile();
-    reset.querySelector('p').textContent='Nutrition profile cleared. Your food logs and workout history are unchanged.';
+    var cleared=typeof window.forgeClearNutritionProfile==='function'&&window.forgeClearNutritionProfile();
+    reset.querySelector('p').textContent=cleared?'Nutrition profile cleared. Your food logs and workout history are unchanged.':'Could not clear the nutrition profile. Please try again.';
    });
   }
   var shareButton=more.querySelector('#forgeMoreFriendShareButton');
