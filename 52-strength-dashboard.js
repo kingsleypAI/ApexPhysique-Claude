@@ -27,13 +27,15 @@
   }
   function init(){
     if(inviteMode()||document.getElementById('forgeStrengthDashboard'))return;
-    var home=document.getElementById('tab-schedule');
-    if(!home)return;
+    if(typeof window.renderForgeProgressDashboard==='function')window.renderForgeProgressDashboard();
+    var progress=document.getElementById('tab-tracker');
+    if(!progress)return;
     var d=read(),card=document.createElement('div');
     card.innerHTML=cardMarkup(d);
     var node=card.firstElementChild;
-    var anchor=home.querySelector('.forge-home-nutrition-card')||document.getElementById('homeMiniCal');
-    if(anchor)anchor.after(node);else home.prepend(node);
+    var prPanel=progress.querySelector('#forgeProgressPRs');
+    var anchor=prPanel&&prPanel.closest('.forge-progress-panel');
+    if(anchor)anchor.after(node);else progress.appendChild(node);
     var form=node.querySelector('#forgeStrengthForm');
     form.addEventListener('submit',function(e){
       e.preventDefault();
