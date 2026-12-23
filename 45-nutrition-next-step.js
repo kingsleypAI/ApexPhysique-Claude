@@ -8,7 +8,7 @@
  function getTargets(){
   var t=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;
   if(t&&Number(t.calories)>0&&Number(t.protein)>0)return {calories:Number(t.calories),protein:Number(t.protein),carbs:Number(t.carbs)||0,fat:Number(t.fat)||0};
-  return {calories:1800,protein:180,carbs:135,fat:60};
+  return null;
  }
  function totals(entries){
   return (Array.isArray(entries)?entries:[]).reduce(function(t,e){
@@ -18,6 +18,7 @@
   },{kcal:0,protein:0,carbs:0,fat:0});
  }
  function forgeNutritionNextStep(logged,target){
+  if(!target||!(Number(target.calories)>0)||!(Number(target.protein)>0))return {title:'Set up your nutrition plan',message:'Enter your details in Personal Nutrition to create your own targets. FORGE will not estimate what remains until a valid personal plan is saved.',kcal:null,protein:null,kind:'setup'};
   if(!logged||!logged.entries)return {title:'Start with your food log',message:'Log what you actually eat today. FORGE will then calculate what remains against your personal targets.',kcal:null,protein:null,kind:'empty'};
   var remainingKcal=target.calories-logged.kcal,remainingProtein=target.protein-logged.protein;
   if(remainingKcal< -100)return {title:'Return to your normal routine',message:'You are above the estimated calorie target so far. There is no need to skip meals or compensate; follow your usual plan and use the weekly trend rather than one day.',kcal:remainingKcal,protein:remainingProtein,kind:'over'};
