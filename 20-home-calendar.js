@@ -84,7 +84,7 @@ function buildHomeWeeklyStrip(){
     var canToggle = !isFuture && !isRest && (!dayDone || !!manualSessions[ds]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<button class="home-week-date" type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+DAY_LETTERS[i]+' '+dt.getDate()+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
+    var weekDateLabel=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});\n    var weekStatus=isRest?'rest day':trained?'workout logged':isFuture?'future date':'tap to log workout';\n    out += '<button class="home-week-date" type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'"'+(isToday?' aria-current="date"':'')+' aria-label="'+weekDateLabel+': '+weekStatus+'" style="appearance:none;width:100%;border-radius:8px;padding:3px 1px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:31px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:8px;font-weight:700;color:var(--grey);margin-bottom:1px;">'+DAY_LETTERS[i]+'</div>'
@@ -131,7 +131,7 @@ function toggleCalendarView(){
     buildHomeMiniCal();
     // Add a "back to week view" link at the bottom of the expanded month grid
     var el = document.getElementById('homeMiniCalGrid');
-    if(el) el.innerHTML += '<div style="text-align:center;margin-top:10px;"><span onclick="toggleCalendarView()" style="font-size:10px;color:var(--grey);text-decoration:underline;cursor:pointer;-webkit-tap-highlight-color:transparent;">Back to week view</span></div>';
+    if(el) el.innerHTML += '<div class="forge-calendar-back-wrap"><button type="button" class="forge-calendar-view-toggle" onclick="toggleCalendarView()" aria-controls="homeMiniCalGrid" aria-expanded="true">BACK TO WEEK VIEW</button></div>';
   } else {
     buildHomeWeeklyStrip();
   }
@@ -187,7 +187,7 @@ function buildHomeMiniCal(){
     var canToggle = !fut && !isRest && (!dayDone || !!manualSessions[ds]);
     var click = canToggle ? ' onclick="forgeToggleCalendarDate(\''+ds+'\')"' : ' disabled';
 
-    out += '<button type="button"'+click+' aria-pressed="'+(trained?'true':'false')+'" aria-label="'+d+(trained?', workout logged':', tap to log workout')+'" style="appearance:none;width:100%;border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
+    out += '<button type="button" class="home-month-date" data-date="'+ds+'"'+click+' aria-pressed="'+(trained?'true':'false')+'"'+(isToday?' aria-current="date"':'')+' aria-label="'+monthDateLabel+': '+monthStatus+'" title="'+monthDateLabel+'" style="appearance:none;width:100%;border-radius:5px;padding:3px 1px;text-align:center;background:'+bg
       +';border:'+border+';opacity:'+op+';min-height:31px;display:flex;flex-direction:column;'
       +'align-items:center;justify-content:center;'+glow+'color:inherit;font:inherit;'+(canToggle?'cursor:pointer;':'cursor:default;')+'">'
       +'<div style="font-size:11px;font-weight:700;color:'+numCol+';">'+d+'</div>'
