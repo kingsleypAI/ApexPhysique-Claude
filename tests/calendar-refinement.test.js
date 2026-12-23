@@ -9,16 +9,17 @@ test('calendar view controls are real keyboard-operable buttons',()=>{
  assert.match(js,/class="forge-calendar-view-toggle"/);
  assert.match(js,/aria-expanded="false"/);
  assert.match(js,/aria-expanded="true"/);
- assert.match(js,/class="forge-calendar-month-nav" onclick="homeCalPrev()" aria-label="Previous month"/);
- assert.match(js,/class="forge-calendar-month-nav" onclick="homeCalNext()" aria-label="Next month"/);
+ assert.match(js,/class="forge-calendar-month-nav"/);
+ assert.match(js,/onclick="homeCalPrev\(\)" aria-label="Previous month"/);
+ assert.match(js,/onclick="homeCalNext\(\)" aria-label="Next month"/);
 });
 test('week and month dates announce full dates, current date and workout state',()=>{
  const js=read('20-home-calendar.js');
- assert.match(js,/weekDateLabel=dt.toLocaleDateString/);
- assert.match(js,/monthDateLabel=dt.toLocaleDateString/);
+ assert.match(js,/weekDateLabel=dt\.toLocaleDateString/);
+ assert.match(js,/monthDateLabel=dt\.toLocaleDateString/);
  assert.match(js,/aria-current="date"/);
  assert.match(js,/class="home-month-date" data-date=/);
- assert.match(js,/var monthStatus=isRest?'rest day':trained?'workout logged':fut?'future date':'tap to log workout'/);
+ assert.match(js,/var monthStatus=isRest\?'rest day':trained\?'workout logged':fut\?'future date':'tap to log workout'/);
 });
 test('future dates stay disabled and rest-day schedule logic remains untouched',()=>{
  const js=read('20-home-calendar.js'),schedule=read('32-workout-schedule.js');
