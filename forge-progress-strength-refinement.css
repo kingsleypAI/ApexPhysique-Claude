@@ -1,0 +1,33 @@
+/* FORGE Progress + Strength: one coherent destination for performance data. */
+#tab-tracker{width:100%!important;max-width:620px!important;padding:16px 14px calc(112px + env(safe-area-inset-bottom))!important}
+.forge-progress-header{padding:5px 2px 17px!important}
+.forge-progress-header .sec-title{margin:5px 0!important;font-size:clamp(25px,7vw,32px)!important}
+.forge-progress-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.forge-progress-stat{min-width:0!important;overflow:hidden!important}
+.forge-progress-panel{min-width:0!important;overflow:hidden!important}
+.forge-progress-chart{width:100%!important;max-width:100%!important;min-height:120px}
+.forge-progress-pr-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.forge-progress-history-row{grid-template-columns:minmax(0,1fr) auto auto!important;gap:8px!important}
+.forge-progress-history-row>span:first-child{min-width:0;overflow-wrap:anywhere}
+.forge-progress-action{min-height:44px!important;white-space:normal!important}
+.forge-progress-empty{border:1px dashed #39444c;border-radius:10px;background:#141a1e}
+#forgeStrengthDashboard{margin:12px 0!important;padding:15px!important;border-color:#39434b!important;background:linear-gradient(145deg,#1b2329,#11171b)!important}
+#forgeStrengthDashboard .forge-strength-head{align-items:center!important}
+#forgeStrengthDashboard .forge-strength-stats{gap:8px!important}
+#forgeStrengthDashboard .forge-strength-stats>div{min-width:0!important;padding:12px!important}
+#forgeStrengthDashboard .forge-strength-stats strong{font-size:clamp(21px,6vw,27px)!important;overflow-wrap:anywhere}
+#forgeStrengthDashboard .forge-strength-goals{margin-top:5px!important}
+#forgeStrengthDashboard .forge-strength-edit summary{display:flex;align-items:center;min-height:44px;padding:9px 0!important}
+#forgeStrengthDashboard .forge-strength-edit input{min-height:46px!important;font-size:16px!important}
+#forgeStrengthDashboard .forge-strength-edit button{min-height:46px!important}
+@media(max-width:380px){
+ #tab-tracker{padding-left:11px!important;padding-right:11px!important}
+ .forge-progress-stat{padding:10px!important}
+ .forge-progress-stat-grid-3{gap:5px!important}
+ .forge-progress-stat-grid-3 .forge-progress-stat{padding:9px 6px!important}
+ .forge-progress-stat-grid-3 .forge-progress-stat strong{font-size:14px!important}
+ .forge-progress-history-row{font-size:9px!important;gap:6px!important}
+ #forgeStrengthDashboard{padding:12px!important}
+ #forgeStrengthDashboard .forge-strength-stats{gap:6px!important}
+ #forgeStrengthDashboard .forge-strength-stats>div{padding:9px!important}
+}
