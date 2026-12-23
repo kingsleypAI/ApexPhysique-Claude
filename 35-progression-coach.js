@@ -40,10 +40,23 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
     if(!nameEl||!weightWrap||!row||!weightInput||!history)return; // Cardio and bodyweight-only cards stay untouched.
     var name=nameEl.textContent.trim(),key=keyFor(name),target=targetFor(card),last=latestFor(name);
     if(!target)return; // Distance- and hold-based lifts are not rep-range progressions.
+    // One shared load is used for every working set of this exercise, matching the FORGE logger design.
+    weightInput.setAttribute('inputmode','decimal');
+    weightInput.setAttribute('step','0.5');
+    weightInput.setAttribute('min','0.5');
+    weightInput.setAttribute('autocomplete','off');
+    weightInput.setAttribute('aria-label','Weight in kilograms for all working sets of '+name);
     var repsField=makeField('Best-set reps','forge-reps-'+key,'e.g. '+target.min);
     repsField.classList.add('forge-reps-field-inline');
-    if(last){if(!weightInput.value)weightInput.value=String(last.weight);if(last.reps!==null)repsField.querySelector('input').value=String(last.reps);}
+    var repsInput=repsField.querySelector('input');
+    repsInput.setAttribute('aria-describedby','forge-log-hint-'+key);
+    if(last){if(!weightInput.value)weightInput.value=String(last.weight);if(last.reps!==null)repsInput.value=String(last.reps);}
     row.appendChild(repsField);
+    if(!card.querySelector('.forge-log-hint')){
+      var hint=document.createElement('p');hint.className='forge-log-hint';hint.id='forge-log-hint-'+key;
+      hint.textContent='One weight for every working set · record your best-set reps ('+target.min+'–'+target.max+' target).';
+      row.insertAdjacentElement('afterend',hint);
+    }
     var panel=document.createElement('div');panel.className='forge-progression-panel';panel.id='forge-progression-'+key;
     panel.innerHTML='<div class="forge-progression-top"><strong>PROGRESSION COACH</strong><span class="forge-progression-target">Target '+target.min+'–'+target.max+' reps</span></div><div class="forge-progression-copy"></div><div class="forge-progression-last"></div>';
     history.insertAdjacentElement('afterend',panel);
@@ -83,7 +96,7 @@ function forgeProgressionAdvice(reps,minReps,maxReps,weight){
   function injectStyles(){
     if(document.getElementById('forge-progression-styles'))return;
     var style=document.createElement('style');style.id='forge-progression-styles';
-    style.textContent='.forge-reps-field{display:flex;flex-direction:column;gap:4px;color:var(--grey);font-size:10px;font-weight:700;min-width:72px}.forge-reps-field-inline{margin:0 4px}.forge-reps-input{width:72px;min-height:42px;padding:8px;border:1px solid var(--border2);border-radius:5px;background:var(--card);color:var(--white);font-family:inherit;font-size:14px;font-weight:600;text-align:center}.forge-progression-panel{margin-top:9px;padding:10px 12px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--mid);font-size:11px;line-height:1.5}.forge-progression-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;color:var(--white);font-size:10px;letter-spacing:.05em}.forge-progression-target{color:var(--grey);font-weight:500;letter-spacing:0}.forge-progression-copy{color:var(--white)}.forge-progression-last{margin-top:5px;color:var(--grey);font-size:10px}@media(max-width:420px){.ex-weight-input-row{flex-wrap:wrap}.forge-reps-field-inline{order:5;width:100%;margin:6px 0 0}.forge-reps-input{width:100%}}';
+    style.textContent='.forge-log-hint{margin:7px 0 0;color:var(--grey);font-size:10px;line-height:1.45}.forge-reps-field{display:flex;flex-direction:column;gap:4px;color:var(--grey);font-size:10px;font-weight:700;min-width:72px}.forge-reps-field-inline{margin:0 4px}.forge-reps-input{width:72px;min-height:42px;padding:8px;border:1px solid var(--border2);border-radius:5px;background:var(--card);color:var(--white);font-family:inherit;font-size:14px;font-weight:600;text-align:center}.forge-progression-panel{margin-top:9px;padding:10px 12px;border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--mid);font-size:11px;line-height:1.5}.forge-progression-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;color:var(--white);font-size:10px;letter-spacing:.05em}.forge-progression-target{color:var(--grey);font-weight:500;letter-spacing:0}.forge-progression-copy{color:var(--white)}.forge-progression-last{margin-top:5px;color:var(--grey);font-size:10px}.ex-weight-input-row .ex-weight-input{min-height:42px;font-size:16px;touch-action:manipulation}.forge-reps-input{font-size:16px}@media(max-width:420px){.ex-weight-input-row{flex-wrap:wrap}.forge-reps-field-inline{order:5;width:100%;margin:6px 0 0}.forge-reps-input{width:100%}}';
     document.head.appendChild(style);
   }
   function showNetworkState(showOnlineNotice){
