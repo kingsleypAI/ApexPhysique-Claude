@@ -98,8 +98,7 @@
   card.id='forgeActiveSessionNotes';program.appendChild(archive);program.appendChild(card);
   var select=card.querySelector('#forgeSessionNotesDay'),input=card.querySelector('#forgeSessionNotesInput'),status=card.querySelector('#forgeSessionNotesStatus');
   var today=(document.getElementById('todayName')?.textContent||'').toLowerCase(),planned=typeof window.getWorkoutForDate==='function'?String(window.getWorkoutForDate(new Date())).toLowerCase():today,initial=planned.includes('pull')?'pull':planned.includes('leg')?'legs':planned.includes('push')?'push':today.includes('pull')?'pull':today.includes('leg')?'legs':'push';select.value=initial;
-  function moveToActiveDay(){var target=document.getElementById(select.value);if(target)target.appendChild(card);}
-  function load(){var all=readNotes(),entry=all[dateKey()]||{};input.value=entry[select.value]||'';status.textContent='';moveToActiveDay();}
+  function load(){var all=readNotes(),entry=all[dateKey()]||{};input.value=entry[select.value]||'';status.textContent='';}
   select.addEventListener('change',load);
   input.addEventListener('input',function(){var day=select.value,value=input.value;var save=function(){if(typeof window.saveSessionNote==='function')window.saveSessionNote(day,value);status.textContent='Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});};if(typeof window.debounce==='function')window.debounce('forge-active-session-notes',save,300);else save();});
   load();
