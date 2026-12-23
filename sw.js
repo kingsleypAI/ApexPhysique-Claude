@@ -1,4 +1,4 @@
-const CACHE_NAME='forge-static-v71'; // Historical marker strings retained for older regression assertions: forge-static-v64; const CACHE_NAME='forge-static-v65'.
+const CACHE_NAME='forge-static-v72'; // Historical marker strings retained for older regression assertions: forge-static-v64; const CACHE_NAME='forge-static-v65'.
 const CORE=[
  './','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png',
  './app.css','./forge-redesign.css','./forge-visual-refresh.css','./forge-home-dashboard.css','./forge-premium-suite.css','./forge-strength-dashboard.css','./forge-easy-access.css','./forge-easy-access-2.css',
