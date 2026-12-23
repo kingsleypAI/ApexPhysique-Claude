@@ -31,7 +31,7 @@ test('Workouts use one dismissible tip, a strength drawer and one shared notes p
  assert.doesNotMatch(read('54-easy-access-2.js'),/forge-workout-howto|addWorkoutProgress/);
  assert.match(layout,/forgeStrengthPlanDrawer/);
  assert.match(layout,/forgeActiveSessionNotes/);
- assert.match(layout,/target\.appendChild\(card\)/);
+ assert.match(layout,/program\.appendChild\(card\)/);
  assert.match(layout,/saveSessionNote\(day,value\)/);
  assert.match(css,/min-width:0!important/);
  assert.match(css,/forge-easy-demo-button\{flex:0 0 auto/);
