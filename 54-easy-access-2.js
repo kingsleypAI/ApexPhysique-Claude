@@ -57,7 +57,6 @@
    body.appendChild(button);
   });
  }
- function addWorkoutProgress(){ /* The single dismissible workout tip is owned by 53-easy-access.js. */ }
 
  function init(){setupInvite();enhanceNextExercise();}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
