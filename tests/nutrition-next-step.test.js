@@ -48,3 +48,12 @@ test('tight remaining calories produce a non-coercive lean protein suggestion',(
  assert.equal(result.kind,'top-up');
  assert.match(result.message,/do not force food/);
 });
+test('missing personal targets never fall back to generic calorie or protein figures',()=>{
+ const result=window.forgeNutritionNextStep({entries:[{}],kcal:500,protein:30},null);
+ assert.equal(result.kind,'setup');assert.equal(result.kcal,null);assert.equal(result.protein,null);
+ assert.match(result.message,/own targets/);
+});
+test('nutrition coach does not contain a generic default target',()=>{
+ assert.doesNotMatch(source,/calories:1800,protein:180,carbs:135,fat:60/);
+ assert.match(source,/return null;/);
+});
