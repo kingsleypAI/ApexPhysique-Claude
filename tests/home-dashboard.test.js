@@ -12,7 +12,7 @@ const worker = read('sw.js');
 test('home dashboard script and stylesheet are loaded and cached', () => {
   assert.ok(index.indexOf('forge-home-dashboard.css') > index.indexOf('forge-visual-refresh.css'));
   assert.match(index, /36-home-dashboard\.js/);
-  assert.match(worker, /forge-static-v64/);
+  assert.match(worker, /forge-static-v74/);
   assert.ok(worker.includes('./forge-home-dashboard.css'));
   assert.ok(worker.includes('./36-home-dashboard.js'));
 });
@@ -26,9 +26,9 @@ test('home dashboard keeps existing workout and rest-day controls intact', () =>
 });
 
 test('home dashboard replaces stale timetable with explicit current nutrition targets', () => {
-  assert.match(dashboard,/forge-home-legacy-meal-timeline/);
-  assert.match(dashboard,/1,700–1,900/);
-  assert.match(dashboard,/180g/);
+  assert.match(dashboard,/forgeHomeTargetCalories/);
+  assert.match(dashboard,/forgeHomeTargetProtein/);
+  assert.match(dashboard,/Set up plan/);
   assert.match(theme,/forge-home-nutrition-card/);
   assert.match(theme,/forge-home-weekly-card/);
 });

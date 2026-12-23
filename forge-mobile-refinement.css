@@ -1,0 +1,62 @@
+/* FORGE Home + workout mobile refinement v2 */
+#tab-schedule{max-width:680px!important;padding:16px 14px calc(112px + env(safe-area-inset-bottom))!important}
+.forge-home-header{padding:5px 3px 15px!important}
+.forge-home-kicker{font-size:9px;letter-spacing:.2em}
+.forge-home-heading{font-size:clamp(27px,7vw,34px)!important}
+.forge-home-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 11px}
+.forge-home-quick-action{display:flex;align-items:center;gap:8px;min-width:0;min-height:48px;padding:10px 12px;border:1px solid #343d44;border-radius:12px;background:#171d21;color:#edf0f2;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.025em;text-align:left;touch-action:manipulation}
+.forge-home-quick-action>span:first-child{font-size:17px}
+.forge-home-quick-action>span:nth-child(2){flex:1;min-width:0}
+.forge-home-quick-action b{color:#9ca7af;font-size:17px;font-weight:500}
+#homeMiniCal{margin-bottom:9px!important;border-radius:15px!important}
+#homeMiniCal>div:first-child{min-height:62px}
+#homeMiniCal>div:first-child #todayPhaseBig{display:none!important}
+#homeMiniCalGrid{padding:7px 9px!important}
+#homeMiniCalGrid .home-week-date{min-width:0!important;min-height:48px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"]{padding:0 10px 10px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"] .home-log-btn{width:100%;min-height:46px!important;font-size:11px!important}
+#homeMiniCal>div[style*="padding:0 12px 12px"] button[onclick="goToTodayWorkout()"]{display:none!important}
+.forge-home-rest-day-card{padding:11px 13px;margin:0 0 12px;background:#151b1f;border:1px solid #303940;border-radius:13px}
+.forge-home-rest-day-card .forge-home-card-head{margin-bottom:8px}
+.forge-home-rest-title{margin-top:3px;font:700 14px/1.15 'Space Grotesk',sans-serif;color:#f1f3f5}
+.forge-home-rest-hint{font-size:9px;color:#9da7af;white-space:nowrap}
+.forge-home-schedule-settings{margin:0 0 12px!important;border-radius:12px!important;background:#12181c!important;border:1px solid #303940!important}
+.forge-home-schedule-settings summary{min-height:44px;padding:10px 13px!important}
+.forge-home-schedule-settings[open] summary{border-bottom:1px solid #303940}
+#forgeHomeRestDayControls{padding:10px 13px 12px!important}
+#forgeHomeRestDayControls>div:first-child{display:flex!important;align-items:center;gap:7px!important}
+#forgeHomeRestDayControls select{min-width:0!important;min-height:42px!important;flex:1!important}
+#forgeHomeRestDayControls button{min-height:42px!important}
+#forgeHomeRestDayStatus{line-height:1.4}
+.forge-home-nutrition-card{display:none!important}
+#forgeHomeFriendShare{margin-top:12px}
+#homeMoreBtn.forge-home-more-toggle{display:flex!important;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:10px 0 0!important;padding:12px 14px!important;border:1px solid #303940!important;border-radius:12px!important;background:#141a1e!important;color:#dce1e5!important;font-size:10px!important;letter-spacing:.08em}
+#homeMoreContent{margin-top:10px!important}
+.forge-home-secondary-panel{margin-bottom:12px!important}
+#homePRsCard{margin-bottom:12px!important}
+#tab-schedule .home-section-label{margin-top:12px}
+#tab-schedule .forge-home-weekly-card{padding:13px!important}
+#tab-schedule .forge-home-weekly-card .home-split{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px!important}
+#tab-schedule .forge-home-weekly-card .home-split-day{min-width:0!important;overflow:hidden}
+#tab-schedule .forge-home-weekly-card .home-split-t{font-size:clamp(6px,1.8vw,8px)!important;white-space:normal;overflow-wrap:anywhere}
+#tab-program{overflow-x:hidden!important;max-width:100vw}
+#tab-program .wcard,#tab-program .wbody,#tab-program .whead{min-width:0!important;max-width:100%;box-sizing:border-box}
+#tab-program .wcard{overflow:hidden}
+#tab-program .whead{display:flex;align-items:center;gap:7px;padding:12px 10px!important}
+#tab-program .wname{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;line-height:1.25}
+#tab-program .wmeta{flex:0 0 auto;white-space:nowrap;font-size:10px}
+#tab-program .ex-tick{width:38px;height:38px;min-width:38px;min-height:38px;margin:0!important}
+#tab-program .wbody>*{min-width:0;max-width:100%;box-sizing:border-box}
+#tab-program .wbody [onclick^="openYT("]{display:flex!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box;overflow:hidden}
+#tab-program .wbody [onclick^="openYT("]>div:nth-child(2){flex:1 1 0!important;min-width:0!important;overflow:hidden}
+#tab-program .wbody [onclick^="openYT("]>div:nth-child(2)>div:first-child{white-space:normal!important;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+#tab-program .wbody img{max-width:100%;height:auto}
+@media(max-width:390px){
+ #tab-schedule{padding-left:11px!important;padding-right:11px!important}
+ #homeMiniCal>div:first-child{padding-left:10px!important;padding-right:10px!important}
+ #homeMiniCalGrid .home-week-date{min-height:44px!important}
+ #tab-program .whead{gap:5px;padding:10px 8px!important}
+ #tab-program .wbadge{font-size:9px;min-width:22px}
+ #tab-program .wmeta{font-size:9px}
+ #tab-program .ex-tick{width:36px;height:36px;min-width:36px;min-height:36px}
+}
