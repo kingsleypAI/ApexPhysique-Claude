@@ -4,8 +4,10 @@
   window.forgeRefreshHomeNutritionTargets=function(){
     var t=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;
     var kcal=document.getElementById('forgeHomeTargetCalories'),protein=document.getElementById('forgeHomeTargetProtein');
-    if(kcal)kcal.textContent=t?t.calories.toLocaleString('en-GB'):'1,700–1,900';
-    if(protein)protein.textContent=t?t.protein+'g':'180g';
+    if(kcal){kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'Set up plan';kcal.classList.toggle('is-unset',!t);}
+    if(protein){protein.textContent=t?t.protein+'g':'—';protein.classList.toggle('is-unset',!t);}
+    var note=document.querySelector('.forge-home-nutrition-card .forge-home-note');
+    if(note)note.textContent=t?'Personal targets from your saved nutrition profile. Log what you eat to track your day.':'No personal nutrition plan is set up yet. Open Nutrition to enter your details and see your own targets.';
   };
   function getFriendInviteUrl(){return location.origin+location.pathname+'?forge=join';}
   function copyFriendInvite(url,status,button){
@@ -61,6 +63,22 @@
     intro.className='forge-home-section-heading';
     intro.innerHTML='<span>YOUR DAY</span><span class="forge-home-section-line"></span>';
     home.insertBefore(intro,hero);
+
+    // Three high-frequency destinations, kept compact and available without scrolling through cards.
+    if(!document.getElementById('forgeHomeQuickActions')){
+      var quick=document.createElement('nav');
+      quick.id='forgeHomeQuickActions';quick.className='forge-home-quick-actions';
+      quick.setAttribute('aria-label','Quick actions');
+      quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="workout"><span aria-hidden="true">🏋️</span><span>TODAY’S WORKOUT</span></button>'
+        +'<button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span></button>'
+        +'<button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span></button>';
+      quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){
+        var dest=button.getAttribute('data-forge-dest');
+        if(dest==='workout'){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');}
+        else if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');
+      });});
+      hero.before(quick);
+    }
 
     var scheduleSection=null,restSelect=document.getElementById('weeklyRestDaySelect');
     var controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;

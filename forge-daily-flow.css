@@ -1,0 +1,9 @@
+/* FORGE daily-flow polish: compact, thumb-friendly shortcuts. */
+.forge-home-quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.forge-home-quick-action{display:flex;min-width:0;min-height:64px;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;padding:11px 10px;border:1px solid #39434a;border-radius:12px;background:#1a2024;color:#f1f3f5;text-align:left;font:700 11px/1.2 'DM Sans',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.forge-home-quick-action span:first-child{font-size:17px;line-height:1}
+.forge-home-quick-action span:last-child{font-size:9px;letter-spacing:.055em;color:#aeb7be}
+.forge-home-quick-action:active{background:#252e34}
+.forge-home-quick-action:focus-visible{outline:2px solid #f1f3f5;outline-offset:3px}
+.forge-home-nutrition-card .forge-home-target strong.is-unset{font-size:15px;letter-spacing:0;color:#c2c9ce}
+@media(max-width:360px){.forge-home-quick-actions{gap:6px}.forge-home-quick-action{padding:9px 7px;min-height:60px}.forge-home-quick-action span:last-child{font-size:8px}}
