@@ -67,3 +67,8 @@
  #tab-program .whead .wmeta{font-size:9px!important}
  #tab-program .whead .forge-easy-demo-button{padding:7px 8px!important;font-size:8px!important}
 }
+
+.forge-easy-workout-guide{display:flex!important;align-items:flex-start!important;gap:10px!important;padding:12px 13px!important;border:1px solid var(--border2)!important;border-radius:11px!important;background:var(--surface)!important}
+.forge-easy-guide-copy{flex:1 1 auto;min-width:0}
+.forge-easy-guide-dismiss{flex:0 0 30px;width:30px;height:30px;border:1px solid var(--border2);border-radius:8px;background:var(--card);color:var(--mid);font-size:19px;line-height:1;cursor:pointer}
+.forge-easy-workout-guide[hidden]{display:none!important}
