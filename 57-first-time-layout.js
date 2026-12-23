@@ -6,8 +6,8 @@
  function dateKey(){return typeof window.forgeLocalDateKey==='function'?window.forgeLocalDateKey(new Date()):(function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})(new Date());}
  function readNotes(){try{return JSON.parse(localStorage.getItem(NOTES_KEY)||'{}')||{};}catch(e){return {};}}
  function setupHome(){
-  var home=document.getElementById('tab-schedule'),hero=document.getElementById('homeMiniCal'),more=document.getElementById('forgeMoreSettings');
-  if(!home||!hero||!more||home.dataset.forgeFirstRunLayout==='1')return;
+  var home=document.getElementById('tab-schedule'),hero=document.getElementById('homeMiniCal'),more=document.getElementById('tab-more'),settingsPanel=document.getElementById('forgeMoreSettings');
+  if(!home||!hero||!more||!settingsPanel||home.dataset.forgeFirstRunLayout==='1')return;
   home.dataset.forgeFirstRunLayout='1';
   var quick=document.getElementById('forgeHomeQuickActions'),moreGrid=more.parentElement&&more.parentElement.querySelector('.forge-more-grid');
   if(quick&&moreGrid){quick.classList.add('forge-more-quick-links');moreGrid.appendChild(quick);}
@@ -22,8 +22,8 @@
    actionRow.remove();
   }
   var rest=document.getElementById('forgeHomeRestDayControls');
-  if(rest){var oldCard=rest.closest('.forge-home-rest-day-card');if(oldCard)oldCard.remove();var heading=el('div','forge-more-setting-group','<b>Weekly rest day</b><p>Choose your regular recovery day. Your existing schedule and logged sessions are preserved.</p>');heading.appendChild(rest);more.appendChild(heading);}
-  var friend=document.getElementById('forgeHomeFriendShare');if(friend)more.appendChild(friend);
+  if(rest){var oldCard=rest.closest('.forge-home-rest-day-card');if(oldCard)oldCard.remove();var heading=el('div','forge-more-setting-group','<b>Weekly rest day</b><p>Choose your regular recovery day. Your existing schedule and logged sessions are preserved.</p>');heading.appendChild(rest);settingsPanel.appendChild(heading);}
+  var friend=document.getElementById('forgeHomeFriendShare');if(friend)settingsPanel.appendChild(friend);
   var profileShare=document.querySelector('#forgePersonalNutrition .forge-profile-share');
   if(profileShare){
    var share=el('details','forge-nutrition-share-control','<summary>Share FORGE <span>Invite a friend to create a separate profile</span></summary><div class="forge-share-control-body"><p>Invite links and copying are managed in More → Settings & profile.</p><button type="button" data-open-forge-share>OPEN SHARE SETTINGS</button></div>');
@@ -31,44 +31,48 @@
    share.querySelector('[data-open-forge-share]').addEventListener('click',function(){openSettings('share');});
   }
   var briefingHost=home;
-  var intelligence=document.getElementById('forgeIntelligence');
+  var intelligence=document.getElementById('forgeIntelligence'),intelligenceAccordion=null;
   if(intelligence){
-   var training=intelligence.querySelector('#forgeIntelligenceTraining');
+   var training=intelligence.querySelector('#forgeIntelligenceTraining'),nutritionBrief=intelligence.querySelector('#forgeIntelligenceNutrition');
    var brief=el('section','forge-daily-briefing','<div class="forge-daily-briefing-kicker">DAILY BRIEFING</div><h2>Today at a glance</h2>');
    brief.id='forgeDailyBriefing';
    if(training)brief.appendChild(training);
+   if(nutritionBrief)brief.appendChild(nutritionBrief);
    var action=home.querySelector('#forgeHomeSessionActions');
    if(action)action.insertAdjacentElement('afterend',brief);else hero.insertAdjacentElement('afterend',brief);
-   var accordion=el('details','forge-intelligence-accordion');
-   accordion.id='forgeIntelligenceAccordion';
+   intelligenceAccordion=el('details','forge-intelligence-accordion');
+   intelligenceAccordion.id='forgeIntelligenceAccordion';
    var summary=el('summary','','<span>FORGE INTELLIGENCE</span><small>Insights from your training, food logs and check-ins</small>');
-   accordion.appendChild(summary);accordion.appendChild(intelligence);
-   accordion.open=false;
-   intelligence.replaceWith(accordion);
+   intelligenceAccordion.appendChild(summary);intelligenceAccordion.appendChild(intelligence);
+   intelligenceAccordion.open=false;
+   intelligence.replaceWith(intelligenceAccordion);
   }
   var fuel=document.getElementById('forgeHomeNutritionSnapshot'),targets=home.querySelector('.forge-home-nutrition-card');
   var fuelGroup=el('section','forge-home-fuel-group');fuelGroup.id='forgeHomeFuelGroup';
   if(fuel){fuelGroup.appendChild(fuel);}
   if(targets){fuelGroup.appendChild(targets);}
   if(fuelGroup.children.length){var anchor=document.getElementById('forgeDailyBriefing')||document.getElementById('forgeHomeSessionActions')||hero;anchor.insertAdjacentElement('afterend',fuelGroup);}
+  if(intelligenceAccordion){var accordionAnchor=fuelGroup.children.length?fuelGroup:(document.getElementById('forgeDailyBriefing')||document.getElementById('forgeHomeSessionActions')||hero);accordionAnchor.insertAdjacentElement('afterend',intelligenceAccordion);}
   var moreBtn=document.getElementById('homeMoreBtn'),moreContent=document.getElementById('homeMoreContent');
   if(moreBtn&&moreContent){var label=moreBtn.querySelector('span:first-child');if(label)label.textContent='PRS · RULES · SUPPLEMENTS · TARGETS';moreContent.style.display='none';moreBtn.setAttribute('aria-expanded','false');}
-  var settingsShare=more.querySelector('#forgeHomeFriendShare');
+  var settingsShare=settingsPanel.querySelector('#forgeHomeFriendShare');
   if(settingsShare){settingsShare.id='forgeMoreFriendShare';}
-  if(!more.querySelector('#forgeClearNutritionProfile')){
+  if(!settingsPanel.querySelector('#forgeClearNutritionProfile')){
    var reset=el('div','forge-more-setting-group forge-profile-reset','<b>Nutrition profile</b><p>Clear the saved profile on this device. Your food logs and workout history will not be changed.</p><button type="button" id="forgeClearNutritionProfile">CLEAR THIS NUTRITION PROFILE</button>');
-   more.appendChild(reset);
+   settingsPanel.appendChild(reset);
    reset.querySelector('button').addEventListener('click',function(){
     if(!window.confirm('Clear this nutrition profile from this device? Your food logs and workout history will remain.'))return;
-    if(typeof window.forgeClearNutritionProfile==='function')window.forgeClearNutritionProfile();
-    reset.querySelector('p').textContent='Nutrition profile cleared. Your food logs and workout history are unchanged.';
+    var cleared=typeof window.forgeClearNutritionProfile==='function'&&window.forgeClearNutritionProfile();
+    reset.querySelector('p').textContent=cleared?'Nutrition profile cleared. Your food logs and workout history are unchanged.':'The profile could not be cleared. Please try again.';
    });
   }
-  var shareButton=more.querySelector('#forgeMoreFriendShareButton');
+  var shareButton=settingsPanel.querySelector('#forgeHomeFriendShareButton');
   if(shareButton)shareButton.textContent='SHARE INVITE';
+  var copyButton=settingsPanel.querySelector('#forgeHomeFriendCopyButton');
+  if(copyButton)copyButton.textContent='COPY INVITE LINK';
  }
  function openSettings(section){
-  var panel=document.getElementById('forgeMoreSettings'),button=document.querySelector('[data-more-action="settings"]');
+  var panel=document.getElementById('forgeMoreSettings'),button=document.querySelector('#tab-more [data-more-action="settings"]');
   if(typeof window.navTo==='function')window.navTo('more','More');
   if(panel){panel.hidden=false;if(button)button.setAttribute('aria-expanded','true');}
   var target=section==='share'?document.getElementById('forgeMoreFriendShare'):document.getElementById('forgeHomeRestDayControls');
@@ -86,14 +90,15 @@
    plan.parentNode.insertBefore(drawer,plan);drawer.appendChild(plan);drawer.open=false;
   }
   var notes=NOTE_DAYS.map(function(day){var ta=document.getElementById('note-'+day);return ta&&ta.closest('div[style*="margin-top:16px"]');}).filter(Boolean);
-  if(!notes.length||document.getElementById('forgeActiveSessionNotes'))return;
+  if(document.getElementById('forgeActiveSessionNotes'))return;
   var archive=el('div');archive.id='forgeSessionNotesArchive';archive.hidden=true;
   notes.forEach(function(n){n.hidden=true;archive.appendChild(n);});
   var card=el('section','forge-active-session-notes','<div class="forge-active-notes-head"><div><div class="forge-active-notes-kicker">WORKOUT JOURNAL</div><h3>SESSION NOTES</h3></div><label for="forgeSessionNotesDay">Session</label><select id="forgeSessionNotesDay"><option value="push">Push</option><option value="pull">Pull</option><option value="legs">Legs</option></select></div><textarea id="forgeSessionNotesInput" placeholder="How did it feel? Any PRs? Anything tight or sore? Notes save automatically..."></textarea><p id="forgeSessionNotesStatus" role="status" aria-live="polite"></p>');
   card.id='forgeActiveSessionNotes';program.appendChild(archive);program.appendChild(card);
   var select=card.querySelector('#forgeSessionNotesDay'),input=card.querySelector('#forgeSessionNotesInput'),status=card.querySelector('#forgeSessionNotesStatus');
-  var today=(document.getElementById('todayName')?.textContent||'').toLowerCase(),initial=today.includes('pull')?'pull':today.includes('leg')?'legs':'push';select.value=initial;
-  function load(){var all=readNotes(),entry=all[dateKey()]||{};input.value=entry[select.value]||'';status.textContent='';}
+  var today=(document.getElementById('todayName')?.textContent||'').toLowerCase(),planned=typeof window.getWorkoutForDate==='function'?String(window.getWorkoutForDate(new Date())).toLowerCase():today,initial=planned.includes('pull')?'pull':planned.includes('leg')?'legs':planned.includes('push')?'push':today.includes('pull')?'pull':today.includes('leg')?'legs':'push';select.value=initial;
+  function moveToActiveDay(){var target=document.getElementById(select.value);if(target)target.appendChild(card);}
+  function load(){var all=readNotes(),entry=all[dateKey()]||{};input.value=entry[select.value]||'';status.textContent='';moveToActiveDay();}
   select.addEventListener('change',load);
   input.addEventListener('input',function(){var day=select.value,value=input.value;var save=function(){if(typeof window.saveSessionNote==='function')window.saveSessionNote(day,value);status.textContent='Saved '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});};if(typeof window.debounce==='function')window.debounce('forge-active-session-notes',save,300);else save();});
   load();
