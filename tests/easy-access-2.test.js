@@ -22,5 +22,5 @@ test('guided workout includes demo instructions and next exercise navigation',()
 });
 test('assets load and cache under a new service worker version',()=>{
  assert.match(html,/forge-easy-access-2\.css/);assert.match(html,/54-easy-access-2\.js/);
- assert.match(sw,/forge-static-v69/);assert.match(sw,/forge-easy-access-2\.css/);assert.match(sw,/54-easy-access-2\.js/);
+ assert.match(sw,/forge-static-v70/);assert.match(sw,/forge-easy-access-2\.css/);assert.match(sw,/54-easy-access-2\.js/);
 });
