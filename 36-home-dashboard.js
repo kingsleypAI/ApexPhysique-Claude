@@ -40,7 +40,7 @@
     home.insertBefore(header,hero);
 
     var quick=document.createElement('nav');quick.id='forgeHomeQuickActions';quick.className='forge-home-quick-actions';quick.setAttribute('aria-label','Quick access');
-    quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="workout"><span aria-hidden="true">🏋️</span><span>TODAY’S WORKOUT</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span><b>›</b></button>';
+    quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="workout"><span aria-hidden="true">🏋️</span><span>START WORKOUT</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span><b>›</b></button>';
     quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){var dest=button.getAttribute('data-forge-dest');if(dest==='workout'){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');}else if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');});});
     hero.before(quick);
 
