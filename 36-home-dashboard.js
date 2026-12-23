@@ -1,5 +1,4 @@
-/* FORGE home dashboard — structural presentation only.
-   Keeps existing tracking IDs and workout/nutrition logic intact. */
+/* FORGE mobile-first Home: one clear next action, compact schedule, optional detail. */
 (function(){
   window.forgeRefreshHomeNutritionTargets=function(){
     var t=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;
@@ -7,132 +6,78 @@
     if(kcal){kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'Set up plan';kcal.classList.toggle('is-unset',!t);}
     if(protein){protein.textContent=t?t.protein+'g':'—';protein.classList.toggle('is-unset',!t);}
     var note=document.querySelector('.forge-home-nutrition-card .forge-home-note');
-    if(note)note.textContent=t?'Personal targets from your saved nutrition profile. Log what you eat to track your day.':'No personal nutrition plan is set up yet. Open Nutrition to enter your details and see your own targets.';
+    if(note)note.textContent=t?'Personal targets from your saved nutrition profile.':'No personal nutrition plan is set up yet. Open Nutrition to enter your details.';
   };
   function getFriendInviteUrl(){return location.origin+location.pathname+'?forge=join';}
   function copyFriendInvite(url,status,button){
     var copied=function(){if(status)status.textContent='Invite link copied. Send it to your friend.';if(button)button.textContent='COPIED';};
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(url).then(copied).catch(function(){window.prompt('Copy your FORGE invite link',url);if(status)status.textContent='Copy the link from the prompt to share it.';});
-    }else{
-      window.prompt('Copy your FORGE invite link',url);
-      if(status)status.textContent='Copy the link from the prompt to share it.';
-    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(copied).catch(function(){window.prompt('Copy your FORGE invite link',url);if(status)status.textContent='Copy the link from the prompt to share it.';});
+    else{window.prompt('Copy your FORGE invite link',url);if(status)status.textContent='Copy the link from the prompt to share it.';}
   }
-  function addFriendShareCard(home,nutrition){
+  function addFriendShareCard(nutrition){
     if(document.getElementById('forgeHomeFriendShare'))return;
     var url=getFriendInviteUrl(),card=document.createElement('section');
-    card.id='forgeHomeFriendShare';
-    card.className='forge-home-friend-share';
-    card.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">GROW THE COMMUNITY</div><div class="forge-home-card-title">Bring a friend to FORGE</div></div><span class="forge-home-share-mark" aria-hidden="true">↗</span></div>'
-      +'<p>Invite someone to create their own FORGE profile. Their details and nutrition plan stay separate from yours.</p>'
-      +'<div class="forge-home-share-url" id="forgeHomeFriendShareUrl"></div>'
-      +'<div class="forge-home-share-actions"><button type="button" id="forgeHomeFriendShareButton">SHARE INVITE</button><button type="button" id="forgeHomeFriendCopyButton">COPY LINK</button></div>'
-      +'<p class="forge-home-share-status" id="forgeHomeFriendShareStatus" role="status" aria-live="polite"></p>';
-    nutrition.after(card);
-    card.querySelector('#forgeHomeFriendShareUrl').textContent=url;
-    var status=card.querySelector('#forgeHomeFriendShareStatus');
-    var copy=card.querySelector('#forgeHomeFriendCopyButton');
+    card.id='forgeHomeFriendShare';card.className='forge-home-friend-share';
+    card.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">GROW THE COMMUNITY</div><div class="forge-home-card-title">Bring a friend to FORGE</div></div><span aria-hidden="true">↗</span></div><p>Invite someone to create their own FORGE profile. Their details and nutrition plan stay separate from yours.</p><div class="forge-home-share-url" id="forgeHomeFriendShareUrl"></div><div class="forge-home-share-actions"><button type="button" id="forgeHomeFriendShareButton">SHARE INVITE</button><button type="button" id="forgeHomeFriendCopyButton">COPY LINK</button></div><p class="forge-home-share-status" id="forgeHomeFriendShareStatus" role="status" aria-live="polite"></p>';
+    nutrition.after(card);card.querySelector('#forgeHomeFriendShareUrl').textContent=url;
+    var status=card.querySelector('#forgeHomeFriendShareStatus'),copy=card.querySelector('#forgeHomeFriendCopyButton');
     copy.addEventListener('click',function(){copyFriendInvite(url,status,copy);});
     card.querySelector('#forgeHomeFriendShareButton').addEventListener('click',function(){
-      if(navigator.share){
-        navigator.share({title:'Join me on FORGE',text:'Set up your own FORGE fitness and nutrition profile.',url:url})
-          .then(function(){status.textContent='Share sheet opened.';})
-          .catch(function(error){if(error&&error.name!=='AbortError')copyFriendInvite(url,status,copy);});
-      }else copyFriendInvite(url,status,copy);
+      if(navigator.share)navigator.share({title:'Join me on FORGE',text:'Set up your own FORGE fitness and nutrition profile.',url:url}).then(function(){status.textContent='Share sheet opened.';}).catch(function(error){if(error&&error.name!=='AbortError')copyFriendInvite(url,status,copy);});
+      else copyFriendInvite(url,status,copy);
     });
   }
   function initForgeHomeDashboard(){
-    var home=document.getElementById('tab-schedule');
-    var hero=document.getElementById('homeMiniCal');
-    if(!home||!hero||home.dataset.forgeDashboardReady==='true') return;
+    var home=document.getElementById('tab-schedule'),hero=document.getElementById('homeMiniCal');
+    if(!home||!hero||home.dataset.forgeDashboardReady==='true')return;
     home.dataset.forgeDashboardReady='true';
-    if(localStorage.getItem('forge_cal_expanded')==='true') localStorage.setItem('forge_cal_expanded','false');
-    if(typeof buildHomeWeeklyStrip==='function') buildHomeWeeklyStrip();
+    if(typeof buildHomeWeeklyStrip==='function')buildHomeWeeklyStrip();
 
-    var header=document.createElement('header');
-    header.className='forge-home-header';
-    var now=new Date(),hour=now.getHours();
-    var greeting=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
-    header.innerHTML='<div class="forge-home-kicker">FORGE / YOUR TRAINING HQ</div>'
-      +'<div class="forge-home-heading">'+greeting+'</div>'
-      +'<div class="forge-home-date">'+now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</div>';
+    var header=document.createElement('header');header.className='forge-home-header';
+    var now=new Date(),hour=now.getHours(),greeting=hour<12?'GOOD MORNING':hour<18?'GOOD AFTERNOON':'GOOD EVENING';
+    header.innerHTML='<div class="forge-home-kicker">FORGE / TRAINING HQ</div><div class="forge-home-heading">'+greeting+'</div><div class="forge-home-date">'+now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</div>';
     home.insertBefore(header,hero);
 
-    var intro=document.createElement('div');
-    intro.className='forge-home-section-heading';
-    intro.innerHTML='<span>YOUR DAY</span><span class="forge-home-section-line"></span>';
-    home.insertBefore(intro,hero);
+    var quick=document.createElement('nav');quick.id='forgeHomeQuickActions';quick.className='forge-home-quick-actions';quick.setAttribute('aria-label','Quick access');
+    quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span><b>›</b></button>';
+    quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){var dest=button.getAttribute('data-forge-dest');if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');});});
+    hero.before(quick);
 
-    // Three high-frequency destinations, kept compact and available without scrolling through cards.
-    if(!document.getElementById('forgeHomeQuickActions')){
-      var quick=document.createElement('nav');
-      quick.id='forgeHomeQuickActions';quick.className='forge-home-quick-actions';
-      quick.setAttribute('aria-label','Quick actions');
-      quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="workout"><span aria-hidden="true">🏋️</span><span>TODAY’S WORKOUT</span></button>'
-        +'<button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span></button>'
-        +'<button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span></button>';
-      quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){
-        var dest=button.getAttribute('data-forge-dest');
-        if(dest==='workout'){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');}
-        else if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');
-      });});
-      hero.before(quick);
-    }
-
-    var scheduleSection=null,restSelect=document.getElementById('weeklyRestDaySelect');
-    var controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;
-    if(controls){
+    // The existing weekly selector remains available, but no longer competes with Start Workout.
+    var restSelect=document.getElementById('weeklyRestDaySelect'),controls=restSelect&&restSelect.parentElement?restSelect.parentElement.parentElement:null;
+    if(controls&&!document.getElementById('forgeHomeRestDaySettings')){
       controls.id='forgeHomeRestDayControls';
-      scheduleSection=document.createElement('section');
-      scheduleSection.className='forge-home-rest-day-card';
-      scheduleSection.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">YOUR WEEK</div><div class="forge-home-rest-title">Rest day</div></div><span class="forge-home-rest-hint">Change any time</span></div>';
-      scheduleSection.appendChild(controls);
+      var details=document.createElement('details');details.id='forgeHomeRestDaySettings';details.className='forge-home-schedule-settings';
+      details.innerHTML='<summary><span>Adjust weekly rest day</span><span class="forge-home-settings-hint">Optional <span aria-hidden="true">＋</span></span></summary>';
+      details.appendChild(controls);hero.after(details);
     }
 
-    Array.from(home.children).forEach(function(node){
-      if(node!==header&&node!==intro&&node!==hero&&node.textContent&&/Today's Meal Plan/.test(node.textContent)){
-        node.classList.add('forge-home-legacy-meal-timeline');
-      }
-    });
-
-    var nutrition=document.createElement('section');
-    nutrition.className='forge-home-nutrition-card';
-    nutrition.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">NUTRITION</div><div class="forge-home-card-title">Daily targets</div></div><button type="button" class="forge-home-text-action" onclick="navTo(\'nutrition\',\'Cut Meal Plan\')">OPEN LOG <span aria-hidden="true">›</span></button></div>'
-      +'<div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">1,700–1,900</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">180g</strong><small>daily target</small></div></div>'
-      +'<p class="forge-home-note">Log what you actually eat to track progress against these targets.</p>';
-    hero.after(nutrition);
-    addFriendShareCard(home,nutrition);
-    if(scheduleSection) hero.after(scheduleSection);
-    if(typeof window.refreshWeeklyRestDayControl==='function') window.refreshWeeklyRestDayControl();
+    var nutrition=document.createElement('section');nutrition.className='forge-home-nutrition-card';
+    nutrition.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">NUTRITION</div><div class="forge-home-card-title">Daily targets</div></div><button type="button" class="forge-home-text-action" onclick="navTo(\'nutrition\',\'Nutrition\')">OPEN LOG ›</button></div><div class="forge-home-target-grid"><div class="forge-home-target"><span>ENERGY</span><strong id="forgeHomeTargetCalories">Set up plan</strong><small>kcal / day</small></div><div class="forge-home-target"><span>PROTEIN</span><strong id="forgeHomeTargetProtein">—</strong><small>daily target</small></div></div><p class="forge-home-note">Personal targets appear after setup.</p>';
+    hero.after(nutrition);addFriendShareCard(nutrition);
+    if(typeof window.refreshWeeklyRestDayControl==='function')window.refreshWeeklyRestDayControl();
     window.forgeRefreshHomeNutritionTargets();
 
-    var weekly=document.getElementById('homeWeeklySplit');
-    if(weekly){
-      var weeklyWrap=document.createElement('section');
-      weeklyWrap.className='forge-home-weekly-card';
-      weeklyWrap.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">THE PLAN</div><div class="forge-home-card-title">This week</div></div></div>';
-      weeklyWrap.appendChild(weekly);
-      nutrition.after(weeklyWrap);
-      if(typeof renderHomeWeeklySplit==='function') renderHomeWeeklySplit();
+    var moreBtn=document.getElementById('homeMoreBtn'),more=document.getElementById('homeMoreContent');
+    if(moreBtn&&more){
+      moreBtn.classList.add('forge-home-more-toggle');
+      moreBtn.querySelector('.more-arrow').textContent='More tools & stats +';
+      moreBtn.setAttribute('aria-expanded','false');
+      moreBtn.onclick=function(){var open=more.style.display!=='none';more.style.display=open?'none':'block';moreBtn.setAttribute('aria-expanded',String(!open));moreBtn.querySelector('.more-arrow').textContent=open?'More tools & stats +':'Hide tools & stats −';};
+      // Move infrequently used dashboard panels into the optional area without deleting their IDs or data.
+      var candidates=[
+        document.getElementById('forgeLegacyHomeMealPlan'),
+        document.getElementById('trendSparkline')&&document.getElementById('trendSparkline').closest('div[style*="background:var(--card)"]'),
+        document.getElementById('nextCheckinDate')&&document.getElementById('nextCheckinDate').closest('div[style*="background:var(--surface)"]'),
+        document.getElementById('homeStatWeight')&&document.getElementById('homeStatWeight').closest('div[style*="background:var(--card)"]')
+      ];
+      candidates.forEach(function(node){if(node&&node.parentNode!==more){node.classList.add('forge-home-secondary-panel');more.insertBefore(node,more.firstChild);}});
+      var pr=document.getElementById('homePRsCard');if(pr&&pr.parentNode!==more){var label=pr.previousElementSibling;if(label&&label.classList.contains('home-section-label'))more.insertBefore(label,more.firstChild);more.appendChild(pr);}
+      var split=document.getElementById('homeWeeklySplit');
+      if(split&&split.parentNode!==more){var wrap=document.createElement('section');wrap.className='forge-home-weekly-card';wrap.innerHTML='<div class="forge-home-card-head"><div><div class="forge-home-card-kicker">THE PLAN</div><div class="forge-home-card-title">Weekly split</div></div></div>';split.parentNode.insertBefore(wrap,split);wrap.appendChild(split);}
+      var share=document.getElementById('forgeHomeFriendShare');if(share&&share.parentNode!==more)more.appendChild(share);
     }
-    var trackers=home.querySelector('.home-track-row');
-    if(trackers){
-      trackers.classList.add('forge-home-trackers');
-      (weekly?weekly.parentNode:nutrition).after(trackers);
-    }
-
-    var trend=document.getElementById('trendSparkline');
-    if(trend){
-      var trendCard=trend.closest('div[style*="background:var(--card)"]');
-      if(trendCard&&!trendCard.previousElementSibling?.classList.contains('forge-home-section-heading')){
-        var progressHeading=document.createElement('div');
-        progressHeading.className='forge-home-section-heading forge-home-progress-heading';
-        progressHeading.innerHTML='<span>YOUR PROGRESS</span><span class="forge-home-section-line"></span>';
-        trendCard.before(progressHeading);
-      }
-    }
+    if(typeof window.renderHomeWeeklySplit==='function')window.renderHomeWeeklySplit();
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initForgeHomeDashboard,{once:true});
-  else initForgeHomeDashboard();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initForgeHomeDashboard,{once:true});else initForgeHomeDashboard();
 })();
