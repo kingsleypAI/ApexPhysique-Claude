@@ -11,9 +11,9 @@ test('Home keeps workout first and secondary dashboard panels optional',()=>{
  assert.match(css,/#homeMiniCal/);assert.match(css,/#homeMoreBtn\.forge-home-more-toggle/);
  assert.match(css,/forge-home-nutrition-card\{display:none/);
 });
-test('weekly rest-day control remains available in a compact disclosure',()=>{
- assert.match(dash,/forgeHomeRestDaySettings/);assert.match(dash,/weeklyRestDaySelect/);
- assert.match(css,/forge-home-schedule-settings summary/);
+test('weekly rest-day control remains visible without another tap',()=>{
+ assert.match(dash,/forge-home-rest-day-card/);assert.match(dash,/weeklyRestDaySelect/);assert.match(dash,/hero\.after\(scheduleSection\)/);assert.doesNotMatch(dash,/createElement\('details'\)/);
+ assert.match(css,/forge-home-rest-day-card/);
 });
 test('workout exercise demos and cards fit narrow mobile viewports',()=>{
  assert.match(css,/#tab-program \.wcard/);assert.match(css,/width:100%!important/);
