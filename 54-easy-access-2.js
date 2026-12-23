@@ -20,7 +20,7 @@
    });
    grid.appendChild(details);
   }
-  welcome.querySelector('#forgeInviteBegin').addEventListener('click',function(){form.scrollIntoView({behavior:'smooth',block:'start'});var age=form.elements.age;if(age)age.focus({preventScroll:true});});
+  welcome.querySelector('#forgeInviteBegin').addEventListener('click',function(){var saved=typeof window.forgeGetNutritionProfile==='function'?window.forgeGetNutritionProfile():null;if(saved){nav('program','Workouts');return;}form.scrollIntoView({behavior:'smooth',block:'start'});var age=form.elements.age;if(age)age.focus({preventScroll:true});});
   var age=form.elements.age;
   if(age){
    age.setAttribute('aria-describedby','forgeInviteAgeHelp');
@@ -42,7 +42,6 @@
    welcome.querySelector('p').textContent='Your profile is ready. Head straight to your programme or review your setup.';
    welcome.querySelector('.forge-invite-steps').hidden=true;
    welcome.querySelector('#forgeInviteBegin').textContent='OPEN MY PROGRAMME →';
-   welcome.querySelector('#forgeInviteBegin').addEventListener('click',function(){nav('program','Workouts');});
   }
  }
  function enhanceNextExercise(){
