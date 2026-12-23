@@ -1,0 +1,48 @@
+/* FORGE Nutrition experience — profile, actual food log and weekly adherence. */
+#tab-nutrition{width:100%!important;max-width:620px!important;padding:16px 14px calc(112px + env(safe-area-inset-bottom))!important}
+#tab-nutrition>.sec-label{font-size:9px!important;letter-spacing:.12em!important;line-height:1.5}
+#tab-nutrition>.sec-title{margin:5px 0 15px!important}
+.forge-personal-nutrition{padding:15px!important;border-radius:16px!important;background:linear-gradient(150deg,#1b2329,#11171b)!important;border-color:#39434b!important}
+.forge-profile-intro{font-size:11px!important;line-height:1.65!important}
+.forge-profile-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+.forge-profile-form-grid label{min-width:0!important;line-height:1.4!important}
+.forge-profile-form-grid input,.forge-profile-form-grid select{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:48px!important;padding:10px!important;border-radius:10px!important;font-size:16px!important}
+.forge-profile-actions{gap:8px!important}
+.forge-profile-primary,.forge-profile-secondary,.forge-profile-share button{min-height:46px!important;padding:10px 12px!important;border-radius:10px!important}
+.forge-profile-share{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding-top:12px!important;border-top:1px solid #303941!important}
+.forge-profile-share span{width:100%;font-size:10px!important;color:#aeb8bf!important}
+.forge-profile-share code{flex:1 1 100%!important;min-width:0!important;overflow-wrap:anywhere!important;font-size:10px!important}
+.forge-profile-share button{width:100%}
+.forge-profile-macros{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+.forge-profile-macros>div{min-width:0!important;padding:10px 5px!important}
+.forge-profile-macros strong{font-size:clamp(14px,4vw,18px)!important;overflow-wrap:anywhere}
+.forge-profile-macros span{font-size:8px!important}
+#forgeNutritionTracker{margin:0 0 14px!important;padding:14px!important;border-radius:16px!important}
+#forgeNutritionTracker>div:first-child{align-items:flex-start!important}
+#forgeNutritionTracker #forgeNutMeals{gap:8px!important}
+#forgeNutritionTracker #forgeNutMeals>div{min-width:0!important;align-items:center!important;padding:11px!important;border-radius:11px!important}
+#forgeNutritionTracker #forgeNutMeals>div>div:first-child{min-width:0!important}
+#forgeNutritionTracker #forgeNutMeals button[data-meal]{min-width:82px!important;min-height:44px!important;padding:9px 10px!important;white-space:nowrap!important}
+#forgeNutritionTracker #forgeNutWeek>div{min-width:0!important}
+#forgeNutritionTracker #forgeNutWeek>div>div:first-child{height:54px!important;border-radius:8px!important}
+#forgeNutritionTracker #forgeNutWeek>div>div:nth-child(2){font-size:9px!important}
+#forgeNutritionTracker #forgeNutWeekSummary{font-size:10px!important;line-height:1.5!important}
+#forgeNutritionNextStep{margin:0 0 14px!important;padding:14px!important;border-radius:14px!important}
+#forgeNutritionNextStep .forge-nutrition-next-title{font-size:16px!important;line-height:1.25!important}
+.forge-profile-results,.forge-profile-note{overflow-wrap:anywhere}
+@media(max-width:420px){
+ #tab-nutrition{padding-left:12px!important;padding-right:12px!important}
+ .forge-profile-form-grid{grid-template-columns:1fr!important}
+ .forge-profile-actions{flex-direction:column!important}
+ .forge-profile-primary,.forge-profile-secondary{width:100%!important}
+ .forge-profile-macros{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #forgeNutritionTracker{padding:12px!important}
+ #forgeNutritionTracker #forgeNutMeals>div{align-items:flex-start!important}
+ #forgeNutritionTracker #forgeNutMeals button[data-meal]{min-width:76px!important}
+}
+@media(max-width:350px){
+ #forgeNutritionTracker #forgeNutWeek{gap:3px!important}
+ #forgeNutritionTracker #forgeNutWeek>div>div:first-child{height:44px!important}
+ #forgeNutritionTracker #forgeNutMeals>div{gap:6px!important;padding:9px!important}
+ #forgeNutritionTracker #forgeNutMeals button[data-meal]{min-width:68px!important;padding-inline:7px!important;font-size:9px!important}
+}
