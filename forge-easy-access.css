@@ -1,0 +1,33 @@
+/* FORGE Easy Access — approachable, high-clarity mobile layer */
+.forge-easy-home{margin:0 0 14px;padding:18px;background:linear-gradient(145deg,#202328,#111316);border:1px solid rgba(220,223,226,.28);border-radius:16px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.forge-easy-kicker,.forge-easy-guide-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--accent-text);text-transform:uppercase}
+.forge-easy-home h2{font:700 21px/1.18 'Space Grotesk',sans-serif;color:var(--white);margin:7px 0}
+.forge-easy-home p{font-size:13px;line-height:1.5;color:var(--mid);margin:0 0 14px}
+.forge-easy-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.forge-easy-actions button{min-height:48px;border-radius:10px;padding:11px 13px;font:800 11px 'Space Grotesk',sans-serif;letter-spacing:.035em}
+.forge-easy-primary{background:var(--accent);color:#101214;border:1px solid var(--accent);text-align:left}
+.forge-easy-primary span{float:right;font-size:18px;line-height:12px}
+.forge-easy-secondary{background:rgba(255,255,255,.06);color:var(--white);border:1px solid var(--border2)}
+.forge-easy-steps{display:grid;gap:10px;margin-top:15px;padding-top:14px;border-top:1px solid var(--border)}
+.forge-easy-steps[hidden]{display:none}
+.forge-easy-steps>div{display:flex;gap:10px;align-items:center}
+.forge-easy-steps>div>b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:rgba(220,223,226,.15);color:var(--white);flex:0 0 27px}
+.forge-easy-steps strong,.forge-easy-steps small{display:block}
+.forge-easy-steps strong{font-size:12px;color:var(--white)}
+.forge-easy-steps small{font-size:11px;color:var(--grey);margin-top:2px}
+.forge-easy-home.is-returning{display:none}
+.forge-easy-workout-guide{display:flex;gap:10px;align-items:flex-start;margin:10px 0 14px;padding:12px;border:1px solid rgba(220,223,226,.25);border-radius:11px;background:rgba(220,223,226,.07)}
+.forge-easy-guide-icon{font-size:19px;color:var(--accent-text);line-height:1}
+.forge-easy-workout-guide strong{font-size:12px;color:var(--white)}
+.forge-easy-workout-guide p{font-size:11px;line-height:1.45;color:var(--mid);margin:4px 0 0}
+#tab-program .whead{min-height:62px;gap:8px}
+#tab-program .wname{font-size:14px;line-height:1.25}
+.forge-easy-demo-button{flex:0 0 auto;min-height:34px;padding:0 10px;border-radius:8px;border:1px solid rgba(220,223,226,.55);background:rgba(220,223,226,.09);color:var(--white);font:800 9px 'Space Grotesk',sans-serif;letter-spacing:.04em}
+.forge-easy-demo-button:focus-visible,.forge-easy-home button:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px}
+#tab-program .wcard.open .forge-easy-demo-button{background:var(--accent);border-color:var(--accent);color:#101214}
+#tab-program .wbody [onclick*="openYT("]{min-height:76px!important;position:relative}
+#tab-program .wbody [onclick*="openYT("]::after{content:'WATCH DEMONSTRATION';position:absolute;right:8px;bottom:7px;padding:5px 7px;border-radius:5px;background:rgba(0,0,0,.78);color:#fff;font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.04em}
+@media(max-width:380px){.forge-easy-actions{grid-template-columns:1fr}.forge-easy-demo-button{font-size:8px;padding:0 7px}.wmeta{font-size:10px}}
+@media(min-width:700px){.forge-easy-home,.forge-easy-workout-guide{max-width:900px}}
+
+.forge-easy-dismiss{display:block;margin:10px 0 0 auto;padding:6px 2px;border:0;background:transparent;color:var(--grey);font:700 9px 'Space Grotesk',sans-serif;letter-spacing:.08em;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
