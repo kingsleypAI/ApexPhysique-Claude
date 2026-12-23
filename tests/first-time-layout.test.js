@@ -35,7 +35,10 @@ test('Nutrition reset remains scoped to the active owner or friend profile and i
  assert.match(read('41-personal-nutrition.js'),/forgeClearNutritionProfile/);
  assert.match(layout,/window\.confirm\('Clear this nutrition profile/);
  assert.match(layout,/forgeMoreFriendShare/);
- assert.match(layout,/OPEN SHARE SETTINGS/);
+ assert.match(layout,/forgeNutritionShareControl/);
+ assert.match(layout,/share\.appendChild\(profileShare\)/);
+ assert.match(read('41-personal-nutrition.js'),/id="forgeCopyInvite"/);
+ assert.match(layout,/Could not clear the nutrition profile/);
 });
 test('Shopping uses concise checked and remaining allowance labels and wider mobile titles',()=>{
  assert.match(read('33-shopping-budget.js'),/textContent='Checked'/);
