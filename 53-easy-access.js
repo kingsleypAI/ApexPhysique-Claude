@@ -4,16 +4,6 @@
  'use strict';
  var HELP_KEY='forge_easy_access_help_dismissed_v1';
  function el(tag,cls,html){var n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n;}
- function addHomeGuide(){
-  var home=document.getElementById('tab-schedule'),anchor=document.getElementById('homeMiniCal');
-  if(!home||!anchor||document.getElementById('forgeEasyAccessHome'))return;
-  var card=el('section','forge-easy-home','<div class="forge-easy-kicker">NEW TO FORGE?</div><h2>Everything starts with today’s workout.</h2><p>Open your session, tap any exercise to expand it, then choose <strong>WATCH DEMO</strong> to see how it’s done.</p><div class="forge-easy-actions"><button type="button" class="forge-easy-primary" id="forgeEasyStart">START TODAY’S WORKOUT <span aria-hidden="true">→</span></button><button type="button" class="forge-easy-secondary" id="forgeEasyHow">HOW IT WORKS</button></div><button type="button" class="forge-easy-dismiss" id="forgeEasyDismiss">HIDE THIS TIP</button><div class="forge-easy-steps" id="forgeEasySteps" hidden><div><b>1</b><span><strong>Open your workout</strong><small>Your exercises are already in order.</small></span></div><div><b>2</b><span><strong>Tap an exercise</strong><small>Expand it to reveal its demo and instructions.</small></span></div><div><b>3</b><span><strong>Watch, train and log</strong><small>Save your weight and mark the exercise complete.</small></span></div></div>');
-  card.id='forgeEasyAccessHome';home.insertBefore(card,anchor);
-  card.querySelector('#forgeEasyStart').addEventListener('click',function(){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');});
-  card.querySelector('#forgeEasyDismiss').addEventListener('click',function(){localStorage.setItem(HELP_KEY,'1');card.remove();});
-  card.querySelector('#forgeEasyHow').addEventListener('click',function(){var steps=card.querySelector('#forgeEasySteps'),open=steps.hidden;steps.hidden=!open;this.textContent=open?'HIDE GUIDE':'HOW IT WORKS';});
-  if(localStorage.getItem(HELP_KEY)==='1')card.classList.add('is-returning');
- }
  function addWorkoutGuide(){
   var program=document.getElementById('tab-program');
   if(!program||document.getElementById('forgeEasyWorkoutGuide'))return;
@@ -55,7 +45,7 @@
   });
  }
  function init(){
-  addHomeGuide();addWorkoutGuide();enhanceExerciseCards();
+  addWorkoutGuide();enhanceExerciseCards();
   var program=document.getElementById('tab-program');
   if(program&&!program.dataset.forgeEasyObserver){
    program.dataset.forgeEasyObserver='1';
