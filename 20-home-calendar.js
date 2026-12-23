@@ -133,7 +133,7 @@ function toggleCalendarView(){
     buildHomeMiniCal();
     // Add a "back to week view" link at the bottom of the expanded month grid
     var el = document.getElementById('homeMiniCalGrid');
-    if(el) el.innerHTML += '<div class="forge-calendar-back-wrap"><button type="button" class="forge-calendar-view-toggle" onclick="toggleCalendarView()" aria-controls="homeMiniCalGrid" aria-expanded="true">BACK TO WEEK VIEW</button></div>';
+    if(el) el.innerHTML += '<div class="forge-calendar-back-wrap"><button type="button" class="forge-calendar-view-toggle" onclick="toggleCalendarView()" aria-controls="homeMiniCalGrid" aria-expanded="true">Back to week view</button></div>';
   } else {
     buildHomeWeeklyStrip();
   }
@@ -180,6 +180,8 @@ function buildHomeMiniCal(){
     var fut    = dt > new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var trained= dayDone > 0 || !!manualSessions[ds];
     var isRest = dtype==='rest';
+    var monthDateLabel=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    var monthStatus=isRest?'rest day':trained?'workout logged':fut?'future date':'tap to log workout';
 
     var bg     = trained ? col : (isToday ? 'rgba(190,200,208,0.12)' : 'var(--surface)');
     var border = isToday ? '2px solid var(--accent)' : '1px solid var(--border)';
