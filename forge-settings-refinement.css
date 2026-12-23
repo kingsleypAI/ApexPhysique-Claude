@@ -1,0 +1,20 @@
+/* FORGE More & Settings — a clear home for personalisation and privacy. */
+.forge-more-grid>[data-more-action]{min-height:104px!important;justify-content:center!important}
+.forge-more-grid>[data-more-action][aria-expanded="true"]{border-color:#c6d0d7!important;background:#202930!important}
+.forge-more-settings{margin-top:14px;padding:15px;border:1px solid #39444c;border-radius:15px;background:linear-gradient(145deg,#1a2228,#11171b);color:var(--white)}
+.forge-more-settings h2{margin:5px 0 7px;font:700 19px/1.2 'Space Grotesk',sans-serif}
+.forge-more-settings>p{font-size:11px;line-height:1.6;color:#aeb8bf}
+.forge-more-settings-actions{display:grid;gap:8px;margin:13px 0}
+.forge-more-settings-actions button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:11px 13px;border:1px solid #3b464e;border-radius:10px;background:#20282e;color:#eef2f4;text-align:left;font-size:10px;font-weight:800;letter-spacing:.04em}
+.forge-more-settings-actions button span{font-size:18px;color:#aeb8bf}
+.forge-more-age-note{padding:12px;border:1px solid #3b454d;border-radius:10px;background:#151c21}
+.forge-more-age-note b{font-size:10px;color:#e5eaed}
+.forge-more-age-note p{margin:5px 0 0;font-size:10px;line-height:1.6;color:#aeb8bf}
+.forge-more-backup button{min-height:44px!important}
+@media(max-width:420px){
+ .forge-more-screen{padding-left:12px!important;padding-right:12px!important}
+ .forge-more-grid{gap:8px!important}
+ .forge-more-grid>[data-more-action]{min-height:100px!important;padding:12px!important}
+ .forge-more-settings{padding:12px!important}
+ .forge-more-backup>div{flex-direction:column}
+}
