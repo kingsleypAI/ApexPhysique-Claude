@@ -853,7 +853,7 @@ function renderCalories(){
       bar.className = 'cal-macro-fill' + (val > target ? ' over' : '');
     }
   };
-  setMacro('calProteinEaten', totalProtein, forgeTargets ? forgeTargets.protein : 180, 'calProteinBar');
+  setMacro('calProteinEaten', totalProtein, forgeTargets ? forgeTargets.protein : 150, 'calProteinBar');
   setMacro('calCarbsEaten', totalCarbs, forgeTargets ? forgeTargets.carbs : 270, 'calCarbsBar');
   setMacro('calFatsEaten', totalFats, forgeTargets ? forgeTargets.fat : 80, 'calFatsBar');
 
