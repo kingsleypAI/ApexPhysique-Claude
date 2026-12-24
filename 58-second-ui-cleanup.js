@@ -63,14 +63,13 @@
   if(profile&&settings&&share&&!settings.contains(share))settings.appendChild(share);
   var has=typeof window.forgeGetNutritionTargets==='function'&&!!window.forgeGetNutritionTargets();
   if(has)return;
-  var nutrition=byId('tab-nutrition');
-  if(!nutrition)return;
-  nutrition.querySelectorAll('*').forEach(function(node){
+  var nutritionRoots=[byId('tab-nutrition'),byId('tab-schedule')].filter(Boolean);
+  nutritionRoots.forEach(function(nutrition){nutrition.querySelectorAll('*').forEach(function(node){
    if(node.children.length)return;
    var value=(node.textContent||'').trim();
    if(/^Targets:\\s*1,?700[–-]1,?900 kcal\\s*·\\s*180g\\+? protein/i.test(value))node.textContent='Complete setup for targets';
    if(/^(1,?700[–-]1,?900|180g\\+?)$/.test(value))node.textContent='Complete setup for targets';
-  });
+  });});
  }
  function cleanShopping(){
   var top=Array.from(document.querySelectorAll('#tab-shopping *')).find(function(n){return n.children.length===0&&n.textContent.trim()==='Budget remaining';});
