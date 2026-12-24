@@ -6,9 +6,9 @@ const path=require('node:path');
 const root=path.join(__dirname,'..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const cleanup=read('58-second-ui-cleanup.js'),index=read('index.html'),sw=read('sw.js'),home=read('36-home-dashboard.js');
-test('second cleanup assets load and are cached',()=>{
+test('second cleanup assets keep the runtime disabled while styles remain available',()=>{
  assert.match(index,/forge-second-ui-cleanup\.css/);
- assert.match(index,/58-second-ui-cleanup\.js/);
+ assert.doesNotMatch(index,/<script\s+src=["']\.\/58-second-ui-cleanup\.js["']\s*>/);
  assert.match(sw,/forge-static-v85/);
  assert.match(sw,/forge-second-ui-cleanup\.css/);
  assert.match(sw,/58-second-ui-cleanup\.js/);
