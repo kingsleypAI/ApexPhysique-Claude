@@ -28,7 +28,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./app.css"><link rel="stylesheet" href="./forge-accessibility.css"><link rel="stylesheet" href="./forge-redesign.css?v=5"><link rel="stylesheet" href="./forge-visual-refresh.css?v=1"><link rel="stylesheet" href="./forge-home-dashboard.css?v=1"><link rel="stylesheet" href="./forge-daily-flow.css"><link rel="stylesheet" href="./forge-premium-suite.css?v=2"><link rel="stylesheet" href="./forge-strength-dashboard.css?v=1"><link rel="stylesheet" href="./forge-easy-access.css?v=1"><link rel="stylesheet" href="./forge-easy-access-2.css?v=1"><link rel="stylesheet" href="./forge-mobile-refinement.css?v=1">
+<link rel="stylesheet" href="./app.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer"><link rel="stylesheet" href="./forge-accessibility.css"><link rel="stylesheet" href="./forge-redesign.css?v=5"><link rel="stylesheet" href="./forge-visual-refresh.css?v=1"><link rel="stylesheet" href="./forge-home-dashboard.css?v=1"><link rel="stylesheet" href="./forge-daily-flow.css"><link rel="stylesheet" href="./forge-premium-suite.css?v=2"><link rel="stylesheet" href="./forge-strength-dashboard.css?v=1"><link rel="stylesheet" href="./forge-easy-access.css?v=1"><link rel="stylesheet" href="./forge-easy-access-2.css?v=1"><link rel="stylesheet" href="./forge-mobile-refinement.css?v=1">
 <script src="./00-core.js"></script>
 <script src="./01-navigation.js"></script>
 <link rel="stylesheet" href="./forge-mobile-first.css?v=1"><link rel="stylesheet" href="./forge-mobile-final-pass.css?v=1"><link rel="stylesheet" href="./forge-calendar-refinement.css?v=1"><link rel="stylesheet" href="./forge-workout-ux.css?v=1"><link rel="stylesheet" href="./forge-progress-strength-refinement.css?v=1"><link rel="stylesheet" href="./forge-nutrition-experience.css?v=1"><link rel="stylesheet" href="./forge-settings-refinement.css?v=1"><link rel="stylesheet" href="./forge-first-time-layout.css?v=1"><link rel="stylesheet" href="./forge-second-ui-cleanup.css">
@@ -171,7 +172,7 @@
   <div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
     <div>
       <div style="font-size:9px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);">Next Check-In</div>
-      <div id="nextCheckinDate" style="font-size:13px;font-weight:700;color:var(--white);margin-top:2px;">Sunday 4th October</div>
+      <div id="nextCheckinDate" style="font-size:13px;font-weight:700;color:var(--white);margin-top:2px;">—</div>
     </div>
     <div style="text-align:right;">
       <div id="nextCheckinDays" style="font-size:16px;font-weight:800;font-family:'Space Grotesk',sans-serif;color:var(--accent-text);">14 days</div>
@@ -182,12 +183,12 @@
   <!-- COMPACT STATS STRIP -->
   <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
-      <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:var(--white);" id="homeStatWeight">91.7kg</div>
+      <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:var(--white);" id="homeStatWeight">—</div>
       <div style="font-size:11px;color:var(--mid);">4 months in · <span id="homeStatMonths">4</span>mo</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;padding-top:10px;border-top:1px solid var(--border);">
       <div style="text-align:center;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:var(--accent-text);" id="homeStatBF">18.1%</div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:800;color:var(--accent-text);" id="homeStatBF">—</div>
         <div style="font-size:8px;color:var(--grey);text-transform:uppercase;letter-spacing:0.04em;margin-top:1px;">body fat</div>
       </div>
       <div style="text-align:center;border-left:1px solid var(--border);">
@@ -363,7 +364,7 @@
     <div class="home-target">
       <div class="home-target-row"><span class="home-target-name">Vascularity</span><span class="home-target-tag" style="background:rgba(220,223,226,0.1);color:#aaaaaa;border-color:rgba(220,223,226,0.28);">Coming Soon</span></div>
       <div class="home-target-bar"><div class="home-target-fill" style="width:25%;background:linear-gradient(90deg,#3b82f6,rgba(255,255,255,0.4));"></div></div>
-      <div style="font-size:10px;color:var(--grey);margin-top:4px;">Currently 19.9% BF — sub-20% achieved! · Abs ~12% · ~9.4kg fat to go</div>
+      <div style="font-size:10px;color:var(--grey);margin-top:4px;">Body-fat progress updates from your latest saved check-in.</div>
     </div>
     <div class="home-target">
       <div class="home-target-row"><span class="home-target-name">Lower Back &amp; Hips</span><span class="home-target-tag" style="background:rgba(220,223,226,0.1);color:#bbbbbb;border-color:rgba(220,223,226,0.28);">Fat Loss Last</span></div>
@@ -387,7 +388,7 @@
     <div class="home-rule"><span class="home-rule-n">01</span><div><div class="home-rule-title">Consistency above all</div><div class="home-rule-sub">30 minutes done beats 90 minutes skipped every time. Use ⚡ 30-min mode in Workouts when time is short — same stimulus, supersets, half the time.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">02</span><div><div class="home-rule-title">Progressive overload</div><div class="home-rule-sub">Add weight or reps every single week. You have huge room to grow fast.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">03</span><div><div class="home-rule-title">Rest is productive</div><div class="home-rule-sub" id="homeRestRuleSub">Your selected rest day off. 8+ hours sleep. Muscle is built during recovery.</div></div></div>
-    <div class="home-rule"><span class="home-rule-n">04</span><div><div class="home-rule-title">Eat to cut &amp; build</div><div class="home-rule-sub">Aldi food plan: approximately 1,870 kcal and 187g protein daily, built around the £150 monthly food ceiling. Track actual portions and use the labels on the packs you buy.</div></div></div>
+    <div class="home-rule"><span class="home-rule-n">04</span><div><div class="home-rule-title">Eat to cut &amp; build</div><div class="home-rule-sub">Aldi food plan: fits your 1,700–1,900 kcal and 180g+ protein daily targets. Track actual portions and use the labels on the packs you buy.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">05</span><div><div class="home-rule-title">Sleep is non-negotiable</div><div class="home-rule-sub">7+ hours. Cortisol from poor sleep directly causes belly and lower back fat storage and retention. The single most underrated factor in stubborn fat loss.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">06</span><div><div class="home-rule-title">Belly &amp; love handles — the truth</div><div class="home-rule-sub">You cannot target fat loss to these areas. But the deficit + daily walks + calorie cycling is already the optimal protocol. The oblique twists in leg raises build the muscle underneath. Fat clears from these areas last — typically weeks 8–12.</div></div></div>
   </div>
@@ -1414,7 +1415,7 @@
   <div class="shop-time-info">Dinner-first plan: <span>5 chicken dinners + 2 beef dinners each week</span>. Office breakfast and lunch are already paid for. Protein powder is already ordered and excluded from this food spend.</div>
   <div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:14px;margin:12px 0;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:.08em;">Estimated 30-day Aldi shop</div><div style="font-size:25px;font-weight:800;color:var(--white);">£101.78</div></div><div style="text-align:right;"><div style="font-size:10px;color:var(--grey);">30-day remaining</div><div style="font-size:18px;font-weight:800;color:var(--accent-text);">£48.22</div></div></div>
-    <div style="font-size:11px;color:var(--mid);margin-top:8px;line-height:1.6;">This is a planning estimate for seven dinners a week plus a few optional breakfast basics. The remaining budget is a real buffer for price changes, extra fruit, larger portions or additional meals when needed—not money that must be spent.</div>
+    <div style="font-size:11px;color:var(--mid);margin-top:8px;line-height:1.6;">Planning estimate for seven dinners a week; £48.22 stays available for price changes or extra food.</div>
   </div>
   <div class="shop-toggle"><button class="shop-tab active" id="sh-food-btn" onclick="switchShop('food')">🛒 Aldi shop</button><button class="shop-tab" id="sh-supps-btn" onclick="switchShop('supps')">📋 Storage & budget</button></div>
   <div style="margin:10px 0 14px;"><div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div id="shopProgressFill" style="height:100%;width:0%;background:var(--accent);border-radius:3px;transition:width .2s;"></div></div><div id="shopProgressText" style="font-size:10px;color:var(--grey);margin-top:4px;">0 of 0 items checked</div></div>

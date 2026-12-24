@@ -72,3 +72,19 @@
 .forge-easy-guide-copy{flex:1 1 auto;min-width:0}
 .forge-easy-guide-dismiss{flex:0 0 30px;width:30px;height:30px;border:1px solid var(--border2);border-radius:8px;background:var(--card);color:var(--mid);font-size:19px;line-height:1;cursor:pointer}
 .forge-easy-workout-guide[hidden]{display:none!important}
+
+/* Compact phase summary and Font Awesome icon alignment. */
+.forge-current-phase-chip{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px;padding:10px 13px;border:1px solid var(--border2);border-radius:10px;background:var(--surface)}
+.forge-current-phase-chip>span{font-size:9px;font-weight:800;letter-spacing:.1em;color:var(--grey)}
+.forge-current-phase-chip>strong{font:700 12px 'Space Grotesk',sans-serif;color:var(--accent-text);text-align:right}
+.forge-programme-phases{margin:0 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--card);overflow:hidden}
+.forge-programme-phases>summary{position:relative;display:flex;flex-direction:column;gap:3px;padding:10px 13px;cursor:pointer;list-style:none;color:var(--white);font-size:10px;font-weight:800}
+.forge-programme-phases>summary::-webkit-details-marker{display:none}
+.forge-programme-phases>summary:after{content:'＋';position:absolute;right:13px;top:50%;color:var(--accent-text)}
+.forge-programme-phases[open]>summary:after{content:'−'}
+.forge-programme-phases>summary small{font-size:9px;font-weight:500;color:var(--grey)}
+.forge-programme-phases .phase{margin:0!important;border-radius:0!important}
+.forge-nav-icon i{font-size:17px;line-height:1}
+.forge-more-icon{display:grid;place-items:center}
+.forge-more-icon i{font-size:19px;line-height:1}
+#tab-shopping .shop-time-info{font-size:10px;line-height:1.45}

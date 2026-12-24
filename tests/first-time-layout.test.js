@@ -53,3 +53,26 @@ test('Shopping uses concise checked and remaining allowance labels and wider mob
  assert.match(read('33-shopping-budget.js'),/money\(Math\.max\(0,remaining\)\)/);
  assert.match(css,/grid-template-columns:24px minmax\(0,1fr\) auto/);
 });
+
+test('More has no duplicate Home quick-action tiles and phase cards are tucked away',()=>{
+ assert.match(layout,/quick\.remove\(\)/);
+ assert.match(layout,/forgeProgrammePhases/);
+ assert.match(layout,/forge-current-phase-chip/);
+ assert.match(css,/forge-current-phase-chip/);
+ assert.doesNotMatch(layout,/moreGrid\.appendChild\(quick\)/);
+});
+test('Font Awesome replaces emoji navigation and More icons',()=>{
+ assert.match(read('38-forge-app-shell.js'),/fa-house/);
+ assert.match(read('38-forge-app-shell.js'),/fa-book-open/);
+ assert.match(index,/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome/);
+});
+test('Home weight and body-fat placeholders are never stale hardcoded measurements',()=>{
+ assert.match(index,/id="homeStatWeight">—/);
+ assert.match(index,/id="homeStatBF">—/);
+ assert.doesNotMatch(index,/id="homeStatWeight">91\.7kg/);
+ assert.doesNotMatch(index,/19\.9% BF — sub-20% achieved/);
+});
+test('Shopping budget explanation is reduced to one concise line',()=>{
+ assert.match(index,/Planning estimate for seven dinners a week/);
+ assert.doesNotMatch(index,/remaining budget is a real buffer for price changes/);
+});

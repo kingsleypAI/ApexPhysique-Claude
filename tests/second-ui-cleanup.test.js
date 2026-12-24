@@ -9,7 +9,7 @@ const cleanup=read('58-second-ui-cleanup.js'),index=read('index.html'),sw=read('
 test('second cleanup assets keep the runtime disabled while styles remain available',()=>{
  assert.match(index,/forge-second-ui-cleanup\.css/);
  assert.doesNotMatch(index,/<script\s+src=["']\.\/58-second-ui-cleanup\.js["']\s*>/);
- assert.match(sw,/forge-static-v85/);
+ assert.match(sw,/forge-static-v86/);
  assert.match(sw,/forge-second-ui-cleanup\.css/);
  assert.match(sw,/58-second-ui-cleanup\.js/);
 });
