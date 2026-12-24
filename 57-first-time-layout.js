@@ -96,9 +96,22 @@
   // inside a collapsed disclosure so their guidance remains available.
   var phases=Array.from(program.querySelectorAll('.phase'));
   if(phases.length&&!document.getElementById('forgeProgrammePhases')){
-   var current=phases.find(function(phase){var badge=phase.querySelector('.phase-badge');return badge&&/current|active|now/i.test(badge.textContent);})||phases.find(function(phase){return phase.classList.contains('open');});
-   var phaseName=current&&current.querySelector('.phase-name');
    var week=(document.getElementById('todayWeekBig')||{}).textContent||'';
+   var weekMatch=week.match(/\d+/),weekNumber=weekMatch?parseInt(weekMatch[0],10):null;
+   var cycleWeek=weekNumber?((weekNumber-1)%8)+1:null;
+   var phaseRanges=[{name:'Foundation',start:1,end:2},{name:'Strength',start:3,end:6},{name:'Definition',start:7,end:8}];
+   var activeRange=cycleWeek?phaseRanges.find(function(range){return cycleWeek>=range.start&&cycleWeek<=range.end;}):null;
+   if(activeRange){
+    phases.forEach(function(phase,index){
+     var range=phaseRanges[index],badge=phase.querySelector('.phase-badge');
+     if(!badge||!range)return;
+     var state=cycleWeek>range.end?'DONE':cycleWeek<range.start?'UPCOMING':'CURRENT';
+     badge.textContent=state==='CURRENT'?'Current':state==='DONE'?'Done':'Upcoming';
+     badge.className='phase-badge '+(state==='CURRENT'?'now':state==='DONE'?'done':'next');
+    });
+   }
+   var current=activeRange?phases[phaseRanges.indexOf(activeRange)]:phases.find(function(phase){var badge=phase.querySelector('.phase-badge');return badge&&/current|active|now/i.test(badge.textContent);})||phases.find(function(phase){return phase.classList.contains('open');});
+   var phaseName=current&&current.querySelector('.phase-name');
    var chip=el('div','forge-current-phase-chip','<span>NOW TRAINING</span><strong></strong>');
    chip.querySelector('strong').textContent=(week.trim()?week.trim()+' · ':'')+(phaseName?phaseName.textContent.trim():'Current phase');
    var guide=el('details','forge-programme-phases');
