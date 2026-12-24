@@ -8,13 +8,19 @@ const main = fs.readFileSync(path.join(__dirname, '..', '02-main-features.js'), 
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
 
-test('dinner shortcuts provide high-protein chicken and lean beef options', () => {
+test('January dinner shortcuts cover all seven chicken-led recipes with realistic meal macros', () => {
   const mealSection = nutrition.split('var MEALS=[')[1].split('];')[0];
   const meals = [...mealSection.matchAll(/\{id:'[^']+',name:'[^']+',kcal:(\d+),protein:(\d+)/g)]
     .map(m => ({ kcal: Number(m[1]), protein: Number(m[2]) }));
-  assert.equal(meals.length, 2);
-  assert.deepEqual(meals, [{ kcal: 600, protein: 65 }, { kcal: 650, protein: 62 }]);
-  assert.ok(meals.every(m => m.protein >= 60));
+  assert.equal(meals.length, 7);
+  assert.deepEqual(meals, [
+    { kcal: 650, protein: 48 }, { kcal: 580, protein: 48 },
+    { kcal: 600, protein: 34 }, { kcal: 620, protein: 47 },
+    { kcal: 580, protein: 45 }, { kcal: 640, protein: 48 },
+    { kcal: 620, protein: 35 }
+  ]);
+  assert.match(nutrition, /protein:150,proteinFloor:145/);
+  assert.match(nutrition, /0 \/ 1 dinner/);
 });
 
 test('nutrition shortcuts write to the existing food-log key and preserve unrelated entries', () => {
