@@ -97,7 +97,7 @@
   var phases=Array.from(program.querySelectorAll('.phase'));
   if(phases.length&&!document.getElementById('forgeProgrammePhases')){
    var week=(document.getElementById('todayWeekBig')||{}).textContent||'';
-   var weekMatch=week.match(/\\d+/),weekNumber=weekMatch?parseInt(weekMatch[0],10):null;
+   var weekMatch=week.match(/\d+/),weekNumber=weekMatch?parseInt(weekMatch[0],10):null;
    var cycleWeek=weekNumber?((weekNumber-1)%8)+1:null;
    var phaseRanges=[{name:'Foundation',start:1,end:2},{name:'Strength',start:3,end:6},{name:'Definition',start:7,end:8}];
    var activeRange=cycleWeek?phaseRanges.find(function(range){return cycleWeek>=range.start&&cycleWeek<=range.end;}):null;
