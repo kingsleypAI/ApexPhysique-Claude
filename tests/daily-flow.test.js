@@ -10,8 +10,8 @@ test('Home quick actions provide direct workout, nutrition and recipe navigation
  assert.match(html,/55-daily-flow\.js/);assert.match(html,/forge-daily-flow\.css/);
 });
 test('Home never presents generic calorie or protein numbers as personal targets',()=>{
- assert.match(dash,/t\?t\.calories\.toLocaleString\('en-GB'\)\+' kcal':'Set up plan'/);
- assert.match(dash,/t\?t\.protein\+'g':'—'/);
+ assert.match(dash,/t\?t\.calories\.toLocaleString\('en-GB'\)\+' kcal':'Complete setup for targets'/);
+ assert.match(dash,/t\?t\.protein\+'g':'Complete setup for targets'/);
  assert.match(dash,/No personal nutrition plan is set up yet/);
  assert.doesNotMatch(dash,/:'1,700–1,900'/);assert.doesNotMatch(dash,/:'180g'/);
 });
