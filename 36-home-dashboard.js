@@ -3,8 +3,8 @@
   window.forgeRefreshHomeNutritionTargets=function(){
     var t=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;
     var kcal=document.getElementById('forgeHomeTargetCalories'),protein=document.getElementById('forgeHomeTargetProtein');
-    if(kcal){kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'Set up plan';kcal.classList.toggle('is-unset',!t);}
-    if(protein){protein.textContent=t?t.protein+'g':'—';protein.classList.toggle('is-unset',!t);}
+    if(kcal){kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'Complete setup for targets';kcal.classList.toggle('is-unset',!t);}
+    if(protein){protein.textContent=t?t.protein+'g':'Complete setup for targets';protein.classList.toggle('is-unset',!t);}
     var note=document.querySelector('.forge-home-nutrition-card .forge-home-note');
     if(note)note.textContent=t?'Personal targets from your saved nutrition profile.':'No personal nutrition plan is set up yet. Open Nutrition to enter your details.';
   };
