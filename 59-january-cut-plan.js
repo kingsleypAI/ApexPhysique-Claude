@@ -34,6 +34,8 @@ function updateShopCopy(){
    if(/Monthly food ceiling/.test(name.textContent)){detail.textContent='£110 maximum. Estimated food basket £84.32 plus £20 one-off seasoning starter = £104.32, leaving £5.68 for price changes. These are planning estimates, not guaranteed till prices.';}
    if(/Daily nutrition targets/.test(name.textContent)){detail.textContent='Keep calories at 1,700–1,900 kcal. Aim for 150g protein daily; 145g is an acceptable practical minimum. Full-day included meals estimate around 120–145g; office food is not included on Tuesday to Thursday, so log what you actually eat.';}
    if(/Cream of rice already owned/.test(name.textContent)){detail.textContent='Your Toffee Biscuit and Golden Syrup tubs are already owned. Use 30g portions; check the exact flavour label. No extra shopping cost.';}
+   if(/One Aldi supermarket basket/.test(name.textContent)){detail.textContent='Bulk-buy freezer and cupboard goods once. Check use-by dates on dairy and fresh produce; freeze chicken portions promptly and top up fruit or fresh vegetables from Aldi if needed.';}
+   if(/Chicken portioning and dates/.test(name.textContent)){detail.textContent='Portion raw chicken into 150–180g servings and freeze promptly. Defrost in the fridge, use within the pack guidance and cook thoroughly. Label frozen portions with the date.';}
    if(/Protein powder already ordered/.test(name.textContent)){detail.textContent='Already purchased and excluded from the £110 food budget. Use the tub serving size and label macros when logging; it is not required to make the dinner recipes work.';}
   });
  }
