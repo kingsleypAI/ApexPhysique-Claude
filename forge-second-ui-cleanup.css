@@ -1,0 +1,13 @@
+/* Second-pass compact UI polish; uses the existing FORGE graphite theme. */
+.forge-intelligence-compact-group{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}
+.forge-cleanup-accordion{margin:0;border:1px solid var(--border);border-radius:11px;background:var(--surface);overflow:hidden}
+.forge-cleanup-accordion>summary{position:relative;display:flex;flex-direction:column;gap:3px;padding:11px 13px;cursor:pointer;list-style:none;color:var(--white);font-size:10px;font-weight:800;letter-spacing:.07em}
+.forge-cleanup-accordion>summary::-webkit-details-marker{display:none}
+.forge-cleanup-accordion>summary:after{content:'＋';position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--accent-text)}
+.forge-cleanup-accordion[open]>summary:after{content:'−'}
+.forge-cleanup-accordion>summary small{font-size:9px;font-weight:500;letter-spacing:0;color:var(--grey)}
+.forge-cleanup-accordion[open]>summary{border-bottom:1px solid var(--border)}
+.forge-cleanup-accordion>section,.forge-cleanup-accordion>.forge-training-review,.forge-cleanup-accordion>.forge-recovery-card{margin:0!important;border:0!important;border-radius:0!important}
+#tab-more .forge-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#tab-more .forge-more-grid>.forge-more-backup{grid-column:1/-1}
+#tab-program .phase-badge{white-space:nowrap}
