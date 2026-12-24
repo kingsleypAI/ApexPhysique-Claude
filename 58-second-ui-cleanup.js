@@ -67,8 +67,8 @@
   nutritionRoots.forEach(function(nutrition){nutrition.querySelectorAll('*').forEach(function(node){
    if(node.children.length)return;
    var value=(node.textContent||'').trim();
-   if(/^Targets:\\s*1,?700[–-]1,?900 kcal\\s*·\\s*180g\\+? protein/i.test(value))node.textContent='Complete setup for targets';
-   if(/^(1,?700[–-]1,?900|180g\\+?)$/.test(value))node.textContent='Complete setup for targets';
+   if(/^Targets:\s*1,?700[–-]1,?900 kcal\s*·\s*180g\+? protein/i.test(value))node.textContent='Complete setup for targets';
+   if(/^(1,?700[–-]1,?900|180g\+?)$/.test(value))node.textContent='Complete setup for targets';
   });});
  }
  function cleanShopping(){
