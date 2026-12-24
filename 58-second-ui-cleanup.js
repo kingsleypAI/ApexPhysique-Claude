@@ -26,11 +26,12 @@
   var training=byId('forgeTrainingReview'),recovery=byId('forgeRecoveryIntelligence');
   wrapAccordion(training,'forgeTrainingReviewAccordion','FORGE INTELLIGENCE / TRAINING','Your training this week');
   wrapAccordion(recovery,'forgeRecoveryIntelligenceAccordion','FORGE INTELLIGENCE / RECOVERY','How are you recovering?');
-  var fuel=byId('forgeHomeFuelGroup');
-  var t=byId('forgeTrainingReviewAccordion'),r=byId('forgeRecoveryIntelligenceAccordion');
-  if(fuel){
-   if(t)fuel.insertAdjacentElement('beforebegin',t);
-   if(r)fuel.insertAdjacentElement('beforebegin',r);
+  var fuel=byId('forgeHomeFuelGroup'),t=byId('forgeTrainingReviewAccordion'),r=byId('forgeRecoveryIntelligenceAccordion');
+  if(fuel&&(t||r)){
+   var group=byId('forgeIntelligenceCompactGroup');
+   if(!group){group=document.createElement('section');group.id='forgeIntelligenceCompactGroup';group.className='forge-intelligence-compact-group';fuel.parentNode.insertBefore(group,fuel);}
+   if(r&&r.parentNode!==group)group.appendChild(r);
+   if(t&&t.parentNode!==group)group.appendChild(t);
   }
  }
  function cleanWorkout(){
