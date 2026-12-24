@@ -87,7 +87,7 @@
     if(fill)fill.style.width=pct+'%';
     if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(spend)+' checked';
     document.getElementById('forgeShopSpendValue').textContent=money(spend);
-    var limit=mode==='weekly'?34.62:MONTHLY_BUDGET,remaining=limit-spend;
+    var limit=mode==='weekly'?25.67:MONTHLY_BUDGET,remaining=limit-spend;
     var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(Math.max(0,remaining));
     budget.style.color=remaining<0?'#ff8585':'var(--accent-text)';
   }
