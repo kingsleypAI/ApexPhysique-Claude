@@ -9,8 +9,10 @@
   var home=document.getElementById('tab-schedule'),hero=document.getElementById('homeMiniCal'),more=document.getElementById('forgeMoreSettings');
   if(!home||!hero||!more||home.dataset.forgeFirstRunLayout==='1')return;
   home.dataset.forgeFirstRunLayout='1';
-  var quick=document.getElementById('forgeHomeQuickActions'),moreGrid=more.parentElement&&more.parentElement.querySelector('.forge-more-grid');
-  if(quick&&moreGrid){quick.classList.add('forge-more-quick-links');moreGrid.appendChild(quick);}
+  // The bottom navigation and Home workout CTA already cover these destinations.
+  // Keep More to one entry per destination instead of duplicating quick-action tiles.
+  var quick=document.getElementById('forgeHomeQuickActions');
+  if(quick)quick.remove();
   var actionRow=document.getElementById('todayLogBtn')?.parentElement;
   if(actionRow){
    var log=document.getElementById('todayLogBtn'),workout=Array.from(actionRow.querySelectorAll('button')).find(function(b){return b!==log;});
@@ -89,6 +91,23 @@
    drawer.id='forgeStrengthPlanDrawer';
    drawer.appendChild(el('summary','','<span>8-WEEK STRENGTH FOCUS</span><small>Progression, main lifts and Zone 2 guidance</small>'));
    plan.parentNode.insertBefore(drawer,plan);drawer.appendChild(plan);drawer.open=false;
+  }
+  // Keep the current phase visible as one compact chip; retain all phase cards
+  // inside a collapsed disclosure so their guidance remains available.
+  var phases=Array.from(program.querySelectorAll('.phase'));
+  if(phases.length&&!document.getElementById('forgeProgrammePhases')){
+   var current=phases.find(function(phase){var badge=phase.querySelector('.phase-badge');return badge&&/current|active|now/i.test(badge.textContent);})||phases.find(function(phase){return phase.classList.contains('open');});
+   var phaseName=current&&current.querySelector('.phase-name');
+   var week=(document.getElementById('todayWeekBig')||{}).textContent||'';
+   var chip=el('div','forge-current-phase-chip','<span>NOW TRAINING</span><strong></strong>');
+   chip.querySelector('strong').textContent=(week.trim()?week.trim()+' · ':'')+(phaseName?phaseName.textContent.trim():'Current phase');
+   var guide=el('details','forge-programme-phases');
+   guide.id='forgeProgrammePhases';
+   guide.appendChild(el('summary','','<span>Programme phases</span><small>Open for phase guidance</small>'));
+   phases[0].parentNode.insertBefore(chip,phases[0]);
+   chip.insertAdjacentElement('afterend',guide);
+   phases.forEach(function(phase){phase.classList.remove('open');phase.setAttribute('aria-expanded','false');guide.appendChild(phase);});
+   guide.open=false;
   }
   var notes=NOTE_DAYS.map(function(day){var ta=document.getElementById('note-'+day);return ta&&ta.closest('div[style*="margin-top:16px"]');}).filter(Boolean);
   if(document.getElementById('forgeActiveSessionNotes'))return;
