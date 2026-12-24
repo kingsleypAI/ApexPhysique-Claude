@@ -1,20 +1,30 @@
 /* FORGE weekly shopping and spend tracker. Keeps legacy monthly checks separate. */
 (function(){
   'use strict';
-  var MONTHLY_BUDGET=150;
+  var MONTHLY_BUDGET=110;
   var ITEMS={
-    'si-budget-chicken':['1.25kg','~£5.30',22.90],
-    'si-budget-beef':['500g','£5.19',22.47],
-    'si-budget-potatoes':['2kg','~£1.60',6.93],
-    'si-budget-veg':['1.4kg','~£1.39',5.94],
-    'si-budget-tomatoes':['2 × 400g','~£0.86',3.44],
-    'si-budget-onions':['500g onions + 500g carrots','~£0.78',3.40],
-    'si-budget-rice':['250g','~£0.13',0.52],
-    'si-budget-eggs':['6 eggs','£0.99',4.29],
-    'si-budget-oats':['250g','~£0.21',0.85],
-    'si-budget-milk':['1L','~£0.77',3.33],
-    'si-budget-fruit':['5 bananas','~£0.78',3.38],
-    'si-budget-flavour':['Monthly share','~£4.33',4.33],
+    'si-budget-chicken':['500g / week','~£1.98 / week',8.48],
+    'si-budget-legs':['1.25kg / week','~£2.39 / week',10.25],
+    'si-budget-eggs':['7 eggs / week','~£1.33 / week',5.7],
+    'si-budget-greek':['1kg / week','~£1.77 / week',7.6],
+    'si-budget-fatfree':['500g / week','~£0.51 / week',2.2],
+    'si-budget-milk':['1L / week','~£1.03 / week',4.4],
+    'si-budget-rice':['1.25kg / week','~£0.61 / week',2.6],
+    'si-budget-oats':['500g / week','~£0.40 / week',1.7],
+    'si-budget-potatoes':['2kg / week','~£1.23 / week',5.28],
+    'si-budget-pasta':['500g / week','~£0.56 / week',2.38],
+    'si-budget-wraps':['1 pack / week','~£1.02 / week',4.36],
+    'si-budget-veg':['1kg / week','~£0.92 / week',3.96],
+    'si-budget-peas':['450g / week','~£0.51 / week',2.18],
+    'si-budget-onions':['750g / week','~£0.66 / week',2.85],
+    'si-budget-peppers':['300g / week','~£0.74 / week',3.18],
+    'si-budget-carrots':['500g / week','~£0.40 / week',1.7],
+    'si-budget-bananas':['1kg / week','~£1.12 / week',4.8],
+    'si-budget-apples':['500g / week','~£0.58 / week',2.5],
+    'si-budget-passata':['1 carton / week','~£0.61 / week',2.6],
+    'si-budget-oil':['Shared / month','~£0.34 / week',1.45],
+    'si-budget-garlic':['Shared / month','~£0.14 / week',0.59],
+    'si-budget-lentils':['500g / week','~£0.83 / week',3.56],
     'si-budget-pantry':['One-off setup','£20.00',20,true]
   };
   var mode='weekly',weeklyKey='';
@@ -35,7 +45,7 @@
     host.parentNode.insertBefore(wrap,host);
     wrap.addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)setMode(b.dataset.view);});
     var note=document.createElement('div');note.id='forgeShopNote';note.style.cssText='font-size:10px;color:var(--grey);line-height:1.5;margin:0 0 10px;';
-    note.textContent='Dinner-first plan: 5 chicken dinners and 2 beef dinners each week. The £20 new-home spice cupboard is a one-off setup cost, not a recurring weekly shop.';
+    note.textContent='January plan: seven chicken-led dinners. The £20 seasoning starter is a one-off move-in cost; existing cream of rice and protein powder are excluded.';
     wrap.parentNode.insertBefore(note,host);
     var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;';
     spend.innerHTML='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopSpendLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Checked this week</div><div id="forgeShopSpendValue" style="font-size:19px;font-weight:800;color:var(--white)">£0.00</div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopBudgetLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Weekly allowance</div><div id="forgeShopBudgetValue" style="font-size:19px;font-weight:800;color:var(--accent-text)">£35.00</div></div>';
@@ -52,8 +62,8 @@
     document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'var(--card)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
     document.getElementById('forgeShopSpendLabel').textContent='Checked';
     document.getElementById('forgeShopBudgetLabel').textContent='Remaining allowance';
-    document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?34.62:MONTHLY_BUDGET);
-    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide to dinner portions. Frozen and cupboard items are stock-ups, not automatic weekly repurchases. Chilled beef and fresh produce are bought weekly; check dates and freeze beef portions before use-by if needed.':'Full 30-day estimate for seven dinners per week, optional breakfast basics and the one-off £20 pantry setup. Protein powder and your existing 2kg cream of rice are excluded because you already have them.';
+    document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?25.67:MONTHLY_BUDGET);
+    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate: £84.32 food basket plus £20 one-off seasoning starter. Your Toffee Biscuit and Golden Syrup cream of rice and purchased protein powder are already owned and cost £0 in this basket.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
       if(!qty||!meta)return;
