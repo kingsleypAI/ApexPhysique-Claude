@@ -30,5 +30,5 @@ test('new programme script is loaded and precached; release version is bumped',(
  assert.match(html,/63-vtaper-programme\.js/);
  assert.match(sw,/forge-static-v96/);
  assert.match(sw,/\.\/63-vtaper-programme\.js/);
- assert.match(release,/APP_VERSION:'1\.2\.1'/);
+ assert.match(release,/APP_VERSION:'1\.2\.2'/);
 });
