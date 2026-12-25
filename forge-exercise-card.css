@@ -1,0 +1,58 @@
+/* Global exercise card v2 — compact one-handed gym-floor view. */
+#tab-program .whead{gap:7px!important;min-height:54px!important;padding:9px 10px!important}
+#tab-program .forge-ex-copy{gap:3px!important}
+#tab-program .forge-ex-name{font-size:13px!important;line-height:1.2!important}
+#tab-program .forge-ex-meta{font-size:9px!important}
+#tab-program .forge-ex-target{font-size:10px!important;font-weight:800!important;color:#e0e6ea!important}
+#tab-program .forge-ex-demo{min-width:40px!important;height:30px!important;min-height:30px!important;padding:0 7px!important;font-size:9px!important}
+#tab-program .ex-tick{margin-left:auto!important;flex:0 0 30px!important}
+#tab-program .wbody{padding:10px!important}
+#tab-program .wbody .wtip{margin:0!important}
+#tab-program .forge-form-cue,#tab-program .forge-progression-drawer{margin:0 0 9px;border:1px solid #303a42;border-radius:8px;background:#151c20;overflow:hidden}
+#tab-program .forge-form-cue>summary,#tab-program .forge-progression-drawer>summary{padding:9px 11px;min-height:36px;display:flex;align-items:center;cursor:pointer;list-style:none;color:#b8c3ca;font-size:10px;font-weight:800;letter-spacing:.06em}
+#tab-program .forge-form-cue>summary::-webkit-details-marker,#tab-program .forge-progression-drawer>summary::-webkit-details-marker{display:none}
+#tab-program .forge-form-cue>summary:after,#tab-program .forge-progression-drawer>summary:after{content:'＋';margin-left:auto;font-size:13px}
+#tab-program .forge-form-cue[open]>summary:after,#tab-program .forge-progression-drawer[open]>summary:after{content:'−'}
+#tab-program .forge-form-cue .wtip{padding:0 11px 10px!important;color:#c0c9cf!important;font-size:11px!important;line-height:1.5!important}
+#tab-program .forge-progression-drawer{margin-top:9px}
+#tab-program .forge-progression-drawer .forge-progression-panel{margin:0!important;border:0!important;border-top:1px solid #303a42!important;border-radius:0!important;padding:10px!important}
+#tab-program .forge-progression-drawer .forge-progression-top{display:none!important}
+#tab-program .ex-prog,#tab-program .forge-log-hint{display:none!important}
+#tab-program .ex-weight-log{margin-top:9px!important;padding:10px!important}
+#tab-program .ex-weight-label{margin:0 0 7px!important}
+#tab-program .ex-weight-pr{display:block!important;margin:0 0 9px!important;padding:7px 9px;border-radius:7px;background:#1a2328;color:#dce4e9!important;font-size:10px!important;font-weight:800!important;line-height:1.3}
+#tab-program .ex-weight-input-row{display:flex!important;flex-wrap:nowrap!important;gap:6px!important}
+#tab-program .ex-weight-input-row .wl-step{flex:0 0 40px!important;width:40px!important;height:46px!important;min-height:46px!important}
+#tab-program .ex-weight-input-row .ex-weight-input{flex:1 1 50px!important;width:1px!important;min-width:0!important;min-height:46px!important;font-size:18px!important}
+#tab-program .ex-weight-input-row .ex-weight-unit{font-size:10px!important}
+#tab-program .forge-reps-field-pills{display:block!important;width:100%!important;margin:9px 0 0!important}
+#tab-program .forge-rep-label{margin:0 0 6px;color:#9daab2;font-size:9px;font-weight:800;letter-spacing:.05em}
+#tab-program .forge-reps-field-pills .forge-reps-input{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+#tab-program .forge-rep-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#tab-program .forge-rep-pill{min-width:0;min-height:38px;padding:5px 2px;border:1px solid #45525b;border-radius:8px;background:#1b2429;color:#d8e0e5;font-size:12px;font-weight:800;touch-action:manipulation}
+#tab-program .forge-rep-pill[aria-pressed="true"]{background:#dce3e8;border-color:#dce3e8;color:#10171b}
+#tab-program .forge-primary-log{display:block!important;width:100%!important;min-height:44px!important;margin-top:9px!important;border:0!important;border-radius:9px!important;background:#dce3e8!important;color:#10171b!important;font-size:12px!important;font-weight:900!important;letter-spacing:.06em}
+#tab-program .forge-rep-required{margin-top:6px;color:#e5b36b;font-size:10px;font-weight:700}
+#tab-program .ex-weight-history{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;margin-top:8px!important;padding-bottom:2px;scrollbar-width:none}
+#tab-program .ex-weight-history::-webkit-scrollbar{display:none}
+#tab-program .ex-weight-chip{flex:0 0 auto!important;white-space:nowrap!important;font-size:9px!important}
+.forge-next-dock{position:fixed;z-index:39;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom,0px));display:none;align-items:center;gap:8px;padding:5px 12px;background:rgba(15,21,25,.97);border-top:1px solid #303a42}
+.forge-next-label{display:none}
+.forge-next-btn{width:100%;min-height:38px;border:1px solid #53616a;border-radius:8px;background:#202a30;color:#eef2f4;font-size:10px;font-weight:900;letter-spacing:.08em}
+.forge-timer-adjust{display:flex;gap:4px;margin-left:auto}
+.forge-timer-adjust button{min-width:38px;min-height:30px;padding:3px 5px;border:1px solid #45525b;border-radius:6px;background:#20282e;color:#dbe2e7;font-size:9px;font-weight:800}
+#stickyTimerBar .sticky-timer-main{gap:8px!important}
+#stickyTimerBar .sticky-timer-display{font-size:22px!important;min-width:58px!important}
+@media(max-width:390px){
+ #tab-program .whead{gap:5px!important;padding:8px!important}
+ #tab-program .forge-ex-name{font-size:12px!important}
+ #tab-program .forge-ex-demo{min-width:36px!important;padding:0 5px!important}
+ #tab-program .ex-tick{flex-basis:27px!important;width:27px!important;min-width:27px!important}
+ #tab-program .forge-rep-picker{gap:3px}
+ #tab-program .forge-rep-pill{min-height:36px;font-size:11px}
+ #stickyTimerBar .sticky-timer-main{gap:5px!important}
+ #stickyTimerBar .sticky-timer-display{font-size:20px!important;min-width:52px!important}
+ .forge-timer-adjust button{min-width:34px;font-size:8px}
+ .forge-next-dock{padding:4px 9px}
+}
+@media(prefers-reduced-motion:reduce){.forge-next-dock{transition:none!important}}
