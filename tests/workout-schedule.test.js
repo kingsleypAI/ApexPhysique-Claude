@@ -221,12 +221,16 @@ test('rest-day control hydrates from saved schedule and applies without a page r
   assert.equal(h.reloads, 0);
 });
 
-test('rest-day selector is placed directly below the Home week strip and refreshed on load', () => {
-  const dashboard = fs.readFileSync(path.join(__dirname, '..', '36-home-dashboard.js'), 'utf8');
-  const schedule = source;
-  assert.match(dashboard, /hero\.after\(scheduleSection\)/);
-  assert.match(dashboard, /refreshWeeklyRestDayControl\(\)/);
-  assert.match(schedule, /window\.refreshWeeklyRestDayControl\(\);/);
-  assert.match(schedule, /window\.renderHomeWeeklySplit\(\)/);
-  assert.match(schedule, /window\.buildHomeWeeklyStrip\(\)/);
+test('six-session schedule defaults to Thursday and exposes the movable rest-day picker directly in More', () => {
+  const layout = fs.readFileSync(path.join(__dirname, '..', '57-first-time-layout.js'), 'utf8');
+  const shell = fs.readFileSync(path.join(__dirname, '..', '38-forge-app-shell.js'), 'utf8');
+  assert.deepEqual(SESSION_IDS, ['pushA', 'pullA', 'legsA', 'pushB', 'pullB', 'legsB']);
+  assert.match(source, /\+3,12\)/);
+  assert.match(layout, /forgeMoreRestDay/);
+  assert.match(layout, /moreScreen\.querySelector\('\.forge-more-grid'\)/);
+  assert.match(layout, /six training sessions each week/);
+  assert.match(shell, /id='tab-more'/);
+  assert.match(source, /window\.refreshWeeklyRestDayControl\(\);/);
+  assert.match(source, /window\.renderHomeWeeklySplit\(\)/);
+  assert.match(source, /window\.buildHomeWeeklyStrip\(\)/);
 });
