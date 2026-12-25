@@ -21,7 +21,9 @@ test('release data has one current version and concise historical entries',()=>{
 test('automatic What's New uses the version key and silently seeds first-time installs',()=>{
  const source=read('62-release-notes.js');
  assert.match(source,/forge_last_seen_version/);
- assert.match(source,/if\(seen===null\)[\s\S]*localStorage\.setItem\(K,V\)[\s\S]*return/);\n assert.match(source,/hasLegacyData=true/);\n assert.match(source,/seen='1\\.1\\.0'/);
+ assert.match(source,/if\(seen===null\)[\s\S]*localStorage\.setItem\(K,V\)[\s\S]*return/);
+ assert.match(source,/hasLegacyData=true/);
+ assert.match(source,/seen='1\.1\.0'/);
  assert.match(source,/if\(seen!==V\)[\s\S]*open\('whats-new'\)/);
  assert.match(source,/data-release-dismiss/);
  assert.match(source,/e\.target===overlay/);
