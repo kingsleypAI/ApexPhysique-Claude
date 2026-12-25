@@ -49,8 +49,8 @@ test('Nutrition reset remains scoped to the active owner or friend profile and i
 test('Shopping uses concise checked and remaining allowance labels and wider mobile titles',()=>{
  assert.match(read('33-shopping-budget.js'),/textContent='Checked'/);
  assert.match(read('33-shopping-budget.js'),/textContent='Remaining allowance'/);
- assert.match(read('33-shopping-budget.js'),/mode==='weekly'\?34\.62/);
- assert.match(read('33-shopping-budget.js'),/money\(Math\.max\(0,remaining\)\)/);
+ assert.ok(read('33-shopping-budget.js').includes('WEEKLY_BUDGET=MONTHLY_BUDGET*7/30'));
+ assert.match(read('33-shopping-budget.js'),/money\(remainingAllowance\(limit,spend\)\)/);
  assert.match(css,/grid-template-columns:24px minmax\(0,1fr\) auto/);
 });
 
