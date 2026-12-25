@@ -1,7 +1,7 @@
 /* FORGE weekly shopping and spend tracker. Keeps legacy monthly checks separate. */
 (function(){
   'use strict';
-  var MONTHLY_BUDGET=110,ONE_OFF_SETUP=20,WEEKS_PER_MONTH=4.345;
+  var MONTHLY_BUDGET=110,WEEKS_PER_MONTH=4.345;
   var ITEMS={
     'si-budget-chicken':['500g / week','~£1.98 / week',8.48],
     'si-budget-legs':['1.25kg / week','~£2.39 / week',10.25],
@@ -38,7 +38,8 @@
   function writeState(d){try{localStorage.setItem(mode==='weekly'?key():'apx_shop',JSON.stringify(d));}catch(e){}}
   function money(n){return n<0?'−£'+Math.abs(n).toFixed(2):'£'+n.toFixed(2);}
   function basketEstimate(){return Object.keys(ITEMS).reduce(function(sum,id){return sum+ITEMS[id][2];},0);}
-  function getBudgetState(){var budget=mode==='weekly'?(MONTHLY_BUDGET-ONE_OFF_SETUP)/WEEKS_PER_MONTH:MONTHLY_BUDGET,spent=checkedSpend();return {period:mode,budget:budget,spent:spent,remaining:budget-spent,estimate:basketEstimate()};}
+  function oneOffTotal(){return Object.keys(ITEMS).reduce(function(sum,id){return sum+(ITEMS[id][3]?ITEMS[id][2]:0);},0);}
+  function getBudgetState(){var budget=mode==='weekly'?(MONTHLY_BUDGET-oneOffTotal())/WEEKS_PER_MONTH:MONTHLY_BUDGET,spent=checkedSpend();return {period:mode,budget:budget,spent:spent,remaining:budget-spent,estimate:basketEstimate()};}
   function addControls(){
     var host=document.querySelector('#tab-shopping .shop-toggle');
     if(!host||document.getElementById('forgeShopView'))return;
