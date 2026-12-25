@@ -2,6 +2,8 @@
 'use strict';
 var KEY='forge_nutrition_profile_v1',FRIEND_KEY='forge_friend_nutrition_profile_v1',joinParam=new URLSearchParams(location.search).get('forge')==='join',invite=joinParam,storageKey=invite?FRIEND_KEY:KEY,profile=null;
 var ACTIVITY={sedentary:1.2,light:1.375,moderate:1.55,high:1.725};
+// Default adult targets live here; trackers read this shared config when no adult profile is saved.
+var DEFAULT_TARGETS={calories:1800,calorieMin:1700,calorieMax:1900,protein:150,carbs:135,fat:60};
 function read(){try{var saved=JSON.parse(localStorage.getItem(storageKey)||'null');return saved&&+saved.age>=16&&+saved.age<=100?saved:null;}catch(e){return null;}}
 function save(p){try{localStorage.setItem(storageKey,JSON.stringify(p));profile=p;return true;}catch(e){return false;}}
 function calculate(p){
@@ -46,7 +48,7 @@ function refreshApp(){if(window.renderCalories)window.renderCalories();if(window
 function init(){profile=read();ensure();if(invite){inviteMode();if(typeof window.navTo==='function')window.navTo('nutrition','Nutrition');}if(profile){renderOutput();var savedForm=document.getElementById('forgeProfileForm');if(savedForm)savedForm.hidden=true;}refreshApp();}
 window.addEventListener('storage',function(e){if(e.key===storageKey){profile=read();if(profile&&document.getElementById('forgeProfileForm'))renderOutput();refreshApp();}});
 window.forgeClearNutritionProfile=function(){try{localStorage.removeItem(storageKey);profile=null;var form=document.getElementById('forgeProfileForm'),output=document.getElementById('forgeProfileOutput');if(form){form.reset();form.hidden=false;if(form.elements.age)form.elements.age.dispatchEvent(new Event('input'));}if(output)output.innerHTML='';refreshApp();return true;}catch(e){return false;}};
-window.forgeGetNutritionTargets=()=>profile?calculate(profile):null;
+window.forgeGetNutritionTargets=()=>profile?calculate(profile):Object.assign({},DEFAULT_TARGETS);
 window.forgeGetNutritionProfile=()=>profile?JSON.parse(JSON.stringify(profile)):null;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
