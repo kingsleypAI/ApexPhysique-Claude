@@ -18,7 +18,7 @@
  function dateLabel(date){try{var d=typeof forgeParseLocalDate==='function'?forgeParseLocalDate(date):new Date(date+'T12:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}catch(e){return date;}}
  function exerciseData(card){
   var nameEl=card.querySelector('.wname'),meta=card.querySelector('.wmeta'),cue=card.querySelector('.wtip');
-  var name=nameEl?nameEl.textContent.trim():'',raw=meta?meta.textContent.trim():'',m=raw.match(/^(\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i);
+  var name=nameEl?nameEl.textContent.trim():'',raw=meta?meta.textContent.trim():'',m=raw.match(/^(\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i),timed=/(?:m|sec|s)\b/i.test(raw);
   var demo='https://www.youtube.com/results?search_query='+encodeURIComponent(name+' exercise tutorial');
   return {name:name,sets:m?Number(m[1]):0,repRange:m&&!timed?m[2]+'–'+m[3]:null,restSeconds:REST[name]||90,cue:cue?cue.textContent.trim():'',demoUrl:demo};
  }
