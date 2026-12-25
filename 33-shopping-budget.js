@@ -1,7 +1,7 @@
 /* FORGE weekly shopping and spend tracker. Keeps legacy monthly checks separate. */
 (function(){
   'use strict';
-  var MONTHLY_BUDGET=110;
+  var MONTHLY_BUDGET=110,ONE_OFF_SETUP=20,WEEKS_PER_MONTH=4.345;
   var ITEMS={
     'si-budget-chicken':['500g / week','~£1.98 / week',8.48],
     'si-budget-legs':['1.25kg / week','~£2.39 / week',10.25],
@@ -36,7 +36,9 @@
   function key(){return 'forge_shop_week_'+weeklyKey;}
   function currentState(){return safeRead(mode==='weekly'?key():'apx_shop');}
   function writeState(d){try{localStorage.setItem(mode==='weekly'?key():'apx_shop',JSON.stringify(d));}catch(e){}}
-  function money(n){return '£'+n.toFixed(2);}
+  function money(n){return n<0?'−£'+Math.abs(n).toFixed(2):'£'+n.toFixed(2);}
+  function basketEstimate(){return Object.keys(ITEMS).reduce(function(sum,id){return sum+ITEMS[id][2];},0);}
+  function getBudgetState(){var budget=mode==='weekly'?(MONTHLY_BUDGET-ONE_OFF_SETUP)/WEEKS_PER_MONTH:MONTHLY_BUDGET,spent=checkedSpend();return {period:mode,budget:budget,spent:spent,remaining:budget-spent,estimate:basketEstimate()};}
   function addControls(){
     var host=document.querySelector('#tab-shopping .shop-toggle');
     if(!host||document.getElementById('forgeShopView'))return;
@@ -62,7 +64,7 @@
     document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'var(--card)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
     document.getElementById('forgeShopSpendLabel').textContent='Checked';
     document.getElementById('forgeShopBudgetLabel').textContent='Remaining allowance';
-    document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?25.67:MONTHLY_BUDGET);
+
     document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate: £84.32 food basket plus £20 one-off seasoning starter. Your Toffee Biscuit and Golden Syrup cream of rice and purchased protein powder are already owned and cost £0 in this basket.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
@@ -77,19 +79,24 @@
     rows().forEach(function(row){var b=row.querySelector('.shop-chk');if(!b)return;var done=!!d[row.id];b.classList.toggle('done',done);row.classList.toggle('done-item',done);});
   }
   function checkedSpend(){
-    return rows().reduce(function(sum,row){var b=row.querySelector('.shop-chk'),m=ITEMS[row.id];return sum+(b&&b.classList.contains('done')&&m&&!(mode==='weekly'&&m[3])?m[2]*(mode==='weekly'?7/30:1):0);},0);
+    return rows().reduce(function(sum,row){var b=row.querySelector('.shop-chk'),m=ITEMS[row.id];return sum+(b&&b.classList.contains('done')&&m&&!(mode==='weekly'&&m[3])?m[2]*(mode==='weekly'?1/WEEKS_PER_MONTH:1):0);},0);
   }
   function render(){
     var liveWeek=mondayKey();if(liveWeek!==weeklyKey){weeklyKey=liveWeek;restoreVisible();}
     var all=rows().filter(function(row){return !!row.querySelector('.shop-chk');}),done=all.filter(function(row){return row.querySelector('.shop-chk').classList.contains('done');});
-    var pct=all.length?Math.round(done.length/all.length*100):0,spend=checkedSpend();
+    var pct=all.length?Math.round(done.length/all.length*100):0,state=getBudgetState();
     var fill=document.getElementById('shopProgressFill'),txt=document.getElementById('shopProgressText');
     if(fill)fill.style.width=pct+'%';
-    if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(spend)+' checked';
-    document.getElementById('forgeShopSpendValue').textContent=money(spend);
-    var limit=mode==='weekly'?25.67:MONTHLY_BUDGET,remaining=limit-spend;
-    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(Math.max(0,remaining));
-    budget.style.color=remaining<0?'#ff8585':'var(--accent-text)';
+    if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(state.spent)+' checked';
+    var spentEl=document.getElementById('forgeShopSpendValue'),remainingEl=document.getElementById('forgeShopBudgetValue');
+    if(spentEl)spentEl.textContent=money(state.spent);
+    if(remainingEl){remainingEl.textContent=money(state.remaining);remainingEl.style.color=state.remaining<0?'#ff8585':'var(--accent-text)';}
+    var period=document.getElementById('forgeShopBudgetPeriod'),total=document.getElementById('forgeShopTotalBudget'),spentTotal=document.getElementById('forgeShopSpentTotal'),remainingTotal=document.getElementById('forgeShopRemainingTotal'),estimate=document.getElementById('forgeShopEstimate');
+    if(period)period.textContent=mode==='weekly'?'7-day allowance':'30-day allowance';
+    if(total)total.textContent=money(state.budget);
+    if(spentTotal)spentTotal.textContent=money(state.spent);
+    if(remainingTotal){remainingTotal.textContent=money(state.remaining);remainingTotal.style.color=state.remaining<0?'#ff8585':'var(--accent-text)';}
+    if(estimate)estimate.textContent=money(state.estimate);
   }
   function toggle(btn,id){
     var row=document.getElementById(id);if(!row)return;
@@ -106,7 +113,7 @@
     weeklyKey=mondayKey();addControls();
     var apple=document.querySelector('#sh-food .shop-item:not([id])');
     if(apple){apple.id='si-budget-apples';var b=document.createElement('button');b.type='button';b.className='shop-chk';b.textContent='✓';b.onclick=function(){window.toggleShopItem(this,apple.id);};apple.insertBefore(b,apple.firstChild);}
-    window.toggleShopItem=toggle;window.updateShopProgress=render;window.setForgeShopMode=setMode;
+    window.toggleShopItem=toggle;window.updateShopProgress=render;window.setForgeShopMode=setMode;window.forgeGetShoppingBudgetState=getBudgetState;
     var original=window.switchShop;window.switchShop=function(t){if(typeof original==='function')original(t);render();};
     setMode('weekly');
     window.addEventListener('storage',function(e){if(e.key===key()){restoreVisible();render();}});
