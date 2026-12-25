@@ -155,7 +155,7 @@
 
     </div>
     <div style="background:rgba(220,223,226,0.06);border-top:1px solid var(--border);padding:10px 14px;">
-      <div style="font-size:10px;color:var(--mid);">Targets: 1,700–1,900 kcal · aim 150g protein · 145g practical minimum</div>
+      <div style="font-size:10px;color:var(--mid);">Targets: <span id="forgeLegacyCaloriesTarget">1,700–1,900 kcal</span> · <span id="forgeLegacyProteinTarget">150g</span> protein · <span id="forgeLegacyProteinFloor">145g</span> practical minimum</div>
     </div>
   </div>
 
@@ -388,7 +388,7 @@
     <div class="home-rule"><span class="home-rule-n">01</span><div><div class="home-rule-title">Consistency above all</div><div class="home-rule-sub">30 minutes done beats 90 minutes skipped every time. Use ⚡ 30-min mode in Workouts when time is short — same stimulus, supersets, half the time.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">02</span><div><div class="home-rule-title">Progressive overload</div><div class="home-rule-sub">Add weight or reps every single week. You have huge room to grow fast.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">03</span><div><div class="home-rule-title">Rest is productive</div><div class="home-rule-sub" id="homeRestRuleSub">Your selected rest day off. 8+ hours sleep. Muscle is built during recovery.</div></div></div>
-    <div class="home-rule"><span class="home-rule-n">04</span><div><div class="home-rule-title">Eat to cut &amp; build</div><div class="home-rule-sub">Aldi food plan: 1,700–1,900 kcal and aim for 150g protein daily; 145g is a practical minimum. Track actual portions and use pack labels.</div></div></div>
+    <div class="home-rule"><span class="home-rule-n">04</span><div><div class="home-rule-title">Eat to cut &amp; build</div><div class="home-rule-sub">Use the same live nutrition targets and logged food totals shown in Nutrition.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">05</span><div><div class="home-rule-title">Sleep is non-negotiable</div><div class="home-rule-sub">7+ hours. Cortisol from poor sleep directly causes belly and lower back fat storage and retention. The single most underrated factor in stubborn fat loss.</div></div></div>
     <div class="home-rule"><span class="home-rule-n">06</span><div><div class="home-rule-title">Belly &amp; love handles — the truth</div><div class="home-rule-sub">You cannot target fat loss to these areas. But the deficit + daily walks + calorie cycling is already the optimal protocol. The oblique twists in leg raises build the muscle underneath. Fat clears from these areas last — typically weeks 8–12.</div></div></div>
   </div>
@@ -1240,15 +1240,15 @@
   <div style="background:rgba(220,223,226,.07);border:1px solid rgba(220,223,226,.25);border-radius:10px;padding:14px;margin-bottom:14px;">
     <div style="font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--accent-text);margin-bottom:7px;">DAILY TARGETS</div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <div style="flex:1;min-width:110px;"><div style="font-size:23px;font-weight:800;color:var(--white);">1,700–1,900</div><div style="font-size:10px;color:var(--grey);">kcal / day</div></div>
-      <div style="flex:1;min-width:110px;"><div style="font-size:23px;font-weight:800;color:var(--white);">150g</div><div style="font-size:10px;color:var(--grey);">aim · 145g minimum</div></div>
-      <div style="flex:1;min-width:110px;"><div style="font-size:23px;font-weight:800;color:var(--white);">£104.32</div><div style="font-size:10px;color:var(--grey);">estimated monthly Aldi food shop incl. pantry setup</div></div>
+      <div style="flex:1;min-width:110px;"><div id="forgeNutritionCaloriesTarget" style="font-size:23px;font-weight:800;color:var(--white);">1,700–1,900 kcal</div><div style="font-size:10px;color:var(--grey);">kcal / day</div></div>
+      <div style="flex:1;min-width:110px;"><div id="forgeNutritionProteinTarget" style="font-size:23px;font-weight:800;color:var(--white);">150g</div><div style="font-size:10px;color:var(--grey);">protein / day</div></div>
+      <div style="flex:1;min-width:110px;"><div id="forgeNutritionCarbsTarget" style="font-size:23px;font-weight:800;color:var(--white);">135g</div><div style="font-size:10px;color:var(--grey);">carbs / day</div></div>
     </div>
     <div style="font-size:11px;color:var(--mid);line-height:1.6;margin-top:9px;">Breakfast and lunch are already covered at work, so this plan does not buy or prescribe full office meals. It focuses your food budget on seven proper dinners, a few breakfast basics and your existing protein powder.</div>
   </div>
   <div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:13px;margin-bottom:14px;">
     <div style="font-size:12px;font-weight:800;color:var(--white);margin-bottom:5px;">Your 10kg protein powder order</div>
-    <div style="font-size:11px;color:var(--mid);line-height:1.65;">Use the serving size and macros printed on your tub. At a 30g serving, 10kg gives about 333 servings (roughly 11 months at one serving a day). It is already ordered, so its cost is excluded from the £150 food budget. A second serving is optional if your office meals leave you short on protein; log the actual label values rather than relying on a generic estimate.</div>
+    <div style="font-size:11px;color:var(--mid);line-height:1.65;">Use the serving size and macros printed on your tub. At a 30g serving, 10kg gives about 333 servings (roughly 11 months at one serving a day). It is already ordered, so its cost is excluded from the £110 food budget. A second serving is optional if your office meals leave you short on protein; log the actual label values rather than relying on a generic estimate.</div>
   </div>
   <div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:13px;margin-bottom:14px;">
     <div style="font-size:12px;font-weight:800;color:var(--white);margin-bottom:5px;">Cream of rice already in the cupboard</div>
@@ -1414,8 +1414,8 @@
   <div class="sec-title">£110 FOOD SHOP</div>
   <div class="shop-time-info">January plan: <span>seven chicken-led dinners each week</span>. Full meals are budgeted on Monday, Friday, Saturday and Sunday; Tuesday to Thursday are dinner-only office days. Protein powder and cream of rice already owned are excluded.</div>
   <div style="background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:14px;margin:12px 0;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:.08em;">Estimated first-month Aldi shop</div><div style="font-size:25px;font-weight:800;color:var(--white);">£104.32</div></div><div style="text-align:right;"><div style="font-size:10px;color:var(--grey);">30-day remaining</div><div style="font-size:18px;font-weight:800;color:var(--accent-text);">£5.68</div></div></div>
-    <div style="font-size:11px;color:var(--mid);margin-top:8px;line-height:1.6;">£84.32 food basket + £20 one-off seasoning starter = £104.32. This leaves £5.68 under the £110 ceiling. Planning estimates; till prices vary.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;"><div><div id="forgeShopBudgetPeriod" style="font-size:9px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;">30-day allowance</div><div id="forgeShopTotalBudget" style="font-size:21px;font-weight:800;color:var(--white);">£110.00</div></div><div><div style="font-size:9px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;">Checked spend</div><div id="forgeShopSpentTotal" style="font-size:21px;font-weight:800;color:var(--white);">£0.00</div></div><div><div style="font-size:9px;color:var(--grey);text-transform:uppercase;letter-spacing:.06em;">Remaining allowance</div><div id="forgeShopRemainingTotal" style="font-size:21px;font-weight:800;color:var(--accent-text);">£110.00</div></div></div>
+    <div style="font-size:10px;color:var(--mid);margin-top:8px;line-height:1.5;">Estimated basket: <strong id="forgeShopEstimate" style="color:var(--white);">£104.32</strong> including the one-off seasoning starter; checked items update spend and remaining allowance above.</div>
   </div>
   <div class="shop-toggle"><button class="shop-tab active" id="sh-food-btn" onclick="switchShop('food')">🛒 Aldi shop</button><button class="shop-tab" id="sh-supps-btn" onclick="switchShop('supps')">📋 Storage & budget</button></div>
   <div style="margin:10px 0 14px;"><div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;"><div id="shopProgressFill" style="height:100%;width:0%;background:var(--accent);border-radius:3px;transition:width .2s;"></div></div><div id="shopProgressText" style="font-size:10px;color:var(--grey);margin-top:4px;">0 of 0 items checked</div></div>
@@ -1452,8 +1452,8 @@
     <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Freezer stock</div><div class="shop-item-detail">Frozen chicken and vegetables can be bought in larger packs and used across several weeks. Keep the freezer around −18°C and follow pack instructions.</div></div></div>
     <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Cream of rice already owned</div><div class="shop-item-detail">Your Toffee Biscuit and Golden Syrup tubs are already owned. Use 30g portions; check the exact flavour label. No extra shopping cost.</div></div></div>
     <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Protein powder already ordered</div><div class="shop-item-detail">10kg is already purchased and excluded from the £110 food budget. Use the label serving size and macros when logging it.</div></div></div>
-    <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Monthly food ceiling</div><div class="shop-item-detail">£110 maximum. Current estimate £84.32 food + £20 one-off seasoning starter = £104.32, leaving £5.68 for price changes. Prices are planning estimates and may vary by store.</div></div></div>
-    <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Daily nutrition targets</div><div class="shop-item-detail">Keep calories at 1,700–1,900 kcal. Aim for 150g protein daily; 145g is an acceptable practical minimum. The included full-day meals estimate around 120–145g, so use actual office food and logged portions to close the gap rather than assuming the dinner basket alone reaches the target.</div></div></div>
+    <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Monthly food ceiling</div><div class="shop-item-detail">£110 monthly ceiling. Live checked spend and remaining allowance are calculated above; estimated basket is shown separately.</div></div></div>
+    <div class="shop-item"><div class="shop-item-info"><div class="shop-item-name">Daily nutrition targets</div><div class="shop-item-detail">Nutrition targets and logged totals are shared with the Nutrition tab; log actual meals and portions.</div></div></div>
   </div>
 </div>
 
