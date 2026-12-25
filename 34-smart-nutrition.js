@@ -19,6 +19,10 @@
  function entries(){return cal()[day()]||[];}
  function activeTargets(){var p=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;return p?{min:p.calories-100,max:p.calories+100,protein:p.protein,proteinFloor:Math.round(p.protein*145/150),carbs:p.carbs,fat:p.fat,mid:p.calories}:TARGET;}
  function totals(list){return list.reduce(function(t,e){t.kcal+=Number(e.kcal)||0;t.protein+=Number(e.protein)||0;t.carbs+=Number(e.carbs!=null?e.carbs:e.carb)||0;t.fat+=Number(e.fats!=null?e.fats:e.fat)||0;return t;},{kcal:0,protein:0,carbs:0,fat:0});}
+ // Shared read-only selectors: Home, Nutrition and the calorie logger use the same targets and food-log totals.
+ window.forgeGetUnifiedNutritionTargets=function(){var t=activeTargets();return {min:t.min,max:t.max,calories:t.mid,mid:t.mid,protein:t.protein,proteinFloor:t.proteinFloor||t.protein,carbs:t.carbs,fat:t.fat};};
+ window.forgeGetNutritionTotals=totals;
+ window.forgeGetNutritionDayTotals=function(dateKey){return totals(cal()[dateKey||day()]||[]);};
  function ensureHomeSnapshot(){
   var anchor=document.getElementById('homeMiniCal');
   if(!anchor||document.getElementById('forgeHomeNutritionSnapshot'))return;
