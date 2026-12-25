@@ -114,7 +114,7 @@
   var field=card.querySelector('.forge-reps-field');
   if(field&&field.parentNode===row){row.insertAdjacentElement('afterend',field);}
   if(field)makeRepPills(card);
-  if(save){save.classList.add('forge-primary-log');if(save.parentNode===row)row.insertAdjacentElement('afterend',save);}
+  if(save){save.classList.add('forge-primary-log');if(field)field.insertAdjacentElement('afterend',save);else row.insertAdjacentElement('afterend',save);}
   var unit=card.querySelector('.ex-weight-unit');if(unit)unit.textContent='kg';
   renderStats(card);
  }
