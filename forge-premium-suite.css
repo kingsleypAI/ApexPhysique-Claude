@@ -360,3 +360,8 @@ body{font-family:'DM Sans',sans-serif!important}
 .forge-teen-session-top small{font-size:7px;font-weight:800;color:#94a4af;letter-spacing:.08em}
 .forge-teen-session-grid ul{margin:9px 0 0;padding-left:16px;color:#c0c9cf;font-size:10px;line-height:1.8}
 @media(max-width:380px){.forge-teen-foundations,.forge-teen-session-grid{grid-template-columns:1fr}.forge-teen-foundations article:first-child{grid-column:auto}.forge-teen-hero{padding:15px 13px}}
+
+
+/* Step 5 — keep the workout rest timer clear of the fixed bottom navigation. */
+@media(max-width:899px){.sticky-timer{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}#tab-program{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))!important}}
+@media(min-width:900px){.sticky-timer{bottom:calc(83px + env(safe-area-inset-bottom,0px))!important}#tab-program{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))!important}}
