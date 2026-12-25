@@ -95,3 +95,15 @@ test('export → clear FORGE storage → restore round-trip preserves every expo
   for (const [key, value] of Object.entries(exported.data)) assert.equal(h.values.get(key), value);
   assert.equal(h.values.get('unrelated_app_setting'), 'leave-this-alone');
 });
+
+test("What's New dismissal version is excluded from exports and protected during restore", async () => {
+  const h = createHarness({ forge_last_seen_version: '1.1.0', forge_weight_history: 'history', unrelated: 'keep' });
+  h.api.exportData();
+  const exported = JSON.parse(await h.exportedBlob().text());
+  assert.equal(Object.hasOwn(exported.data, 'forge_last_seen_version'), false);
+  assert.equal(exported.data.forge_weight_history, 'history');
+
+  h.api.forgeRestoreBackupData({ forge_last_seen_version: '0.1.0', forge_new_record: 'restored' });
+  assert.equal(h.values.get('forge_last_seen_version'), '1.1.0');
+  assert.equal(h.values.get('forge_new_record'), 'restored');
+});

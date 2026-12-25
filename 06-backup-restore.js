@@ -3,7 +3,7 @@ function forgeOwnedStorageKeys(){
   var keys=[];
   for(var i=0;i<localStorage.length;i++){
     var k=localStorage.key(i);
-    if(k && (/^(apx_|forge_)/.test(k))) keys.push(k);
+    if(k && k!=='forge_last_seen_version' && (/^(apx_|forge_)/.test(k))) keys.push(k);
   }
   return keys.sort();
 }
@@ -18,7 +18,7 @@ function exportData(){
 }
 function forgeGetBackupEntries(data){
   if(!data || typeof data!=='object' || Array.isArray(data)) throw new Error('This is not a valid FORGE backup.');
-  var entries=Object.entries(data).filter(function(entry){return /^(apx_|forge_)/.test(entry[0]);});
+  var entries=Object.entries(data).filter(function(entry){return entry[0]!=='forge_last_seen_version' && /^(apx_|forge_)/.test(entry[0]);});
   if(!entries.length) throw new Error('No FORGE data was found in this backup.');
   if(entries.some(function(entry){return typeof entry[1]!=='string';})) throw new Error('This backup contains invalid FORGE data. Nothing has been changed.');
   return entries;
