@@ -26,13 +26,15 @@
       var match=code.match(/^([A-Z])(\d+)$/);if(!match)return;
       (groups[match[1]]||(groups[match[1]]=[])).push({card:card,num:Number(match[2])});
     });
-    Object.keys(groups).forEach(function(letter){
+    var pairNumber=0;
+    Object.keys(groups).sort().forEach(function(letter){
       var list=groups[letter].sort(function(a,b){return a.num-b.num;});
       for(var i=0;i+1<list.length;i+=2){
-        var pairNumber=Object.keys(groups).sort().indexOf(letter)+1;
+        pairNumber++;
         [list[i],list[i+1]].forEach(function(item,index){
           var meta=item.card.querySelector('.forge-ex-meta');
           if(!meta)return;
+          var old=meta.querySelector('.forge-superset-badge');if(old)old.remove();
           var badge=document.createElement('span');
           badge.className='forge-superset-badge';
           badge.textContent='SS'+pairNumber+' · '+(index===0?'A':'B');
