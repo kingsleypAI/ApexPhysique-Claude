@@ -32,8 +32,8 @@
   var home=document.getElementById('tab-schedule');if(!home||document.getElementById('forgeTrainingReview'))return;
   var drawer=document.createElement('details');drawer.id='forgeTrainingReviewAccordion';drawer.className='forge-home-info-accordion';drawer.open=false;var summary=document.createElement('summary');summary.innerHTML='<span>TRAINING</span><small id="forgeTrainingReviewDrawerMeta">Weekly review</small>';drawer.appendChild(summary);var card=document.createElement('section');card.id='forgeTrainingReview';card.className='forge-training-review';
   card.innerHTML='<div class="forge-training-review-kicker">FORGE INTELLIGENCE / TRAINING</div><h3 class="forge-training-review-title">Your training this week</h3><div class="forge-training-review-summary"><strong id="forgeTrainingReviewSessions">0</strong><span>sessions logged this week</span></div><div id="forgeTrainingReviewList" class="forge-training-review-list"></div><p class="forge-training-review-note">Based on your saved lifts and best-set reps.</p>';
-  var anchor=document.getElementById('forgeIntelligence');
-  if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',card);else home.appendChild(card);
+  drawer.appendChild(card);var anchor=document.getElementById('forgeIntelligence');
+  if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',drawer);else home.appendChild(drawer);
  }
  function render(){
   ensure();var card=document.getElementById('forgeTrainingReview');if(!card)return;
