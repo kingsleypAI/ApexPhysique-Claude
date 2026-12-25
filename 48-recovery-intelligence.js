@@ -35,8 +35,8 @@
   var home=document.getElementById('tab-schedule');if(!home||document.getElementById('forgeRecoveryIntelligence'))return;
   var drawer=document.createElement('details');drawer.id='forgeRecoveryIntelligenceAccordion';drawer.className='forge-home-info-accordion';drawer.open=false;var summary=document.createElement('summary');summary.innerHTML='<span>RECOVERY</span><small>Sleep · energy · soreness</small>';drawer.appendChild(summary);var card=document.createElement('section');card.id='forgeRecoveryIntelligence';card.className='forge-recovery-card';
   card.innerHTML='<div class="forge-recovery-entry"><div class="forge-recovery-fields"><label>Sleep (h)<input id="forgeRecoverySleep" type="number" min="0" max="16" step="0.5" inputmode="decimal" placeholder="7.5"></label><label>Energy<select id="forgeRecoveryEnergy"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>Soreness<select id="forgeRecoverySoreness"><option value="">—</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label></div><button type="button" id="forgeRecoverySave">SAVE</button></div><div id="forgeRecoveryResult" class="forge-recovery-result" aria-live="polite"></div><div id="forgeRecoveryContext" class="forge-recovery-context"></div>';
-  var anchor=document.getElementById('forgeTrainingReview')||document.getElementById('forgeIntelligence')||home.querySelector('#homeMiniCal');
-  if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',card);else home.appendChild(card);
+  drawer.appendChild(card);var anchor=document.getElementById('forgeTrainingReviewAccordion')||document.getElementById('forgeIntelligence')||home.querySelector('#homeMiniCal');
+  if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',drawer);else home.appendChild(drawer);
   card.querySelector('#forgeRecoverySave').addEventListener('click',save);
  }
  function save(){
