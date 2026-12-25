@@ -42,17 +42,17 @@
   function addControls(){
     var host=document.querySelector('#tab-shopping .shop-toggle');
     if(!host||document.getElementById('forgeShopView'))return;
+    var legacyBudget=host.parentNode.querySelector('.shop-time-info + div');if(legacyBudget)legacyBudget.remove();
     var wrap=document.createElement('div');wrap.id='forgeShopView';wrap.style.cssText='display:flex;gap:8px;margin:12px 0 8px;';
     wrap.innerHTML='<button type="button" data-view="weekly" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--accent);background:var(--card);color:var(--white);font-weight:700">7-day shop</button><button type="button" data-view="monthly" style="flex:1;padding:10px;border-radius:9px;border:1px solid var(--border2);background:var(--surface);color:var(--mid);font-weight:700">30-day basket</button>';
     host.parentNode.insertBefore(wrap,host);
     wrap.addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)setMode(b.dataset.view);});
-    var note=document.createElement('div');note.id='forgeShopNote';note.style.cssText='font-size:10px;color:var(--grey);line-height:1.5;margin:0 0 10px;';
-    note.textContent='January plan: seven chicken-led dinners. The £20 seasoning starter is a one-off move-in cost; existing cream of rice and protein powder are excluded.';
+    var note=document.createElement('details');note.id='forgeShopNote';note.className='forge-shop-global-notes';
+    note.innerHTML='<summary>Shopping notes</summary><div id="forgeShopNoteCopy">January plan: seven chicken-led dinners. The £20 seasoning starter is a one-off move-in cost; existing cream of rice and protein powder are excluded.</div>';
     wrap.parentNode.insertBefore(note,host);
     var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;';
-    spend.innerHTML='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopSpendLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Checked this week</div><div id="forgeShopSpendValue" style="font-size:19px;font-weight:800;color:var(--white)">£0.00</div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopBudgetLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Weekly allowance</div><div id="forgeShopBudgetValue" style="font-size:19px;font-weight:800;color:var(--accent-text)">£35.00</div></div>';
-    var progress=document.getElementById('shopProgressFill');
-    if(progress&&progress.parentNode.parentNode)progress.parentNode.parentNode.parentNode.insertBefore(spend,progress.parentNode.parentNode);
+    spend.innerHTML='<div class="forge-shop-budget-heading"><span>REMAINING MONTHLY BUDGET</span><strong id="forgeShopBudgetValue">£5.68</strong></div><div class="forge-shop-budget-subline" id="forgeShopSpendValue">£104.32 planned of £110.00</div>';
+    host.parentNode.insertBefore(spend,host);
     var actions=document.createElement('div');actions.id='forgeShopActions';actions.style.cssText='display:flex;gap:8px;margin:8px 0 12px;';
     actions.innerHTML='<button type="button" id="forgeShopCheckAll" style="flex:1;padding:9px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--white);font-size:10px;font-weight:700">CHECK VISIBLE ITEMS</button><button type="button" id="forgeShopReset" style="padding:9px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--mid);font-size:10px;font-weight:700">RESET</button>';
     var list=document.getElementById('sh-food');if(list)list.parentNode.insertBefore(actions,list);
@@ -62,10 +62,7 @@
   function setMode(next){
     mode=next==='monthly'?'monthly':'weekly';
     document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'var(--card)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
-    document.getElementById('forgeShopSpendLabel').textContent='Checked';
-    document.getElementById('forgeShopBudgetLabel').textContent='Remaining allowance';
-    
-    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate: £84.32 food basket plus £20 one-off seasoning starter. Your Toffee Biscuit and Golden Syrup cream of rice and purchased protein powder are already owned and cost £0 in this basket.';
+    document.getElementById('forgeShopNoteCopy').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate: £84.32 food basket plus £20 one-off seasoning starter. Your Toffee Biscuit and Golden Syrup cream of rice and purchased protein powder are already owned and cost £0 in this basket.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
       if(!qty||!meta)return;
@@ -88,10 +85,11 @@
     var fill=document.getElementById('shopProgressFill'),txt=document.getElementById('shopProgressText');
     if(fill)fill.style.width=pct+'%';
     if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(spend)+' checked';
-    document.getElementById('forgeShopSpendValue').textContent=money(spend);
-    var limit=mode==='weekly'?WEEKLY_BUDGET:MONTHLY_BUDGET,remaining=limit-spend;
-    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(remainingAllowance(limit,spend));
-    budget.style.color=remaining<0?'#ff8585':'var(--accent-text)';
+    var summary=typeof window.forgeGetShopBudgetSummary==='function'?window.forgeGetShopBudgetSummary():{budget:MONTHLY_BUDGET,spent:PLANNED_MONTH_SPEND};
+    var plannedRemaining=remainingAllowance(summary.budget,summary.spent);
+    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(plannedRemaining);
+    document.getElementById('forgeShopSpendValue').textContent=money(summary.spent)+' planned of '+money(summary.budget);
+    budget.style.color=plannedRemaining<=5?'var(--accent-text)':'var(--white)';
   }
   function toggle(btn,id){
     var row=document.getElementById(id);if(!row)return;
