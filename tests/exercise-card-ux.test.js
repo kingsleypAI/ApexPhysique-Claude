@@ -1,0 +1,37 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const read=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
+test('global exercise-card cleanup is loaded and cached',()=>{
+ const html=read('index.html'),sw=read('sw.js'),css=read('forge-exercise-card.css');
+ assert.match(html,/64-exercise-card-ux\.js/);assert.match(html,/forge-exercise-card\.css/);
+ assert.match(sw,/forge-static-v96/);assert.match(sw,/\.\/64-exercise-card-ux\.js/);assert.match(sw,/\.\/forge-exercise-card\.css/);
+});
+test('global card cleanup removes duplicate demos and progressively discloses cues and progression',()=>{
+ const js=read('64-exercise-card-ux.js'),css=read('forge-exercise-card.css');
+ assert.match(js,/body\.querySelectorAll\('\[onclick\*="openYT\("\]'\)/);
+ assert.match(js,/forge-form-cue/);assert.match(js,/forge-progression-drawer/);
+ assert.match(css,/forge-form-cue/);assert.match(css,/forge-progression-drawer/);
+});
+test('rep picker is required before logging and presents target-range quick taps',()=>{
+ const js=read('64-exercise-card-ux.js'),css=read('forge-exercise-card.css');
+ assert.match(js,/Choose your best-set reps before logging/);assert.match(js,/input\.value=this\.dataset\.reps/);
+ assert.match(css,/grid-template-columns:repeat\(6,minmax\(0,1fr\)\)/);
+});
+test('exercise registry supplies name, sets, repRange, restSeconds, cue and demoUrl',()=>{
+ const js=read('64-exercise-card-ux.js');
+ for(const field of ['name:name','sets:m?Number(m[1]):0','repRange:m&&!timed?m[2]','restSeconds:REST[name]||90','cue:cue?cue.textContent.trim()','demoUrl:demo'])assert.ok(js.includes(field),field);
+ assert.match(js,/window\.FORGE_EXERCISE_DATA=data/);
+});
+test('timer follows selected exercise rest metadata and supports 15-second adjustments',()=>{
+ const js=read('64-exercise-card-ux.js'),css=read('forge-exercise-card.css');
+ assert.match(js,/setTimer\(data\.restSeconds\)/);assert.match(js,/\[-15,15\]/);
+ assert.match(js,/'Dumbbell Bench Press':150/);assert.match(js,/'Romanian Deadlift':180/);
+ assert.match(css,/forge-timer-adjust/);
+});
+test('history is limited to three sessions and includes reps when available',()=>{
+ const js=read('64-exercise-card-ux.js');
+ assert.match(js,/weights\.slice\(0,3\)/);assert.match(js,/r\?' × '\+r\.reps/);
+});
+test('next exercise dock sits above timer and advances through visible exercises',()=>{
+ const js=read('64-exercise-card-ux.js'),css=read('forge-exercise-card.css');
+ assert.match(js,/NEXT EXERCISE →/);assert.match(js,/next\.scrollIntoView/);assert.match(css,/forge-next-dock/);
+});
