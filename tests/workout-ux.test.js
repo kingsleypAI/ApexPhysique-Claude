@@ -9,8 +9,8 @@ test('exercise titles wrap instead of being clipped and demo links use exercise-
 
 test('workout visibility guard shows all A/B exercises in Full Programme and prevents empty Today sessions',()=>{
  const js=read('65-workout-visibility-guard.js'),html=read('index.html'),sw=read('sw.js');
- assert.match(html,/65-workout-visibility-guard\\.js/);
- assert.match(sw,/forge-static-v97/);assert.match(sw,/\\.\\/65-workout-visibility-guard\\.js/);
+ assert.match(html,/65-workout-visibility-guard\.js/);
+ assert.match(sw,/forge-static-v97/);assert.match(sw,/\.\/65-workout-visibility-guard\.js/);
  assert.match(js,/mode==='full'\)showAllCards\(\)/);
  assert.match(js,/if\(!cards\.some\(visible\)\)/);
  assert.match(js,/wrapped\.apply\(this,arguments\)/);
