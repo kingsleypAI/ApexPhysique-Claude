@@ -67,7 +67,7 @@
           var video=action.match(/openYT\(['"]([^'"]+)['"]\)/);
           demo.addEventListener('click',function(event){
             event.stopPropagation();
-            if(video&&typeof window.openYT==='function')window.openYT(video[1]);
+            if(video&&typeof window.openYT==='function')window.openYT(video[1],name.textContent.trim());
           });
           head.insertBefore(demo,head.querySelector('.ex-tick')||null);
           demoSource.remove();
