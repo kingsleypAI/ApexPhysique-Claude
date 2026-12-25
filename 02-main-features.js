@@ -854,8 +854,8 @@ function renderCalories(){
     }
   };
   setMacro('calProteinEaten', totalProtein, forgeTargets ? forgeTargets.protein : 150, 'calProteinBar');
-  setMacro('calCarbsEaten', totalCarbs, forgeTargets ? forgeTargets.carbs : 270, 'calCarbsBar');
-  setMacro('calFatsEaten', totalFats, forgeTargets ? forgeTargets.fat : 80, 'calFatsBar');
+  setMacro('calCarbsEaten', totalCarbs, forgeTargets ? forgeTargets.carbs : 135, 'calCarbsBar');
+  setMacro('calFatsEaten', totalFats, forgeTargets ? forgeTargets.fat : 60, 'calFatsBar');
 
   // Log body
   const logBody = document.getElementById('calLogBody');
