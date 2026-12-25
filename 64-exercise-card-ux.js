@@ -32,10 +32,10 @@
   var bar=document.getElementById('stickyTimerBar');if(bar)bar.setAttribute('data-rest-seconds',String(s));
  }
  function buildRegistry(){
-  var data={};
+  var data=[];
   document.querySelectorAll('#tab-program .wcard').forEach(function(card){
    var item=exerciseData(card);if(!item.name||/post-session cardio/i.test(item.name))return;
-   data[item.name]=item;card.dataset.restSeconds=String(item.restSeconds);
+   item.variant=card.dataset.variant||'both';data.push(item);card.dataset.restSeconds=String(item.restSeconds);
   });
   window.FORGE_EXERCISE_DATA=data;
  }
@@ -178,8 +178,7 @@
    wrapped.__forgeRepRequired=true;window.logExerciseWeight=wrapped;
   }
   var timer=document.getElementById('stickyTimerBar');if(timer)timer.setAttribute('aria-label','Rest timer for selected exercise');
-  window.FORGE_EXERCISE_DATA=window.FORGE_EXERCISE_DATA||{};
-  document.querySelectorAll('#tab-program .wcard').forEach(function(card){var item=exerciseData(card);if(item.name&&!/post-session cardio/i.test(item.name))window.FORGE_EXERCISE_DATA[item.name]=item;});
+  buildRegistry();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
