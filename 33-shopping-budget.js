@@ -1,7 +1,7 @@
 /* FORGE weekly shopping and spend tracker. Keeps legacy monthly checks separate. */
 (function(){
   'use strict';
-  var MONTHLY_BUDGET=110,WEEKLY_BUDGET=25.67,PLANNED_MONTH_SPEND=104.32;
+  var MONTHLY_BUDGET=110,WEEKLY_BUDGET=MONTHLY_BUDGET*7/30,PLANNED_MONTH_SPEND=0;
   function remainingAllowance(budget,spent){return Math.max(0,Math.round((Number(budget)-Number(spent||0))*100)/100);}
   var ITEMS={
     'si-budget-chicken':['500g / week','~£1.98 / week',8.48],
@@ -28,6 +28,7 @@
     'si-budget-lentils':['500g / week','~£0.83 / week',3.56],
     'si-budget-pantry':['One-off setup','£20.00',20,true]
   };
+  PLANNED_MONTH_SPEND=Object.keys(ITEMS).reduce(function(sum,id){return sum+(Number(ITEMS[id][2])||0);},0);
   var mode='weekly',weeklyKey='';
   function safeRead(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(e){return {};}}
   function mondayKey(){
