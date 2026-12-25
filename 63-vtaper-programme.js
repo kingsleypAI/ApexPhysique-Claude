@@ -114,6 +114,6 @@
   if(homeProtein)homeProtein.textContent='Aim 150g · 140–160g range';
   if(nutritionProtein)nutritionProtein.textContent='Aim 150g · 140–160g range';
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+ init();
  window.FORGE_VTAPER_PROGRAMME={version:'1.0',plans:PLANS};
 })();
