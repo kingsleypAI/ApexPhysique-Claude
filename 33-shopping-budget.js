@@ -48,7 +48,7 @@
     host.parentNode.insertBefore(wrap,host);
     wrap.addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)setMode(b.dataset.view);});
     var note=document.createElement('div');note.id='forgeShopNote';note.style.cssText='font-size:10px;color:var(--grey);line-height:1.5;margin:0 0 10px;';
-    note.textContent='January plan: seven chicken-led dinners. The £20 seasoning starter is a one-off move-in cost; existing cream of rice and protein powder are excluded.';
+    note.textContent='January plan: seven chicken-led dinners. '+money(oneOffTotal())+' is a one-off seasoning starter; existing cream of rice and protein powder are excluded.';
     wrap.parentNode.insertBefore(note,host);
     var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;';
     spend.innerHTML='<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopSpendLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Checked this week</div><div id="forgeShopSpendValue" style="font-size:19px;font-weight:800;color:var(--white)">£0.00</div></div><div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px"><div id="forgeShopBudgetLabel" style="font-size:9px;color:var(--grey);text-transform:uppercase">Weekly allowance</div><div id="forgeShopBudgetValue" style="font-size:19px;font-weight:800;color:var(--accent-text)">£35.00</div></div>';
@@ -66,7 +66,7 @@
     document.getElementById('forgeShopSpendLabel').textContent='Checked';
     document.getElementById('forgeShopBudgetLabel').textContent='Remaining allowance';
 
-    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate: £84.32 food basket plus £20 one-off seasoning starter. Your Toffee Biscuit and Golden Syrup cream of rice and purchased protein powder are already owned and cost £0 in this basket.';
+    document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate includes the food basket and one-off seasoning starter. Your cream of rice and purchased protein powder are already owned and excluded.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
       if(!qty||!meta)return;
