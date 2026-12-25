@@ -28,7 +28,7 @@ test('nutrition target is 140–160g protein while calories remain 1,700–1,900
 test('new programme script is loaded and precached; release version is bumped',()=>{
  const html=read('index.html'),sw=read('sw.js'),release=read('61-release-data.js');
  assert.match(html,/63-vtaper-programme\.js/);
- assert.match(sw,/forge-static-v95/);
+ assert.match(sw,/forge-static-v96/);
  assert.match(sw,/\.\/63-vtaper-programme\.js/);
  assert.match(release,/APP_VERSION:'1\.2\.1'/);
 });
