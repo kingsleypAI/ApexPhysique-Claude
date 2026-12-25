@@ -50,9 +50,9 @@
     var note=document.createElement('details');note.id='forgeShopNote';note.className='forge-shop-global-notes';
     note.innerHTML='<summary>Shopping notes</summary><div id="forgeShopNoteCopy">January plan: seven chicken-led dinners. The £20 seasoning starter is a one-off move-in cost; existing cream of rice and protein powder are excluded.</div>';
     wrap.parentNode.insertBefore(note,host);
-    var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;';
+    var spend=document.createElement('div');spend.id='forgeShopSpend';spend.style.cssText='display:block;background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:12px;margin:10px 0;';
     spend.innerHTML='<div class="forge-shop-budget-heading"><span>REMAINING MONTHLY BUDGET</span><strong id="forgeShopBudgetValue">£5.68</strong></div><div class="forge-shop-budget-subline" id="forgeShopSpendValue">£104.32 planned of £110.00</div>';
-    host.parentNode.insertBefore(spend,host);
+    host.parentNode.insertBefore(spend,wrap);
     var actions=document.createElement('div');actions.id='forgeShopActions';actions.style.cssText='display:flex;gap:8px;margin:8px 0 12px;';
     actions.innerHTML='<button type="button" id="forgeShopCheckAll" style="flex:1;padding:9px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--white);font-size:10px;font-weight:700">CHECK VISIBLE ITEMS</button><button type="button" id="forgeShopReset" style="padding:9px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);color:var(--mid);font-size:10px;font-weight:700">RESET</button>';
     var list=document.getElementById('sh-food');if(list)list.parentNode.insertBefore(actions,list);
