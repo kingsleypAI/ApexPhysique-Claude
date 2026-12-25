@@ -18,7 +18,7 @@ test('release data has one current version and concise historical entries',()=>{
  }
 });
 
-test('automatic What's New uses the version key and silently seeds first-time installs',()=>{
+test("automatic What's New uses the version key and silently seeds first-time installs",()=>{
  const source=read('62-release-notes.js');
  assert.match(source,/forge_last_seen_version/);
  assert.match(source,/if\(seen===null\)[\s\S]*localStorage\.setItem\(K,V\)[\s\S]*return/);
