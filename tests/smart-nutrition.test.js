@@ -19,7 +19,7 @@ test('January dinner shortcuts cover all seven chicken-led recipes with realisti
     { kcal: 580, protein: 45 }, { kcal: 640, protein: 48 },
     { kcal: 620, protein: 35 }
   ]);
-  assert.match(nutrition, /protein:150,proteinFloor:145/);
+  assert.match(nutrition, /protein:150,proteinFloor:140,proteinMax:160/);
   assert.match(nutrition, /0 \/ 1 dinner/);
 });
 
