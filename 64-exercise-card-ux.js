@@ -85,6 +85,7 @@
    });
    wrap.appendChild(b);
   }
+  if(wrap.children.length<6){var extra=document.createElement('button');extra.type='button';extra.className='forge-rep-pill';extra.textContent=String(max+2)+'+';extra.dataset.reps=String(max+2);extra.setAttribute('aria-pressed',String(Number(input.value)===max+2));extra.addEventListener('click',function(){input.value=this.dataset.reps;wrap.querySelectorAll('.forge-rep-pill').forEach(function(p){p.setAttribute('aria-pressed',String(p===extra));});});wrap.appendChild(extra);}
   if(input.value)wrap.querySelectorAll('.forge-rep-pill').forEach(function(p){p.setAttribute('aria-pressed',String(p.dataset.reps===input.value));});
   var label=document.createElement('div');label.className='forge-rep-label';label.textContent='BEST-SET REPS · TARGET '+min+'–'+max;
   field.innerHTML='';field.classList.add('forge-reps-field','forge-reps-field-pills');
@@ -146,7 +147,7 @@
   var label=document.createElement('span');label.className='forge-next-label';label.textContent='NEXT EXERCISE';
   var btn=document.createElement('button');btn.type='button';btn.className='forge-next-btn';btn.textContent='NEXT EXERCISE →';btn.addEventListener('click',nextCard);
   dock.appendChild(label);dock.appendChild(btn);document.body.appendChild(dock);
-  function update(){var tab=document.getElementById('tab-program');dock.style.display=tab&&tab.classList.contains('active')?'flex':'none';}
+  function update(){var tab=document.getElementById('tab-program'),display=tab&&tab.classList.contains('active')?'flex':'none';if(dock.style.display!==display)dock.style.display=display;}
   update();
   if(window.MutationObserver){var observer=new MutationObserver(update);observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['class','style']});}
  }
@@ -172,7 +173,7 @@
     var input=document.getElementById('forge-reps-'+key(name)),card=input&&input.closest('.wcard'),required=card&&card.querySelector('.forge-rep-required');
     if(input&&!/^\d+$/.test(input.value||'')){if(required){required.hidden=false;}input.focus();return;}
     if(required)required.hidden=true;
-    return original.apply(this,arguments);
+    var result=original.apply(this,arguments);if(card)renderStats(card);return result;
    };
    wrapped.__forgeRepRequired=true;window.logExerciseWeight=wrapped;
   }
