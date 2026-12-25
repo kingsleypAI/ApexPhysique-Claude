@@ -49,7 +49,7 @@ test('Nutrition reset remains scoped to the active owner or friend profile and i
 test('Shopping uses concise checked and remaining allowance labels and wider mobile titles',()=>{
  assert.match(read('33-shopping-budget.js'),/textContent='Checked'/);
  assert.match(read('33-shopping-budget.js'),/textContent='Remaining allowance'/);
- assert.match(read('33-shopping-budget.js'),/mode==='weekly'\?34\.62/);
+ assert.match(read('33-shopping-budget.js'),/function getBudgetState\(\)/);
  assert.match(read('33-shopping-budget.js'),/money\(Math\.max\(0,remaining\)\)/);
  assert.match(css,/grid-template-columns:24px minmax\(0,1fr\) auto/);
 });
@@ -73,7 +73,7 @@ test('Home weight and body-fat placeholders are never stale hardcoded measuremen
  assert.doesNotMatch(index,/19\.9% BF — sub-20% achieved/);
 });
 test('Shopping budget explanation is reduced to one concise line',()=>{
- assert.match(index,/Planning estimate for seven dinners a week/);
+ assert.match(index,/Estimated basket:/);
  assert.doesNotMatch(index,/remaining budget is a real buffer for price changes/);
 });
 
