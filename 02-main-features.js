@@ -715,8 +715,6 @@ function calcWorkoutTime(){
 
 // ── CALORIE TRACKER ────────────────────────────────────────────────────────────
 const CAL_KEY = 'apx_calories_v1';
-const CAL_TARGET = 1800;
-const CAL_TARGET_REST = 1800;
 
 function calEscapeHTML(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){if(c==='&')return '&amp;';if(c==='<')return '&lt;';if(c==='>')return '&gt;';if(c==='"')return '&quot;';return '&#39;';});}
 let calOffset = 0; // 0 = today, -1 = yesterday etc.
@@ -804,12 +802,13 @@ function renderCalories(){
   }
 
   // Totals
-  const totalKcal = entries.reduce((s,e) => s+e.kcal, 0);
-  const totalProtein = entries.reduce((s,e) => s+(e.protein||0), 0);
-  const totalCarbs = entries.reduce((s,e) => s+(e.carbs||0), 0);
-  const totalFats = entries.reduce((s,e) => s+(e.fats||0), 0);
-  const forgeTargets = typeof window.forgeGetNutritionTargets === 'function' ? window.forgeGetNutritionTargets() : null;
-  const target = forgeTargets ? forgeTargets.calories : CAL_TARGET;
+  const loggedTotals = typeof window.forgeGetNutritionTotals === 'function' ? window.forgeGetNutritionTotals(entries) : entries.reduce((t,e)=>{t.kcal+=Number(e.kcal)||0;t.protein+=Number(e.protein)||0;t.carbs+=Number(e.carbs!=null?e.carbs:e.carb)||0;t.fat+=Number(e.fats!=null?e.fats:e.fat)||0;return t;},{kcal:0,protein:0,carbs:0,fat:0});
+  const totalKcal = loggedTotals.kcal;
+  const totalProtein = loggedTotals.protein;
+  const totalCarbs = loggedTotals.carbs;
+  const totalFats = loggedTotals.fat;
+  const forgeTargets = typeof window.forgeGetUnifiedNutritionTargets === 'function' ? window.forgeGetUnifiedNutritionTargets() : (typeof window.forgeGetNutritionTargets === 'function' ? window.forgeGetNutritionTargets() : null);
+  const target = forgeTargets ? (forgeTargets.calories || forgeTargets.mid) : 1800;
   const pct = Math.min(Math.round(totalKcal/target*100), 100);
   const isOver = totalKcal > target;
   const remaining = target - totalKcal;
@@ -854,8 +853,8 @@ function renderCalories(){
     }
   };
   setMacro('calProteinEaten', totalProtein, forgeTargets ? forgeTargets.protein : 150, 'calProteinBar');
-  setMacro('calCarbsEaten', totalCarbs, forgeTargets ? forgeTargets.carbs : 270, 'calCarbsBar');
-  setMacro('calFatsEaten', totalFats, forgeTargets ? forgeTargets.fat : 80, 'calFatsBar');
+  setMacro('calCarbsEaten', totalCarbs, forgeTargets ? forgeTargets.carbs : 135, 'calCarbsBar');
+  setMacro('calFatsEaten', totalFats, forgeTargets ? forgeTargets.fat : 60, 'calFatsBar');
 
   // Log body
   const logBody = document.getElementById('calLogBody');
