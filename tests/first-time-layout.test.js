@@ -46,11 +46,12 @@ test('Nutrition reset remains scoped to the active owner or friend profile and i
  assert.match(read('41-personal-nutrition.js'),/id="forgeCopyInvite"/);
  assert.match(layout,/Could not clear the nutrition profile/);
 });
-test('Shopping uses concise checked and remaining allowance labels and wider mobile titles',()=>{
- assert.match(read('33-shopping-budget.js'),/textContent='Checked'/);
- assert.match(read('33-shopping-budget.js'),/textContent='Remaining allowance'/);
- assert.ok(read('33-shopping-budget.js').includes('WEEKLY_BUDGET=MONTHLY_BUDGET*7/30'));
- assert.match(read('33-shopping-budget.js'),/money\(remainingAllowance\(limit,spend\)\)/);
+test('Shopping uses one helper-driven remaining-budget card and wider mobile titles',()=>{
+ const shop=read('33-shopping-budget.js');
+ assert.match(shop,/forgeGetShopBudgetSummary/);
+ assert.match(shop,/remainingAllowance\(summary\.budget,summary\.spent\)/);
+ assert.match(shop,/forge-shop-budget-heading/);
+ assert.ok(shop.includes('WEEKLY_BUDGET=MONTHLY_BUDGET*7/30'));
  assert.match(css,/grid-template-columns:24px minmax\(0,1fr\) auto/);
 });
 

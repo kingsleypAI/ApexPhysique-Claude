@@ -46,3 +46,22 @@
  #forgeNutritionTracker #forgeNutMeals>div{gap:6px!important;padding:9px!important}
  #forgeNutritionTracker #forgeNutMeals button[data-meal]{min-width:68px!important;padding-inline:7px!important;font-size:9px!important}
 }
+
+/* Step 4 — compact meal and shopping notes. */
+#forgeNutritionTracker #forgeNutMeals .forge-meal-notes{margin-top:6px;font-size:10px;color:var(--grey)}
+.forge-meal-notes summary,.forge-shop-global-notes summary,.forge-nutrition-notes summary{display:inline-flex;align-items:center;gap:5px;min-height:30px;color:var(--accent-text);font-size:10px;font-weight:800;cursor:pointer;list-style:none}
+.forge-meal-notes summary::-webkit-details-marker,.forge-shop-global-notes summary::-webkit-details-marker,.forge-nutrition-notes summary::-webkit-details-marker{display:none}
+.forge-meal-notes summary:before,.forge-shop-global-notes summary:before,.forge-nutrition-notes summary:before{content:'+';font-size:13px}
+.forge-meal-notes[open] summary:before,.forge-shop-global-notes[open] summary:before,.forge-nutrition-notes[open] summary:before{content:'−'}
+.forge-meal-notes>div,.forge-shop-global-notes>div,.forge-nutrition-notes>div{margin-top:4px;color:var(--mid);font-size:10px;line-height:1.55}
+.forge-shop-budget-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.forge-shop-budget-heading span{font-size:9px;font-weight:800;letter-spacing:.09em;color:var(--grey)}
+.forge-shop-budget-heading strong{font-size:23px;line-height:1.1;color:var(--accent-text)}
+.forge-shop-budget-subline{font-size:10px;color:var(--mid);margin-top:7px}
+.forge-shop-global-notes{margin:0 0 10px;padding:0 2px}
+.forge-shop-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.forge-shop-tag{display:inline-flex;align-items:center;border:1px solid var(--border2);border-radius:999px;padding:3px 7px;font-size:9px;font-weight:700;color:var(--mid);background:var(--surface)}
+.forge-shop-notes{margin-top:3px}
+.forge-nutrition-notes{margin-top:5px}
+#forgePrivacyControls{margin-top:18px!important;padding-top:14px!important;border-top:1px solid var(--border)!important}
+@media(max-width:420px){.forge-shop-budget-heading strong{font-size:21px}.forge-shop-tags{gap:4px}}
