@@ -22,3 +22,46 @@
  #tab-program .ex-weight-save{min-width:48px!important;padding-inline:7px!important}
 }
 @media(prefers-reduced-motion:reduce){#tab-program .wcard,#tab-program .whead{transition:none!important}}
+
+
+/* Step 3 — fast gym-floor layout, with the charcoal FORGE palette. */
+.forge-workout-guide{margin:0 0 10px;border:1px solid #303940;border-radius:11px;background:#11171b;overflow:hidden}
+.forge-workout-guide>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px;padding:9px 12px;list-style:none;cursor:pointer;color:#e7ecef;font-size:10px;font-weight:900;letter-spacing:.12em}
+.forge-workout-guide>summary::-webkit-details-marker{display:none}
+.forge-workout-guide>summary:after{content:'＋';font-size:15px;color:#d5dce1}
+.forge-workout-guide[open]>summary:after{content:'−'}
+.forge-workout-guide>summary small{margin-left:auto;color:#89959d;font-size:9px;font-weight:500;letter-spacing:0}
+.forge-workout-guide[open]>summary{border-bottom:1px solid #303940}
+#tab-program .forge-strength-plan{margin:0 10px 10px!important;padding:10px!important}
+#tab-program .forge-strength-grid{gap:7px!important}
+#tab-program .forge-strength-grid>div{padding:8px!important}
+#tab-program .forge-strength-grid span{font-size:10px!important;line-height:1.35!important}
+#tab-program .whead{display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important;padding:10px 9px!important;min-height:58px!important}
+#tab-program .wbadge{flex:0 0 28px!important;min-width:28px!important;font-size:11px!important;white-space:nowrap}
+#tab-program .forge-ex-copy{display:flex!important;flex:1 1 0!important;min-width:0!important;flex-direction:column!important;gap:3px!important}
+#tab-program .forge-ex-name{display:block!important;min-width:0!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important;line-height:1.2!important}
+#tab-program .forge-ex-meta{display:flex!important;align-items:center!important;gap:6px!important;min-width:0!important;flex-wrap:wrap!important;font-size:9px!important;line-height:1.15!important;color:#9aa6ae!important}
+#tab-program .forge-ex-target{font-size:9px!important;white-space:nowrap!important;color:#aeb8bf!important}
+#tab-program .forge-superset-badge{display:inline-flex!important;align-items:center!important;padding:2px 5px!important;border:1px solid #46525a!important;border-radius:4px!important;color:#d6dde2!important;font-size:8px!important;font-weight:800!important;letter-spacing:.03em!important;white-space:nowrap!important}
+#tab-program .ex-tick{flex:0 0 30px!important;width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;margin:0!important;border-radius:8px!important;font-size:15px!important}
+#tab-program .forge-ex-demo{flex:0 0 auto!important;min-width:42px!important;min-height:30px!important;padding:0 7px!important;border:1px solid #59656e!important;border-radius:7px!important;background:#1a2227!important;color:#e2e8ec!important;font-size:8px!important;font-weight:900!important;letter-spacing:.05em!important;cursor:pointer}
+#tab-program .forge-ex-demo:active{background:#303a41!important}
+#tab-program .wcard{min-width:0!important;max-width:100%!important}
+#tab-program .wbody{min-width:0!important;max-width:100%!important;overflow:hidden!important}
+#tab-program .wbody>*{max-width:100%!important}
+#tab-program .wbody .ex-weight-input-row{max-width:100%!important}
+#tab-program .wbody .ex-weight-input{min-width:0!important}
+@media(max-width:390px){
+ #tab-program .section{min-width:0}
+ #tab-program .whead{gap:5px!important;padding:9px 7px!important}
+ #tab-program .wbadge{flex-basis:26px!important;min-width:26px!important;font-size:10px!important}
+ #tab-program .forge-ex-name{font-size:12px!important}
+ #tab-program .forge-ex-demo{min-width:38px!important;padding:0 5px!important;font-size:8px!important}
+ #tab-program .ex-tick{flex-basis:28px!important;width:28px!important;min-width:28px!important;height:28px!important;min-height:28px!important}
+}
+@media(max-width:360px){
+ #tab-program .forge-workout-guide>summary{padding:8px 10px}
+ #tab-program .forge-workout-guide>summary small{font-size:8px}
+ #tab-program .forge-ex-meta{gap:4px!important;font-size:8px!important}
+ #tab-program .forge-ex-target{font-size:8px!important}
+}
