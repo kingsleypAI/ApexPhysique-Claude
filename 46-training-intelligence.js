@@ -30,8 +30,8 @@
  function escapeHTML(value){return String(value==null?'':value).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
  function ensure(){
   var home=document.getElementById('tab-schedule');if(!home||document.getElementById('forgeTrainingReview'))return;
-  var card=document.createElement('section');card.id='forgeTrainingReview';card.className='forge-training-review';
-  card.innerHTML='<div class="forge-training-review-kicker">FORGE INTELLIGENCE / TRAINING</div><h3 class="forge-training-review-title">Your training this week</h3><div class="forge-training-review-summary"><strong id="forgeTrainingReviewSessions">0</strong><span>sessions logged this week</span></div><div id="forgeTrainingReviewList" class="forge-training-review-list"></div><p class="forge-training-review-note">Suggestions use your saved exercise weights and best-set reps. A single best set cannot confirm every working set, so FORGE will not tell you to increase a load automatically.</p>';
+  var drawer=document.createElement('details');drawer.id='forgeTrainingReviewAccordion';drawer.className='forge-home-info-accordion';drawer.open=false;var summary=document.createElement('summary');summary.innerHTML='<span>TRAINING</span><small id="forgeTrainingReviewDrawerMeta">Weekly review</small>';drawer.appendChild(summary);var card=document.createElement('section');card.id='forgeTrainingReview';card.className='forge-training-review';
+  card.innerHTML='<div class="forge-training-review-kicker">FORGE INTELLIGENCE / TRAINING</div><h3 class="forge-training-review-title">Your training this week</h3><div class="forge-training-review-summary"><strong id="forgeTrainingReviewSessions">0</strong><span>sessions logged this week</span></div><div id="forgeTrainingReviewList" class="forge-training-review-list"></div><p class="forge-training-review-note">Based on your saved lifts and best-set reps.</p>';
   var anchor=document.getElementById('forgeIntelligence');
   if(anchor&&anchor.parentNode)anchor.insertAdjacentElement('afterend',card);else home.appendChild(card);
  }
@@ -45,10 +45,10 @@
    exercises.push({name:name,logs:weights[key]||[],reps:reps[key]||[]});
   });
   var review=forgeBuildTrainingReview({done:read(DONE_KEY),manual:read(MANUAL_KEY),exercises:exercises,now:new Date()});
-  document.getElementById('forgeTrainingReviewSessions').textContent=String(review.sessions);
+  document.getElementById('forgeTrainingReviewSessions').textContent=String(review.sessions);var drawerMeta=document.getElementById('forgeTrainingReviewDrawerMeta');if(drawerMeta)drawerMeta.textContent=review.sessions+' sessions this week';
   var list=document.getElementById('forgeTrainingReviewList');
-  if(!review.tips.length){list.innerHTML='<div class="forge-training-review-empty">Log a weighted exercise and its best-set reps to unlock useful progression guidance. Cardio and bodyweight-only work are left out.</div>';return;}
-  list.innerHTML=review.tips.map(function(t){return '<div class="forge-training-review-item"><b>'+escapeHTML(t.name)+' · '+escapeHTML(t.weight)+'kg'+(t.reps===null?'':' × '+escapeHTML(t.reps)+' reps')+'</b><p>'+escapeHTML(t.message)+'</p></div>';}).join('');
+  if(!review.tips.length){list.innerHTML='<div class="forge-training-review-empty">Log a weighted lift and reps to see progression.</div>';return;}
+  list.innerHTML=review.tips.map(function(t){var tip=t.status==='hold-at-top'?'Hold load · build clean 8s':t.status==='build-reps'?'Keep load · aim for +1 clean rep':t.status==='build-range'?'Hold load · build into 6–8 reps':'Log best-set reps next time';return '<div class="forge-training-review-item"><b>'+escapeHTML(t.name)+' · '+escapeHTML(t.weight)+'kg'+(t.reps===null?'':' × '+escapeHTML(t.reps))+'</b><p>'+tip+'</p></div>';}).join('');
  }
  window.forgeBuildTrainingReview=forgeBuildTrainingReview;window.renderForgeTrainingReview=render;
  function init(){
