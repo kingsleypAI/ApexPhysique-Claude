@@ -25,7 +25,7 @@ test('bottom navigation and workout timer occupy separate mobile and desktop spa
   assert.match(css,/@media\(max-width:899px\)\{\.sticky-timer\{bottom:calc\(58px \+ env\(safe-area-inset-bottom,0px\)\)/);
   assert.match(css,/@media\(min-width:900px\)\{\.sticky-timer\{bottom:calc\(83px \+ env\(safe-area-inset-bottom,0px\)\)/);
   assert.match(css,/#tab-program\{padding-bottom:calc\(/);
-  assert.match(css,/overflow-x:hidden/);
+  assert.match(read('forge-mobile-first.css'),/overflow-x:hidden/);
 });
 
 test('Step 5 stylesheet is already loaded and cached for offline use',()=>{
