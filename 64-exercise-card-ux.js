@@ -171,7 +171,7 @@
   if(typeof original==='function'&&!original.__forgeRepRequired){
    var wrapped=function(name){
     var input=document.getElementById('forge-reps-'+key(name)),card=input&&input.closest('.wcard'),required=card&&card.querySelector('.forge-rep-required');
-    if(input&&!/^\d+$/.test(input.value||'')){if(required){required.hidden=false;}input.focus();return;}
+    if(input&&!/^\d+$/.test(input.value||'')){if(required){required.hidden=false;}var picker=card&&card.querySelector('.forge-rep-pill');if(picker)picker.focus();return;}
     if(required)required.hidden=true;
     var result=original.apply(this,arguments);if(card)renderStats(card);return result;
    };
