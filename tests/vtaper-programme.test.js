@@ -10,7 +10,7 @@ test('RDL is created with its own completion and working-weight history keys',()
  const js=read('63-vtaper-programme.js');
  assert.match(js,/goblet_squat\/g,'romanian_deadlift'/);
  assert.match(js,/tick-romanian_deadlift/);
- assert.match(js,/logExerciseWeight\('Romanian Deadlift'\)/);
+ assert.match(js,/replace\(\/Goblet Squat\/g,'Romanian Deadlift'\)/);
 });
 test('leg press uses three sets on Legs A and four on Legs B; cardio is recovery-aware',()=>{
  const js=read('63-vtaper-programme.js');
