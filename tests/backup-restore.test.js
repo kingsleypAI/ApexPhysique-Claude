@@ -19,9 +19,13 @@ function createHarness(initial = {}) {
     },
     removeItem(k) { values.delete(k); }
   };
-  const context = { localStorage, Blob, URL, document: {}, setTimeout, forgeLocalDateKey: () => '2026-11-24' };
+  let exportedBlob = null;
+  const anchor = { click() {}, remove() {}, set href(value) {}, set download(value) {} };
+  const document = { createElement() { return anchor; }, body: { appendChild() {} } };
+  const urlApi = { createObjectURL(blob) { exportedBlob = blob; return 'blob:forge-test'; }, revokeObjectURL() {} };
+  const context = { localStorage, Blob, URL: urlApi, document, setTimeout() {}, forgeLocalDateKey: () => '2026-11-24' };
   vm.runInNewContext(source, context, { filename: '06-backup-restore.js' });
-  return { api: context, values, failOn(key) { failOnKey = key; } };
+  return { api: context, values, exportedBlob: () => exportedBlob, failOn(key) { failOnKey = key; } };
 }
 
 test('restore replaces all FORGE keys but leaves unrelated browser storage untouched', () => {
@@ -60,4 +64,34 @@ test('empty or non-FORGE backups are rejected', () => {
 test('backup restore update advances the service-worker cache without pinning a version', () => {
   const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
   assert.match(sw, /const CACHE_NAME='forge-static-v\d+'/);
+});
+
+
+test('export → clear FORGE storage → restore round-trip preserves every exported key and value', async () => {
+  const original = {
+    apx_program_start: '2026-11-24T00:00:00.000Z',
+    forge_weight_history: JSON.stringify([{ date: '2026-11-24', weight: 89.9 }]),
+    forge_nutrition_profile_v1: JSON.stringify({ age: 28, calories: 1850 }),
+    forge_shopping_checked: JSON.stringify(['chicken', 'rice']),
+    unrelated_app_setting: 'leave-this-alone'
+  };
+  const h = createHarness(original);
+  h.api.exportData();
+  assert.ok(h.exportedBlob(), 'exportData should produce a downloadable JSON blob');
+  const exported = JSON.parse(await h.exportedBlob().text());
+  assert.equal(exported.app, 'FORGE');
+  assert.equal(exported.version, 2);
+  assert.deepEqual(exported.data, {
+    apx_program_start: original.apx_program_start,
+    forge_weight_history: original.forge_weight_history,
+    forge_nutrition_profile_v1: original.forge_nutrition_profile_v1,
+    forge_shopping_checked: original.forge_shopping_checked
+  });
+
+  Array.from(h.values.keys()).filter(key => /^(apx_|forge_)/.test(key)).forEach(key => h.values.delete(key));
+  assert.equal(Array.from(h.values.keys()).some(key => /^(apx_|forge_)/.test(key)), false);
+  const restoredCount = h.api.forgeRestoreBackupData(exported.data);
+  assert.equal(restoredCount, Object.keys(exported.data).length);
+  for (const [key, value] of Object.entries(exported.data)) assert.equal(h.values.get(key), value);
+  assert.equal(h.values.get('unrelated_app_setting'), 'leave-this-alone');
 });
