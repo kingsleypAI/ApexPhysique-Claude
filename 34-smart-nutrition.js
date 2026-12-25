@@ -75,7 +75,10 @@
  }
  function render(){
   var target=activeTargets();
-  var log=cal(),today=log[day()]||[],t=totals(today),state=read(KEY),done=state[day()]||{};
+  var log=cal(),today=log[day()]||[],t=window.forgeGetNutritionTotals?window.forgeGetNutritionTotals(today):totals(today),state=read(KEY),done=state[day()]||{};
+  var rangeText=target.min.toLocaleString()+'–'+target.max.toLocaleString()+' kcal';
+  var targetLabels={forgeLegacyCaloriesTarget:rangeText,forgeLegacyProteinTarget:target.protein+'g',forgeLegacyProteinFloor:(target.proteinFloor||target.protein)+'g',forgeNutritionCaloriesTarget:rangeText,forgeNutritionProteinTarget:target.protein+'g',forgeNutritionCarbsTarget:target.carbs+'g'};
+  Object.keys(targetLabels).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=targetLabels[id];});
   renderHomeSnapshot(t,done);
   var kcal=document.getElementById('forgeNutKcal'),prot=document.getElementById('forgeNutProtein');
   if(!kcal||!prot)return;
