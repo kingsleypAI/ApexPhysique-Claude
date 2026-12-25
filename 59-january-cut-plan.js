@@ -24,19 +24,17 @@ function updateShopCopy(){
  if(title)title.textContent='£110 FOOD SHOP';
  var info=document.querySelector('#tab-shopping .shop-time-info');
  if(info)info.innerHTML='January plan: <span>seven chicken-led dinners each week</span>. Full meals are budgeted on Monday, Friday, Saturday and Sunday; Tuesday to Thursday are dinner-only office days. Protein powder and cream of rice already owned are excluded.';
- var budget=document.querySelector('#tab-shopping > div[style*="background:var(--surface)"]');
- if(budget){var nums=budget.querySelectorAll('div[style*="font-size:25px"],div[style*="font-size:18px"]');if(nums[0])nums[0].textContent='£104.32';if(nums[1])nums[1].textContent='£5.68';var note=budget.querySelector('div[style*="font-size:11px"]');if(note)note.textContent='£84.32 food basket + £20 one-off seasoning starter = £104.32. This leaves £5.68 under the £110 ceiling. Planning estimates; till prices vary.';}
  if(window.setForgeShopMode)window.setForgeShopMode('weekly');
  var support=document.getElementById('sh-supps');
  if(support){
   support.querySelectorAll('.shop-item').forEach(function(row){
    var name=row.querySelector('.shop-item-name'),detail=row.querySelector('.shop-item-detail');if(!name||!detail)return;
-   if(/Monthly food ceiling/.test(name.textContent)){detail.textContent='£110 maximum. Estimated food basket £84.32 plus £20 one-off seasoning starter = £104.32, leaving £5.68 for price changes. These are planning estimates, not guaranteed till prices.';}
-   if(/Daily nutrition targets/.test(name.textContent)){detail.textContent='Keep calories at 1,700–1,900 kcal. Aim for 150g protein daily; 145g is an acceptable practical minimum. Full-day included meals estimate around 120–145g; office food is not included on Tuesday to Thursday, so log what you actually eat.';}
+   if(/Monthly food ceiling/.test(name.textContent)){detail.textContent='Monthly ceiling and remaining allowance are calculated in the Shopping summary above; the basket estimate is shown separately.';}
+   if(/Daily nutrition targets/.test(name.textContent)){detail.textContent='Targets are shared with the Nutrition tab; log your actual meals and portions.';}
    if(/Cream of rice already owned/.test(name.textContent)){detail.textContent='Your Toffee Biscuit and Golden Syrup tubs are already owned. Use 30g portions; check the exact flavour label. No extra shopping cost.';}
    if(/One Aldi supermarket basket/.test(name.textContent)){detail.textContent='Bulk-buy freezer and cupboard goods once. Check use-by dates on dairy and fresh produce; freeze chicken portions promptly and top up fruit or fresh vegetables from Aldi if needed.';}
    if(/Chicken portioning and dates/.test(name.textContent)){detail.textContent='Portion raw chicken into 150–180g servings and freeze promptly. Defrost in the fridge, use within the pack guidance and cook thoroughly. Label frozen portions with the date.';}
-   if(/Protein powder already ordered/.test(name.textContent)){detail.textContent='Already purchased and excluded from the £110 food budget. Use the tub serving size and label macros when logging; it is not required to make the dinner recipes work.';}
+   if(/Protein powder already ordered/.test(name.textContent)){detail.textContent='Already purchased and excluded from the food basket. Use the tub serving size and label macros when logging.';}
   });
  }
 }
