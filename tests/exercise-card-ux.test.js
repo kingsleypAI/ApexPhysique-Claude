@@ -18,7 +18,7 @@ test('rep picker is required before logging and presents target-range quick taps
 });
 test('exercise registry supplies name, sets, repRange, restSeconds, cue and demoUrl',()=>{
  const js=read('64-exercise-card-ux.js');
- for(const field of ['name:name','sets:m?Number(m[1]):0','repRange:m?m[2]','restSeconds:REST[name]||90','cue:cue?cue.textContent.trim()','demoUrl:demo'])assert.ok(js.includes(field),field);
+ for(const field of ['name:name','sets:m?Number(m[1]):0','repRange:m&&!timed?m[2]','restSeconds:REST[name]||90','cue:cue?cue.textContent.trim()','demoUrl:demo'])assert.ok(js.includes(field),field);
  assert.match(js,/window\.FORGE_EXERCISE_DATA=data/);
 });
 test('timer follows selected exercise rest metadata and supports 15-second adjustments',()=>{
