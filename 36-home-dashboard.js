@@ -6,7 +6,7 @@
     if(kcal){kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'Complete setup for targets';kcal.classList.toggle('is-unset',!t);}
     if(protein){protein.textContent=t?t.protein+'g':'Complete setup for targets';protein.classList.toggle('is-unset',!t);}
     var note=document.querySelector('.forge-home-nutrition-card .forge-home-note');
-    if(note)note.textContent=t?'Personal targets from your saved nutrition profile.':'No personal nutrition plan is set up yet. Open Nutrition to enter your details.';
+    if(note)note.textContent=t?'Saved personal targets':'Set up targets in Nutrition';
   };
   function getFriendInviteUrl(){return location.origin+location.pathname+'?forge=join';}
   function copyFriendInvite(url,status,button){
@@ -41,7 +41,7 @@
 
     var quick=document.createElement('nav');quick.id='forgeHomeQuickActions';quick.className='forge-home-quick-actions';quick.setAttribute('aria-label','Quick access');
     quick.innerHTML='<button type="button" class="forge-home-quick-action" data-forge-dest="workout"><span aria-hidden="true">🏋️</span><span>START WORKOUT</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="nutrition"><span aria-hidden="true">🥗</span><span>FOOD &amp; LOG</span><b>›</b></button><button type="button" class="forge-home-quick-action" data-forge-dest="recipes"><span aria-hidden="true">🍽️</span><span>RECIPES</span><b>›</b></button>';
-    quick.querySelectorAll('button').forEach(function(button){button.addEventListener('click',function(){var dest=button.getAttribute('data-forge-dest');if(dest==='workout'){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');}else if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');});});
+    quick.querySelectorAll('button').forEach(function(button){if(button.getAttribute('data-forge-dest')==='workout')button.classList.add('forge-home-primary-action');else button.classList.add('forge-home-secondary-action');button.addEventListener('click',function(){var dest=button.getAttribute('data-forge-dest');if(dest==='workout'){if(typeof window.goToTodayWorkout==='function')window.goToTodayWorkout();else if(typeof window.navTo==='function')window.navTo('program','Workouts');}else if(typeof window.navTo==='function')window.navTo(dest,dest==='nutrition'?'Nutrition':'Recipes');});});
     hero.before(quick);
 
     // The existing weekly selector remains available, but no longer competes with Start Workout.
@@ -63,9 +63,10 @@
     var moreBtn=document.getElementById('homeMoreBtn'),more=document.getElementById('homeMoreContent');
     if(moreBtn&&more){
       moreBtn.classList.add('forge-home-more-toggle');
-      moreBtn.querySelector('.more-arrow').textContent='More tools & stats +';
+      moreBtn.querySelector('.more-arrow').textContent='＋';
+      var moreLabel=moreBtn.querySelector('span:first-child');if(moreLabel)moreLabel.textContent='PRS · RULES · SUPPLEMENTS · TARGETS';
       moreBtn.setAttribute('aria-expanded','false');
-      moreBtn.onclick=function(){var open=more.style.display!=='none';more.style.display=open?'none':'block';moreBtn.setAttribute('aria-expanded',String(!open));moreBtn.querySelector('.more-arrow').textContent=open?'More tools & stats +':'Hide tools & stats −';};
+      moreBtn.onclick=function(){var open=more.style.display!=='none';more.style.display=open?'none':'block';moreBtn.setAttribute('aria-expanded',String(!open));moreBtn.querySelector('.more-arrow').textContent=open?'＋':'−';};
       // Move infrequently used dashboard panels into the optional area without deleting their IDs or data.
       var candidates=[
         document.getElementById('forgeLegacyHomeMealPlan'),
