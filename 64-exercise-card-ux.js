@@ -20,7 +20,7 @@
   var nameEl=card.querySelector('.wname'),meta=card.querySelector('.wmeta'),cue=card.querySelector('.wtip');
   var name=nameEl?nameEl.textContent.trim():'',raw=meta?meta.textContent.trim():'',m=raw.match(/^(\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i);
   var demo='https://www.youtube.com/results?search_query='+encodeURIComponent(name+' exercise tutorial');
-  return {name:name,sets:m?Number(m[1]):0,repRange:m?m[2]+'–'+m[3]:null,restSeconds:REST[name]||90,cue:cue?cue.textContent.trim():'',demoUrl:demo};
+  return {name:name,sets:m?Number(m[1]):0,repRange:m&&!timed?m[2]+'–'+m[3]:null,restSeconds:REST[name]||90,cue:cue?cue.textContent.trim():'',demoUrl:demo};
  }
  function setTimer(seconds){
   var s=Number(seconds)||90;
@@ -43,6 +43,7 @@
   var head=card.querySelector('.whead'),body=card.querySelector('.wbody'),name=head&&head.querySelector('.wname'),tick=head&&head.querySelector('.ex-tick');
   if(!head||!body||!name)return;
   head.querySelectorAll('.forge-ex-demo').forEach(function(b){b.remove();});
+  head.querySelectorAll('.forge-superset-badge').forEach(function(b){b.remove();});
   body.querySelectorAll('[onclick*="openYT("]').forEach(function(el){el.remove();});
   var demo=document.createElement('button');demo.type='button';demo.className='forge-ex-demo';demo.textContent='DEMO';
   demo.setAttribute('aria-label','Open exercise demonstration for '+name.textContent.trim());
