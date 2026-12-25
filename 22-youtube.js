@@ -1,9 +1,8 @@
-function openYT(vid_id){
-  var appUrl = 'vnd.youtube://shorts/' + vid_id;
-  var webUrl = 'https://www.youtube.com/shorts/' + vid_id;
-  var start = Date.now();
-  setTimeout(function(){
-    if(Date.now() - start < 1500) window.open(webUrl, '_blank');
-  }, 800);
-  try { window.location = appUrl; } catch(e) { window.open(webUrl,'_blank'); }
+function openYT(vid_id, exerciseName){
+  // Prefer an exercise-specific search so stale/private video IDs cannot leave dead demos.
+  var query=(exerciseName ? exerciseName+' exercise tutorial' : '');
+  var webUrl=query
+    ? 'https://www.youtube.com/results?search_query='+encodeURIComponent(query)
+    : 'https://www.youtube.com/watch?v='+encodeURIComponent(vid_id||'');
+  window.open(webUrl,'_blank','noopener');
 }
