@@ -1,7 +1,8 @@
 /* FORGE weekly shopping and spend tracker. Keeps legacy monthly checks separate. */
 (function(){
   'use strict';
-  var MONTHLY_BUDGET=110;
+  var MONTHLY_BUDGET=110,WEEKLY_BUDGET=25.67,PLANNED_MONTH_SPEND=104.32;
+  function remainingAllowance(budget,spent){return Math.max(0,Math.round((Number(budget)-Number(spent||0))*100)/100);}
   var ITEMS={
     'si-budget-chicken':['500g / week','~£1.98 / week',8.48],
     'si-budget-legs':['1.25kg / week','~£2.39 / week',10.25],
@@ -62,7 +63,7 @@
     document.querySelectorAll('#forgeShopView button').forEach(function(b){var on=b.dataset.view===mode;b.style.background=on?'var(--card)':'var(--surface)';b.style.borderColor=on?'var(--accent)':'var(--border2)';b.style.color=on?'var(--white)':'var(--mid)';});
     document.getElementById('forgeShopSpendLabel').textContent='Checked';
     document.getElementById('forgeShopBudgetLabel').textContent='Remaining allowance';
-    document.getElementById('forgeShopBudgetValue').textContent=money(mode==='weekly'?25.67:MONTHLY_BUDGET);
+    
     document.getElementById('forgeShopNote').textContent=mode==='weekly'?'Weekly quantities are a guide only; the monthly view shows the full bulk basket. Freeze chicken in meal portions, check use-by dates and buy fresh fruit/veg in the same supermarket as needed.':'Full January estimate: £84.32 food basket plus £20 one-off seasoning starter. Your Toffee Biscuit and Golden Syrup cream of rice and purchased protein powder are already owned and cost £0 in this basket.';
     rows().forEach(function(row){
       var id=row.id,meta=ITEMS[id],qty=row.querySelector('.shop-item-qty');
@@ -87,8 +88,8 @@
     if(fill)fill.style.width=pct+'%';
     if(txt)txt.textContent=done.length+' of '+all.length+' items checked · '+money(spend)+' checked';
     document.getElementById('forgeShopSpendValue').textContent=money(spend);
-    var limit=mode==='weekly'?25.67:MONTHLY_BUDGET,remaining=limit-spend;
-    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(Math.max(0,remaining));
+    var limit=mode==='weekly'?WEEKLY_BUDGET:MONTHLY_BUDGET,remaining=limit-spend;
+    var budget=document.getElementById('forgeShopBudgetValue');budget.textContent=money(remainingAllowance(limit,spend));
     budget.style.color=remaining<0?'#ff8585':'var(--accent-text)';
   }
   function toggle(btn,id){
@@ -107,6 +108,8 @@
     var apple=document.querySelector('#sh-food .shop-item:not([id])');
     if(apple){apple.id='si-budget-apples';var b=document.createElement('button');b.type='button';b.className='shop-chk';b.textContent='✓';b.onclick=function(){window.toggleShopItem(this,apple.id);};apple.insertBefore(b,apple.firstChild);}
     window.toggleShopItem=toggle;window.updateShopProgress=render;window.setForgeShopMode=setMode;
+    window.forgeRemainingAllowance=remainingAllowance;
+    window.forgeGetShopBudgetSummary=function(){return{budget:MONTHLY_BUDGET,spent:PLANNED_MONTH_SPEND,remaining:remainingAllowance(MONTHLY_BUDGET,PLANNED_MONTH_SPEND)};};
     var original=window.switchShop;window.switchShop=function(t){if(typeof original==='function')original(t);render();};
     setMode('weekly');
     window.addEventListener('storage',function(e){if(e.key===key()){restoreVisible();render();}});
