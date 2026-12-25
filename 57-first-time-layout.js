@@ -24,7 +24,7 @@
    actionRow.remove();
   }
   var rest=document.getElementById('forgeHomeRestDayControls');
-  if(rest){var oldCard=rest.closest('.forge-home-rest-day-card');if(oldCard)oldCard.remove();var heading=el('div','forge-more-setting-group','<b>Weekly rest day</b><p>Choose your regular recovery day. Your existing schedule and logged sessions are preserved.</p>');heading.appendChild(rest);more.appendChild(heading);}
+  if(rest){var oldCard=rest.closest('.forge-home-rest-day-card');if(oldCard)oldCard.remove();var moreScreen=document.getElementById('tab-more');var heading=el('section','forge-more-setting-group forge-more-rest-day','<div class="forge-more-kicker">TRAINING SCHEDULE</div><b>Weekly rest day</b><p>Choose one recovery day. FORGE keeps six training sessions each week and resets to Thursday by default.</p>');heading.id='forgeMoreRestDay';heading.appendChild(rest);if(moreScreen){var grid=moreScreen.querySelector('.forge-more-grid');if(grid)grid.insertAdjacentElement('afterend',heading);else moreScreen.appendChild(heading);}else more.appendChild(heading);}
   var friend=document.getElementById('forgeHomeFriendShare');if(friend)more.appendChild(friend);
   var profileShare=document.querySelector('#forgePersonalNutrition .forge-profile-share');
   if(profileShare&&!document.getElementById('forgeNutritionShareControl')){
@@ -78,7 +78,7 @@
   var panel=document.getElementById('forgeMoreSettings'),button=document.querySelector('[data-more-action="settings"]');
   if(typeof window.navTo==='function')window.navTo('more','More');
   if(panel){panel.hidden=false;if(button)button.setAttribute('aria-expanded','true');}
-  var target=section==='share'?document.getElementById('forgeMoreFriendShare'):document.getElementById('forgeHomeRestDayControls');
+  var target=section==='share'?document.getElementById('forgeMoreFriendShare'):document.getElementById('forgeMoreRestDay');
   if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
  }
  function setupWorkout(){
