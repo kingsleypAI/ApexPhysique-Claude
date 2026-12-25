@@ -6,7 +6,7 @@
     if(kcal){kcal.textContent=t?t.calories.toLocaleString('en-GB')+' kcal':'Complete setup for targets';kcal.classList.toggle('is-unset',!t);}
     if(protein){protein.textContent=t?t.protein+'g':'Complete setup for targets';protein.classList.toggle('is-unset',!t);}
     var note=document.querySelector('.forge-home-nutrition-card .forge-home-note');
-    if(note)note.textContent=t?'Saved personal targets':'Set up targets in Nutrition';
+    if(note)note.textContent=t?'Saved personal targets':'No personal nutrition plan is set up yet';
   };
   function getFriendInviteUrl(){return location.origin+location.pathname+'?forge=join';}
   function copyFriendInvite(url,status,button){
