@@ -31,9 +31,12 @@ test('nutrition shortcuts write to the existing food-log key and preserve unrela
 });
 
 test('calorie and protein progress targets use the agreed cut targets', () => {
-  assert.match(main, /const CAL_TARGET = 1800;/);
-  assert.match(main, /const CAL_TARGET_REST = 1800;/);
-  assert.match(main, /setMacro\('calProteinEaten', totalProtein, forgeTargets \? forgeTargets\.protein : 180,/);
+  assert.match(nutrition, /TARGET=\{min:1700,max:1900,protein:150,proteinFloor:145,carbs:135,fat:60,mid:1800\}/);
+  assert.match(nutrition, /window\.forgeGetUnifiedNutritionTargets=function\(\)/);
+  assert.match(main, /window\.forgeGetUnifiedNutritionTargets/);
+  assert.match(main, /setMacro\('calProteinEaten', totalProtein, forgeTargets \? forgeTargets\.protein : 150,/);
+  assert.match(main, /setMacro\('calCarbsEaten', totalCarbs, forgeTargets \? forgeTargets\.carbs : 135,/);
+  assert.match(main, /setMacro\('calFatsEaten', totalFats, forgeTargets \? forgeTargets\.fat : 60,/);
 });
 
 test('smart nutrition script is loaded and included in the service-worker cache', () => {
