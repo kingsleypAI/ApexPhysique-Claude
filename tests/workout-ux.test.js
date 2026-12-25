@@ -6,3 +6,12 @@ test('weight logging clearly uses one working load across all sets',()=>{const j
 test('workout cards and logging controls remain thumb-friendly and responsive',()=>{const css=read('forge-workout-ux.css');assert.match(css,/min-height:58px/);assert.match(css,/min-height:48px/);assert.match(css,/:focus-visible/);assert.match(css,/@media\(max-width:360px\)/);});
 
 test('exercise titles wrap instead of being clipped and demo links use exercise-specific search fallback',()=>{const css=read('forge-workout-ux.css'),js=read('56-workout-ux.js'),yt=read('22-youtube.js');assert.match(css,/white-space:normal!important/);assert.match(css,/overflow-wrap:anywhere!important/);assert.match(js,/window\.openYT\(video\[1\],name\.textContent\.trim\(\)\)/);assert.match(yt,/youtube\.com\/results\?search_query=/);});
+
+test('workout visibility guard shows all A/B exercises in Full Programme and prevents empty Today sessions',()=>{
+ const js=read('65-workout-visibility-guard.js'),html=read('index.html'),sw=read('sw.js');
+ assert.match(html,/65-workout-visibility-guard\\.js/);
+ assert.match(sw,/forge-static-v97/);assert.match(sw,/\\.\\/65-workout-visibility-guard\\.js/);
+ assert.match(js,/mode==='full'\)showAllCards\(\)/);
+ assert.match(js,/if\(!cards\.some\(visible\)\)/);
+ assert.match(js,/wrapped\.apply\(this,arguments\)/);
+});
