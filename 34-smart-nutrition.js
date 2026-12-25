@@ -17,7 +17,7 @@
  function day(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
  function cal(){return read(CAL);}
  function entries(){return cal()[day()]||[];}
- function activeTargets(){var p=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;return p?{min:p.calories-100,max:p.calories+100,protein:p.protein,proteinFloor:Math.round(p.protein*145/150),carbs:p.carbs,fat:p.fat,mid:p.calories}:TARGET;}
+ function activeTargets(){var p=typeof window.forgeGetNutritionTargets==='function'?window.forgeGetNutritionTargets():null;if(!p)return TARGET;return{min:p.calorieMin!=null?p.calorieMin:p.calories-100,max:p.calorieMax!=null?p.calorieMax:p.calories+100,protein:p.protein,proteinFloor:Math.round(p.protein*145/150),carbs:p.carbs,fat:p.fat,mid:p.calories};}
  function totals(list){return list.reduce(function(t,e){t.kcal+=Number(e.kcal)||0;t.protein+=Number(e.protein)||0;t.carbs+=Number(e.carbs!=null?e.carbs:e.carb)||0;t.fat+=Number(e.fats!=null?e.fats:e.fat)||0;return t;},{kcal:0,protein:0,carbs:0,fat:0});}
  function ensureHomeSnapshot(){
   var anchor=document.getElementById('homeMiniCal');
@@ -111,4 +111,5 @@
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
  window.renderForgeNutrition=render;
+ window.forgeGetNutritionDayTotals=function(){return totals(entries());};
 })();
