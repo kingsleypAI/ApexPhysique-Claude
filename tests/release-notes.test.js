@@ -24,8 +24,8 @@ test('automatic What's New uses the version key and silently seeds first-time in
  assert.match(source,/if\(seen===null\)[\s\S]*localStorage\.setItem\(K,V\)[\s\S]*return/);
  assert.match(source,/if\(seen!==V\)[\s\S]*open\('whats-new'\)/);
  assert.match(source,/data-release-dismiss/);
- assert.match(source,/event\.target===overlay/);
- assert.match(source,/event\.key==='Escape'/);
+ assert.match(source,/e\\.target===overlay/);
+ assert.match(source,/e\\.key==='Escape'/);
  assert.match(source,/dismiss\(whats\)/);
 });
 
