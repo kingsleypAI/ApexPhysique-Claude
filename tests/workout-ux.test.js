@@ -13,5 +13,5 @@ test('workout visibility guard shows all A/B exercises in Full Programme and pre
  assert.match(sw,/forge-static-v97/);assert.match(sw,/\.\/65-workout-visibility-guard\.js/);
  assert.match(js,/mode==='full'\)showAllCards\(\)/);
  assert.match(js,/if\(!cards\.some\(visible\)\)/);
- assert.match(js,/wrapped\.apply\(this,arguments\)/);
+ assert.match(js,/setView\.apply\(this,arguments\)/);
 });
