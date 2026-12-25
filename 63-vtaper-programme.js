@@ -41,6 +41,7 @@
   source.insertAdjacentElement('afterend',card);
  }
  function ensureDemo(card){
+  if(/post-session cardio/i.test(cardName(card)))return;
   var body=card.querySelector('.wbody');if(!body)return;
   if(body.querySelector('[onclick*="openYT("]'))return;
   var demo=document.createElement('div');
