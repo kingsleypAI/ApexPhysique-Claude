@@ -96,7 +96,7 @@ test('export → clear FORGE storage → restore round-trip preserves every expo
   assert.equal(h.values.get('unrelated_app_setting'), 'leave-this-alone');
 });
 
-test('What's New dismissal version is excluded from exports and protected during restore', async () => {
+test("What's New dismissal version is excluded from exports and protected during restore", async () => {
   const h = createHarness({ forge_last_seen_version: '1.1.0', forge_weight_history: 'history', unrelated: 'keep' });
   h.api.exportData();
   const exported = JSON.parse(await h.exportedBlob().text());
