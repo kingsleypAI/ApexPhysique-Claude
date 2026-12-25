@@ -50,7 +50,7 @@ test('Shopping uses concise checked and remaining allowance labels and wider mob
  assert.match(read('33-shopping-budget.js'),/textContent='Checked'/);
  assert.match(read('33-shopping-budget.js'),/textContent='Remaining allowance'/);
  assert.match(read('33-shopping-budget.js'),/function getBudgetState\(\)/);
- assert.match(read('33-shopping-budget.js'),/money\(Math\.max\(0,remaining\)\)/);
+ assert.match(read('33-shopping-budget.js'),/money\(state\.remaining\)/);
  assert.match(css,/grid-template-columns:24px minmax\(0,1fr\) auto/);
 });
 
