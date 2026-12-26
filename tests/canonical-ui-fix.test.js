@@ -21,6 +21,12 @@ test('exercise rows retain at most one demo control and cardio wraps on narrow s
  const js=read('65-canonical-workout-ui-fix.js'),css=read('forge-canonical-ui-fix.css');
  assert.match(js,/dedupeDemoButtons/);assert.match(js,/buttons\.length>1/);
  assert.match(css,/@media\(max-width:390px\)/);assert.match(css,/forge-cardio-row \.wname/);assert.match(css,/grid-template-areas:\"name meta tick arrow\"/);assert.ok(css.includes('grid-template-areas:"name tick arrow" "meta meta meta"'));
+ assert.match(css,/grid-template-areas:"badge name meta tick arrow"/);
+ assert.match(css,/\.forge-cardio-row \.ex-tick\{/);
+ assert.ok(css.includes('width:28px!important;'));
+ assert.ok(css.includes('height:28px!important;'));
+ assert.ok(css.includes('min-height:28px!important;'));
+ assert.match(css,/grid-template-areas:"badge name tick arrow" "meta meta meta meta"/);
 });
 test('Home briefing is consolidated and saved profile form remains populated and visible',()=>{
  const js=read('65-canonical-workout-ui-fix.js'),nutrition=read('41-personal-nutrition.js');
@@ -31,7 +37,7 @@ test('Home briefing is consolidated and saved profile form remains populated and
 test('new UI assets are loaded and cached without changing backup compatibility',()=>{
  const html=read('index.html'),sw=read('sw.js'),backup=read('06-backup-restore.js');
  assert.match(html,/65-canonical-workout-ui-fix\.js/);assert.match(html,/forge-canonical-ui-fix\.css/);
- assert.match(sw,/forge-static-v106/);assert.match(sw,/65-canonical-workout-ui-fix\.js/);
+ assert.match(sw,/forge-static-v107/);assert.match(sw,/65-canonical-workout-ui-fix\.js/);
  assert.match(backup,/exportData/);assert.match(backup,/importData/);
 });
 
