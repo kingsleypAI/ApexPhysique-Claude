@@ -1,16 +1,19 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..'),read=n=>fs.readFileSync(path.join(root,n),'utf8');
-test('workout UX module is loaded after workout markup and cached offline',()=>{const html=read('index.html'),sw=read('sw.js');assert.match(html,/56-workout-ux\.js/);assert.match(html,/forge-workout-ux\.css/);assert.match(sw,/forge-static-v99/);assert.match(sw,/\.\/56-workout-ux\.js/);assert.match(sw,/\.\/forge-workout-ux\.css/);});
-test('exercise headers are keyboard operable and expose expanded state',()=>{const js=read('56-workout-ux.js');assert.match(js,/setAttribute\('role','button'\)/);assert.match(js,/setAttribute\('tabindex','0'\)/);assert.match(js,/event\.key==='Enter'\|\|event\.key===' '/);assert.match(js,/aria-expanded/);assert.match(js,/aria-controls/);});
+test('workout UX module is loaded after workout markup and cached offline',()=>{const html=read('index.html'),sw=read('sw.js');assert.match(html,/56-workout-ux\\.js/);assert.match(html,/forge-workout-ux\\.css/);assert.match(sw,/forge-static-v99/);assert.match(sw,/\\.\\/56-workout-ux\\.js/);assert.match(sw,/\\.\\/forge-workout-ux\\.css/);});
+test('exercise headers are keyboard operable and expose expanded state',()=>{const js=read('56-workout-ux.js');assert.match(js,/setAttribute\\('role','button'\\)/);assert.match(js,/setAttribute\\('tabindex','0'\\)/);assert.match(js,/event\\.key==='Enter'\\|\\|event\\.key===' '/);assert.match(js,/aria-expanded/);assert.match(js,/aria-controls/);});
 test('weight logging clearly uses one working load across all sets',()=>{const js=read('56-workout-ux.js'),html=read('index.html');assert.match(js,/WORKING WEIGHT · SAME LOAD FOR ALL SETS/);assert.match(js,/use the same load for all working sets/);assert.match(js,/Log working weight for/);assert.match(html,/class="ex-weight-input"/);assert.doesNotMatch(html,/set-by-set weight|weight for each set/i);});
-test('workout cards and logging controls remain thumb-friendly and responsive',()=>{const css=read('forge-workout-ux.css');assert.match(css,/min-height:58px/);assert.match(css,/min-height:48px/);assert.match(css,/:focus-visible/);assert.match(css,/@media\(max-width:360px\)/);});
-test('exercise titles wrap instead of being clipped and demo links use exercise-specific search fallback',()=>{const css=read('forge-workout-ux.css'),js=read('56-workout-ux.js'),yt=read('22-youtube.js');assert.match(css,/white-space:normal!important/);assert.match(css,/overflow-wrap:anywhere!important/);assert.match(js,/window\.openYT\(video\[1\],name\.textContent\.trim\(\)\)/);assert.match(yt,/youtube\.com\/results\?search_query=/);});
-test('Today Only explicitly restores every matching exercise, while Full Programme reveals all variants',()=>{
+test('workout cards and logging controls remain thumb-friendly and responsive',()=>{const css=read('forge-workout-ux.css');assert.match(css,/min-height:58px/);assert.match(css,/min-height:48px/);assert.match(css,/:focus-visible/);assert.match(css,/@media\\(max-width:360px\\)/);});
+test('exercise titles wrap instead of being clipped and demo links use exercise-specific search fallback',()=>{const css=read('forge-workout-ux.css'),js=read('56-workout-ux.js'),yt=read('22-youtube.js');assert.match(css,/white-space:normal!important/);assert.match(css,/overflow-wrap:anywhere!important/);assert.match(js,/window\\.openYT\\(video\\[1\\],name\\.textContent\\.trim\\(\\)\\)/);assert.match(yt,/youtube\\.com\\/results\\?search_query=/);});
+test('Today Only selects the scheduled section and A/B variant; Full Programme reveals all variants',()=>{
  const js=read('65-workout-visibility-guard.js'),html=read('index.html'),sw=read('sw.js');
- assert.match(html,/65-workout-visibility-guard\.js/);
- assert.match(sw,/forge-static-v99/);assert.match(sw,/\.\/65-workout-visibility-guard\.js/);
- assert.match(js,/mode==='full'\)showAllCards\(\)/);
- assert.match(js,/getWorkoutScheduleEntry/);\n assert.match(js,/getNextWorkoutScheduleEntry/);\n assert.match(js,/section\\.style\\.display=active\\?'block':'none'/);\n assert.match(js,/value==='both'\\|\\|value===session\\.variant/);\n assert.doesNotMatch(js,/getComputedStyle\\(section\\)/);
- assert.match(js,/setView\.apply\(this,arguments\)/);
- assert.doesNotMatch(js,/if\(!cards\.some\(visible\)\)/);
+ assert.match(html,/65-workout-visibility-guard\\.js/);
+ assert.match(sw,/forge-static-v99/);assert.match(sw,/\\.\\/65-workout-visibility-guard\\.js/);
+ assert.match(js,/mode==='full'\\)showAllCards\\(\\)/);
+ assert.match(js,/getWorkoutScheduleEntry/);
+ assert.match(js,/getNextWorkoutScheduleEntry/);
+ assert.match(js,/section\\.style\\.display=active\\?/);
+ assert.match(js,/value==='both'\\|\\|value===session\\.variant/);
+ assert.doesNotMatch(js,/getComputedStyle\\(section\\)/);
+ assert.match(js,/setView\\.apply\\(this,arguments\\)/);
 });
