@@ -35,7 +35,7 @@ test('coach adds one exercise-level reps field only to existing strength weight 
 test('service worker caches the coach and advances the offline shell cache', () => {
   assert.match(serviceWorker, /forge-static-v101/);
   assert.match(serviceWorker, /\.\/35-progression-coach\.js/);
-  assert.match(serviceWorker, /fetch\(req\)\.then\(response=>/);
+  assert.match(serviceWorker, /await fetch\\(req\\)/);\n  assert.match(serviceWorker, /return cached \\|\\| response/);
   assert.match(serviceWorker, /caches\.match\(req\)/);
 });
 
