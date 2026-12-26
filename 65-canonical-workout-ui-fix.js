@@ -25,7 +25,7 @@
   document.querySelectorAll('#tab-program #push .wcard,#tab-program #pull .wcard,#tab-program #legs .wcard').forEach(function(card){
    var section=card.closest('#push,#pull,#legs'),variant=card.getAttribute('data-variant');
    var show=full||(section&&section.id===p.section&&(!variant||variant==='both'||variant===p.variant));
-   card.style.setProperty('display',show?'':'none','important');
+   card.style.setProperty('display',show?'block':'none','important');
   });
   var header=document.getElementById('todayWorkoutHeader');
   if(header)header.textContent=full?'TRAINING PLAN':DAY[new Date().getDay()]+' — '+p.title;
