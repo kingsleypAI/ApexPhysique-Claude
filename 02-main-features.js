@@ -674,8 +674,8 @@ function calcWorkoutTime(){
     restSecs = 150; setsPerExercise = 4;
     label = 'Strength · 2.5 min rest between sets';
   } else {
-    restSecs = 90; setsPerExercise = 4;
-    label = 'Definition · 90s rest between sets';
+    restSecs = 60; setsPerExercise = 4;
+    label = 'Definition · 60s rest between sets';
   }
 
   const setTimeSecs = 45; // avg time to perform a set
