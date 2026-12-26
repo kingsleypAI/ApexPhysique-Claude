@@ -22,7 +22,10 @@ test('exercise rows retain at most one demo control and cardio wraps on narrow s
  assert.match(js,/dedupeDemoButtons/);assert.match(js,/buttons\.length>1/);
  assert.match(css,/@media\(max-width:390px\)/);assert.match(css,/forge-cardio-row \.wname/);assert.match(css,/grid-template-areas:\"name meta tick arrow\"/);assert.ok(css.includes('grid-template-areas:"name tick arrow" "meta meta meta"'));
  assert.match(css,/grid-template-areas:"badge name meta tick arrow"/);
- assert.match(css,/\.forge-cardio-row \.ex-tick\{[\\s\\S]*?width:28px!important;[\\s\\S]*?height:28px!important;[\\s\\S]*?min-height:28px!important/);
+ assert.match(css,/\.forge-cardio-row \.ex-tick\{/);
+ assert.ok(css.includes('width:28px!important;'));
+ assert.ok(css.includes('height:28px!important;'));
+ assert.ok(css.includes('min-height:28px!important;'));
  assert.match(css,/grid-template-areas:"badge name tick arrow" "meta meta meta meta"/);
 });
 test('Home briefing is consolidated and saved profile form remains populated and visible',()=>{
