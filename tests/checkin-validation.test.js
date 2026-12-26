@@ -80,3 +80,4 @@ test('check-in update advances the service-worker cache', () => {
   assert.match(sw, /const CACHE_NAME='forge-static-v101'/);
   assert.match(sw, /await fetch\(req\)/);
   assert.match(sw, /return cached \|\| response/);
+});
