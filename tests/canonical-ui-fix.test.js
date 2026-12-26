@@ -34,3 +34,10 @@ test('new UI assets are loaded and cached without changing backup compatibility'
  assert.match(sw,/forge-static-v105/);assert.match(sw,/65-canonical-workout-ui-fix\.js/);
  assert.match(backup,/exportData/);assert.match(backup,/importData/);
 });
+
+test('Push muscle-group and training-day banner is visibly labelled',()=>{
+ const html=read('index.html');
+ assert.match(html,/id="pushDayBanner"/);
+ assert.match(html,/class="day-banner-muscles"[^>]*>Chest · Shoulders · Triceps<\/div>/);
+ assert.match(html,/class="day-banner-days"[^>]*>MONDAY &amp; FRIDAY<\/div>/);
+});
