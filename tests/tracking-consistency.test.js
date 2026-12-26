@@ -50,6 +50,6 @@ test('stale motivation and hard-coded progress headlines are absent', () => {
   assert.equal(html.includes('101kg down from 110kg'), false);
   assert.equal(html.includes('£150 food budget'), false);
   assert.match(html, /£110 food budget/);
-  assert.match(html, /6:00am/);
+  assert.match(html, /6:00pm/);
   assert.match(html, /around 7km daily walking/);
 });
