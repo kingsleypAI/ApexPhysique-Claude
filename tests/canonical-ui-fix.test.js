@@ -5,7 +5,7 @@ test('canonical workout program binds weekday, title, section and A/B variant fr
  for(const id of ['pushA','pushB','pullA','pullB','legsA','legsB'])assert.match(js,new RegExp(id+'\\s*:\\{type:'));
  assert.match(js,/entry\.id/);assert.match(js,/PROGRAMMES\[entry\.id\]/);
  assert.match(js,/section\.id===p\.section/);assert.match(js,/variant===p\.variant/);
- assert.match(js,/style\.setProperty\('display'/);
+ assert.match(js,/style\.setProperty\('display',show\?'block':'none','important'\)/);
 });
 test('Today Only renderer hides all non-selected day sections and cards',()=>{
  const js=read('65-canonical-workout-ui-fix.js');
@@ -20,7 +20,7 @@ test('workout session notes UI is removed without deleting stored notes',()=>{
 test('exercise rows retain at most one demo control and cardio wraps on narrow screens',()=>{
  const js=read('65-canonical-workout-ui-fix.js'),css=read('forge-canonical-ui-fix.css');
  assert.match(js,/dedupeDemoButtons/);assert.match(js,/buttons\.length>1/);
- assert.match(css,/@media\(max-width:390px\)/);assert.match(css,/forge-cardio-row \.wname/);
+ assert.match(css,/@media\(max-width:390px\)/);assert.match(css,/forge-cardio-row \.wname/);assert.match(css,/grid-template-areas:\"name meta tick arrow\"/);assert.match(css,/grid-template-areas:\"name tick arrow\" \\"meta meta meta\"/);
 });
 test('Home briefing is consolidated and saved profile form remains populated and visible',()=>{
  const js=read('65-canonical-workout-ui-fix.js'),nutrition=read('41-personal-nutrition.js');
