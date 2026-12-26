@@ -3,7 +3,7 @@ const read=n=>fs.readFileSync(path.join(__dirname,'..',n),'utf8');
 test('global exercise-card cleanup is loaded and cached',()=>{
  const html=read('index.html'),sw=read('sw.js'),css=read('forge-exercise-card.css');
  assert.match(html,/64-exercise-card-ux\.js/);assert.match(html,/forge-exercise-card\.css/);
- assert.match(sw,/forge-static-v98/);assert.match(sw,/\.\/64-exercise-card-ux\.js/);assert.match(sw,/\.\/forge-exercise-card\.css/);
+ assert.match(sw,/forge-static-v99/);assert.match(sw,/\.\/64-exercise-card-ux\.js/);assert.match(sw,/\.\/forge-exercise-card\.css/);
 });
 test('global card cleanup removes duplicate demos and progressively discloses cues and progression',()=>{
  const js=read('64-exercise-card-ux.js'),css=read('forge-exercise-card.css');
