@@ -46,9 +46,9 @@ test('rest-day protein uses the current saved nutrition target rather than a sta
 test('stale motivation and hard-coded progress headlines are absent', () => {
   const motivation = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '17-motivation.js'), 'utf8');
   const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-  for (const stale of ['Tom Hardy', '13.3kg', '110kg → 98.7kg', '200g+ protein']) assert.doesNotMatch(motivation, new RegExp(stale.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-  assert.doesNotMatch(html, /101kg down from 110kg/);
-  assert.doesNotMatch(html, /£150 food budget/);
+  for (const stale of ['Tom Hardy', '13.3kg', '110kg → 98.7kg', '200g+ protein']) assert.equal(motivation.includes(stale), false, stale);
+  assert.equal(html.includes('101kg down from 110kg'), false);
+  assert.equal(html.includes('£150 food budget'), false);
   assert.match(html, /£110 food budget/);
   assert.match(html, /6:00am/);
   assert.match(html, /around 7km daily walking/);
