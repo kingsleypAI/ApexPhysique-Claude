@@ -18,15 +18,15 @@ test('PWA manifest declares raster, vector and maskable FORGE icons', () => {
 });
 
 test('service worker cache advances when app assets change', () => {
-  assert.match(serviceWorker, /const CACHE_NAME='forge-static-v103'/);
+  assert.match(serviceWorker, /const CACHE_NAME='forge-static-v104'/);
   for (const asset of ['./manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png']) {
     assert.ok(serviceWorker.includes(asset), 'missing cached asset ' + asset);
   }
 });
 
-test('rest-day guidance matches the agreed 180g protein target and avoids unsupported supplement claims', () => {
-  assert.match(workout, /Protein target: 180g/);
-  assert.doesNotMatch(workout, /220g\+|flush lactic acid|Cortisol blunting|GH spikes/);
+test('rest-day guidance follows the shared nutrition target and avoids unsupported supplement claims', () => {
+  assert.match(workout, /forgeGetNutritionTargets\(\)\.protein:150/);
+  assert.doesNotMatch(workout, /180g|220g\+|flush lactic acid|Cortisol blunting|GH spikes/);
   assert.doesNotMatch(workout, /var DAY_TO_WORKOUT/);
 });
 
