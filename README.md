@@ -1,41 +1,45 @@
-# FORGE — GitHub Pages edition
+# FORGE
 
-This is a modular static-site version of the supplied FORGE app. It remains compatible with GitHub Pages and uses relative asset paths so it can be hosted at either a user site or a project site.
+FORGE is a modular, client-side fitness PWA published through GitHub Pages.
 
-## Deploy
-1. Download and extract `FORGE-GitHub-Pages.zip`.
-2. In your GitHub repository, upload the **contents** of this folder (not the enclosing folder) to the repository root, keeping all uploaded files together in the repository root.
-3. Commit to your Pages publishing branch.
-4. In GitHub: Settings → Pages, select the correct branch and root folder (or your existing `/docs` publishing folder).
-5. Open the published site, export a FORGE backup, then test workouts, nutrition, restore and offline mode.
-6. On mobile, open the site in your browser and choose Add to Home Screen / Install App.
+## Live app and deployment
 
-## Important data notes
-- Existing `localStorage` keys are preserved; the app is still client-side. Data is browser/device-specific and is not automatically synchronised between devices.
-- Export a backup before switching the live site. Restore it on the same origin if the site origin changes (scheme, host or port); changing only the repository path does not create a new localStorage origin.
-- Backups now include all keys beginning `apx_` or `forge_`, including new set logs. Imports only restore those app-owned keys and ask for confirmation.
-- All navigation and workout icons are now native emoji/text glyphs, so they do not depend on an icon CDN. Google Fonts remain optional; system font fallbacks are used offline.
-- Offline app shell caching is provided by `sw.js`; first visit requires an internet connection.
+- Live app: https://kingsleypai.github.io/ApexPhysique-Claude/
+- Source of truth: the `main` branch.
+- GitHub Pages publishes the repository root. Changes merged to `main` trigger the Pages workflow/deployment.
+- The app is made from `index.html`, ordered classic JavaScript modules, local CSS assets and `sw.js`.
 
-## Structure
-- `index.html` — app shell and existing markup
-- `app.css` — original styles plus new responsive components
-- `00-core.js` — local date and safe parsing helpers
-- `01-30-*.js` — original scripts separated into ordered files
-- `31-forge-enhancements.js` — set logging, weekly insights, achievements and drift-resistant timers
-- `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` — PWA files
+## Current configuration
+
+- Training: six-day PPLPPL V-Taper / Toji Cut Edition. Thursday is the default movable rest day.
+- Nutrition defaults: 1,700–1,900 kcal and 140–160g protein (150g aim). A saved adult nutrition profile takes precedence.
+- Shopping ceiling: £110 per month. The £20 seasoning starter is a one-off first-shop allowance included within that ceiling. Already-owned protein powder and cream of rice are excluded.
+- Progress: only user-entered check-ins and strength records should be displayed as personal data. Never seed sample readings or invent strength baselines.
+
+## Data safety
+
+- Preserve existing localStorage keys, workout history and export/import compatibility.
+- Do not clear localStorage or delete existing check-ins during an update.
+- Backups include app-owned `apx_` and `forge_` keys. Export a backup before major changes and verify restore compatibility.
+- Data is browser/device-specific and is not automatically synchronised between devices.
+- Offline app-shell caching is managed by `sw.js`; first visit requires an internet connection.
+
+## Project structure
+
+- `index.html`: app shell, markup and ordered script loading.
+- `00-core.js` onward: classic JavaScript modules sharing global app state.
+- `app.css` and `forge-*.css`: base and modular presentation styles.
+- `manifest.json`, icons and `sw.js`: installable PWA assets.
+- `tests/*.test.js`: regression tests.
 
 ## Validation
-The JavaScript files are intended to load as ordered classic scripts, not ES modules, because the existing app uses shared global functions and state. Do not add `type="module"` to these script tags without a deliberate refactor.
 
+Run the complete automated suite with:
 
-## Current project notes
+```sh
+node --test tests/*.test.js
+```
 
-FORGE is a modular, single-page fitness PWA served through GitHub Pages. The live application is assembled by `index.html` and its numbered JavaScript/CSS modules; do not treat older single-file or legacy setup descriptions as authoritative.
+GitHub Actions also runs `node --check` on root JavaScript files and the full test suite for pull requests and pushes to `main`.
 
-- Current programme: six-day PPLPPL V-Taper / Toji Cut Edition, with Thursday as the default movable rest day.
-- Nutrition defaults: 1,700–1,900 kcal and 140–160g protein (150g aim); saved adult profile targets take precedence.
-- Shopping ceiling: £110 per month. The £20 seasoning starter is a one-off first-shop allowance included in that ceiling; already-owned protein powder and cream of rice are excluded.
-- User-entered check-ins and strength records are the source of truth. The app must not inject sample history or invent strength baselines.
-- Preserve existing localStorage keys, workout history and export/import compatibility when changing modules.
-- Automated regression suite: `node --test tests/*.test.js`.
+Keep scripts as ordered classic scripts; do not add `type="module"` without a deliberate refactor.
