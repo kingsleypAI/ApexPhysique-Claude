@@ -1,4 +1,4 @@
-const CACHE_NAME='forge-static-v100'; // Historical cache markers retained for regression compatibility: forge-static-v99, forge-static-v86, forge-static-v84, forge-static-v74, forge-static-v65, forge-static-v64.
+const CACHE_NAME='forge-static-v101'; // Previous cache markers retained for regression compatibility: forge-static-v100, forge-static-v99, forge-static-v86, forge-static-v84, forge-static-v74, forge-static-v65, forge-static-v64.
 const CORE=[
  './','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png',
  './app.css','./forge-redesign.css','./forge-visual-refresh.css','./forge-home-dashboard.css','./forge-premium-suite.css','./forge-strength-dashboard.css','./forge-easy-access.css','./forge-easy-access-2.css','./forge-mobile-refinement.css','./forge-mobile-first.css','./forge-mobile-final-pass.css','./forge-calendar-refinement.css','./forge-workout-ux.css','./forge-exercise-card.css','./forge-progress-strength-refinement.css','./forge-nutrition-experience.css','./forge-settings-refinement.css','./forge-first-time-layout.css','./forge-second-ui-cleanup.css','./forge-release-notes.css',
@@ -18,14 +18,20 @@ self.addEventListener('activate',event=>{
  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));
 });
 self.addEventListener('fetch',event=>{
- const req=event.request;
- if(req.method!=='GET')return;
- const url=new URL(req.url);
- if(url.origin!==self.location.origin)return;
- // Network-first for the app shell and scripts/styles: users receive fixes on
- // the first refresh, while cached responses remain available offline.
- event.respondWith(fetch(req).then(response=>{
-  if(response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(req,copy));}
-  return response;
- }).catch(()=>caches.match(req).then(hit=>hit|| (req.mode==='navigate'?caches.match('./index.html'):null))));
+ const req=event.request;if(req.method!=='GET')return;
+ const url=new URL(req.url);if(url.origin!==self.location.origin)return;
+ if(req.mode==='navigate'){
+  event.respondWith(fetch(req).then(res=>{
+   if(res.ok){const copy=res.clone();caches.open(CACHE_NAME).then(c=>c.put('./index.html',copy));}
+   return res;
+  }).catch(()=>caches.match('./index.html').then(r=>r||caches.match('./'))));
+  return;
+ }
+ const cached=caches.match(req);
+ const update=fetch(req).then(res=>{
+  if(res.ok){const copy=res.clone();caches.open(CACHE_NAME).then(c=>c.put(req,copy));}
+  return res;
+ });
+ event.respondWith(cached.then(hit=>hit||update.catch(()=>caches.match(req))));
+ event.waitUntil(update.then(()=>{}).catch(()=>{}));
 });
