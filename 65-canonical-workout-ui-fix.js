@@ -60,7 +60,7 @@
  }
  function dedupeDemoButtons(){
   document.querySelectorAll('#tab-program .wcard .whead').forEach(function(head){
-   var buttons=Array.from(head.querySelectorAll('button')).filter(function(b){return /^(VIEW\s+)?DEMO$/i.test((b.textContent||'').trim())||b.classList.contains('forge-ex-demo');});
+   var buttons=Array.from(head.querySelectorAll('button,a,[role="button"]')).filter(function(b){return /^(VIEW\s+)?DEMO$/i.test((b.textContent||'').trim())||b.classList.contains('forge-ex-demo');});
    if(buttons.length>1){var keep=buttons.find(function(b){return b.classList.contains('forge-ex-demo');})||buttons[0];buttons.forEach(function(b){if(b!==keep)b.remove();});}
   });
  }
