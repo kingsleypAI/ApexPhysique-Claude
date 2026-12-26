@@ -22,8 +22,9 @@
   var full=mode==='full'||localStorage.getItem('apx_workout_view')==='full',p=activeProgramme(),week=typeof window.getCurrentWeek==='function'?window.getCurrentWeek():1;
   ['push','pull','legs'].forEach(function(id){setDisplay(document.getElementById(id),full||id===p.section);});
   document.querySelectorAll('#tab-program .phase').forEach(function(el){el.style.setProperty('display',full?'':'none','important');});
-  document.querySelectorAll('#tab-program #push .wcard,#tab-program #pull .wcard,#tab-program #legs .wcard').forEach(function(card){
-   var section=card.closest('#push,#pull,#legs'),variant=card.getAttribute('data-variant');
+  document.querySelectorAll('#tab-program #push .wcard,#tab-program #pull .wcard,#tab-program #legs .wcard,#tab-program .forge-session-heading').forEach(function(card){
+   var section=card.closest('#push,#pull,#legs');
+   var variant=card.classList.contains('forge-session-heading')?card.getAttribute('data-forge-session'):card.getAttribute('data-variant');
    var show=full||(section&&section.id===p.section&&(!variant||variant==='both'||variant===p.variant));
    card.style.setProperty('display',show?'block':'none','important');
   });
