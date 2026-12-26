@@ -62,7 +62,7 @@
     if(typeof getCurrentWeek!=='function')return;
     var week=getCurrentWeek(),cycleStart=Math.floor((week-1)/6)*6+1;
     var labels=document.querySelectorAll('.phase-wks');
-    var values=['Weeks '+cycleStart+'–'+(cycleStart+1)+' · Volume','Weeks '+(cycleStart+2)+'–'+(cycleStart+3)+' · Power','Weeks '+(cycleStart+4)+'–'+(cycleStart+5)+' · Definition'];
+    var values=['Weeks '+cycleStart+'–'+(cycleStart+1)+' · Foundation','Weeks '+(cycleStart+2)+'–'+(cycleStart+3)+' · Strength','Weeks '+(cycleStart+4)+'–'+(cycleStart+5)+' · Definition'];
     labels.forEach(function(el,i){if(values[i])el.textContent=values[i];});
   }
   // Accurate countdowns based on timestamps: browser throttling/backgrounding no longer loses seconds.
