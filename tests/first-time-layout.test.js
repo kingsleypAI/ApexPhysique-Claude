@@ -78,9 +78,9 @@ test('Shopping budget explanation is reduced to one concise line',()=>{
  assert.doesNotMatch(index,/remaining budget is a real buffer for price changes/);
 });
 
-test('Current phase follows the active week in the repeating eight-week block',()=>{
+test('Current phase follows the active week in the repeating six-week block',()=>{
  assert.match(layout,/var cycleWeek=weekNumber\?\(\(weekNumber-1\)%8\)\+1:null/);
- assert.match(layout,/phaseRanges=\[\{name:'Foundation',start:1,end:2\},\{name:'Strength',start:3,end:6\},\{name:'Definition',start:7,end:8\}\]/);
+ assert.match(layout,/phaseRanges=\[\{name:'Foundation',start:1,end:2\},\{name:'Strength',start:3,end:4\},\{name:'Definition',start:5,end:6\}\]/);
  assert.match(layout,/badge\.textContent=state==='CURRENT'\?'Current'/);
 });
 test('Next check-in placeholders do not show an invented countdown before a saved check-in',()=>{
