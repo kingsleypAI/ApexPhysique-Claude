@@ -17,5 +17,5 @@ test('workout views initialise on first load and directly own all card visibilit
 });
 test('service worker updates core assets on first load and tolerates a missing optional cache entry',()=>{
  const sw=read('sw.js');assert.match(sw,/Promise\.all\(CORE\.map\(asset=>cache\.add\(asset\)\.catch\(\(\)=>null\)\)\)/);
- assert.match(sw,/await fetch\\(req\\)/);assert.match(sw,/return cached \\|\\| response/);assert.match(sw,/caches\\.match\\(req\\)/);
+ assert.match(sw,/await fetch\(req\)/);assert.match(sw,/return cached \|\| response/);assert.match(sw,/caches\.match\(req\)/);
 });
