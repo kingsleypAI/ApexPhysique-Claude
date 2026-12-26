@@ -79,7 +79,7 @@ test('Shopping budget explanation is reduced to one concise line',()=>{
 });
 
 test('Current phase follows the active week in the repeating six-week block',()=>{
- assert.match(layout,/var cycleWeek=weekNumber\?\(\(weekNumber-1\)%8\)\+1:null/);
+ assert.match(layout,/var cycleWeek=weekNumber\?\(\(weekNumber-1\)%6\)\+1:null/);
  assert.match(layout,/phaseRanges=\[\{name:'Foundation',start:1,end:2\},\{name:'Strength',start:3,end:4\},\{name:'Definition',start:5,end:6\}\]/);
  assert.match(layout,/badge\.textContent=state==='CURRENT'\?'Current'/);
 });
