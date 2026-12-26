@@ -27,3 +27,15 @@ This is a modular static-site version of the supplied FORGE app. It remains comp
 
 ## Validation
 The JavaScript files are intended to load as ordered classic scripts, not ES modules, because the existing app uses shared global functions and state. Do not add `type="module"` to these script tags without a deliberate refactor.
+
+
+## Current project notes
+
+FORGE is a modular, single-page fitness PWA served through GitHub Pages. The live application is assembled by `index.html` and its numbered JavaScript/CSS modules; do not treat older single-file or legacy setup descriptions as authoritative.
+
+- Current programme: six-day PPLPPL V-Taper / Toji Cut Edition, with Thursday as the default movable rest day.
+- Nutrition defaults: 1,700–1,900 kcal and 140–160g protein (150g aim); saved adult profile targets take precedence.
+- Shopping ceiling: £110 per month. The £20 seasoning starter is a one-off first-shop allowance included in that ceiling; already-owned protein powder and cream of rice are excluded.
+- User-entered check-ins and strength records are the source of truth. The app must not inject sample history or invent strength baselines.
+- Preserve existing localStorage keys, workout history and export/import compatibility when changing modules.
+- Automated regression suite: `node --test tests/*.test.js`.
