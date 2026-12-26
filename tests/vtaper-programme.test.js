@@ -34,9 +34,9 @@ test('new programme script is loaded and precached; release version is bumped',(
 });
 
 test('phase labels and workout timing share the repeating six-week cycle', () => {
- const layout=fs.readFileSync(path.join(root,'57-first-time-layout.js'),'utf8');
- const main=fs.readFileSync(path.join(root,'02-main-features.js'),'utf8');
- const enhancements=fs.readFileSync(path.join(root,'31-forge-enhancements.js'),'utf8');
+ const layout=read('57-first-time-layout.js');
+ const main=read('02-main-features.js');
+ const enhancements=read('31-forge-enhancements.js');
  assert.match(layout, /\(weekNumber-1\)%6/);
  assert.match(layout, /start:3,end:4/);
  assert.match(layout, /start:5,end:6/);
