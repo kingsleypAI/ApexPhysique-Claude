@@ -20,7 +20,7 @@ test('workout session notes UI is removed without deleting stored notes',()=>{
 test('exercise rows retain at most one demo control and cardio wraps on narrow screens',()=>{
  const js=read('65-canonical-workout-ui-fix.js'),css=read('forge-canonical-ui-fix.css');
  assert.match(js,/dedupeDemoButtons/);assert.match(js,/buttons\.length>1/);
- assert.match(css,/@media\(max-width:390px\)/);assert.match(css,/forge-cardio-row \.wname/);assert.match(css,/grid-template-areas:\"name meta tick arrow\"/);assert.match(css,/grid-template-areas:\"name tick arrow\" \\"meta meta meta\"/);
+ assert.match(css,/@media\(max-width:390px\)/);assert.match(css,/forge-cardio-row \.wname/);assert.match(css,/grid-template-areas:\"name meta tick arrow\"/);assert.ok(css.includes('grid-template-areas:"name tick arrow" "meta meta meta"'));
 });
 test('Home briefing is consolidated and saved profile form remains populated and visible',()=>{
  const js=read('65-canonical-workout-ui-fix.js'),nutrition=read('41-personal-nutrition.js');
