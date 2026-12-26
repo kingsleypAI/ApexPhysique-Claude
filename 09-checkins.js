@@ -161,47 +161,7 @@ function submitCheckin(){
   }
 }
 
-// Log initial check-in from real gym scale data
+// Existing check-ins are user data: initialise the UI without injecting historical demo readings.
 function initCheckin(){
-  var history = getCheckinHistory();
-  // Always merge the known real readings into history by date — any seed date
-  // not already present in storage gets added. This means future readings
-  // added to this seed array will always apply, with no manual guard date
-  // to remember to update (the previous version broke silently because of
-  // exactly that kind of manual guard going stale).
-  var seed = [
-    {date:'2026-11-05', weight:92.6, bf:18.1, ts: new Date('2026-11-05').getTime()},
-    {date:'2026-10-22', weight:94.0, bf:19.5, ts: new Date('2026-10-22').getTime()},
-    {date:'2026-10-15', weight:93.2, bf:19.3, ts: new Date('2026-10-15').getTime()},
-    {date:'2026-10-01', weight:95.6, bf:20.2, ts: new Date('2026-10-01').getTime()},
-    {date:'2026-09-20', weight:95.3, bf:22.4, ts: new Date('2026-09-20').getTime()},
-    {date:'2026-09-10', weight:98.3, bf:20.6, ts: new Date('2026-09-10').getTime()},
-    {date:'2026-08-24', weight:98.7, bf:19.9, ts: new Date('2026-08-24').getTime()},
-    {date:'2026-08-14', weight:97.7, bf:19.9, ts: new Date('2026-08-14').getTime()},
-    {date:'2026-07-27', weight:99.2, bf:20.8, ts: new Date('2026-07-27').getTime()},
-    {date:'2026-07-18', weight:101.0, bf:21.0, ts: new Date('2026-07-18').getTime()},
-    {date:'2026-07-14', weight:102.0, bf:20.7, ts: new Date('2026-07-14').getTime()}
-  ];
-  var existingDates = {};
-  history.forEach(function(h){ existingDates[h.date] = true; });
-  var missing = seed.filter(function(s){ return !existingDates[s.date]; });
-  var needsUpdate = missing.length > 0;
-  if(history.length === 0 || needsUpdate){
-    // Merge missing seed entries into history, then sort newest-first
-    var merged = history.concat(missing);
-    merged.sort(function(a,b){ return forgeParseLocalDate(b.date) - forgeParseLocalDate(a.date); });
-    var seedForStorage = merged;
-    // Also seed body tracking weight chart
-    try{
-      var tdSeed = JSON.parse(localStorage.getItem(TRK_KEY)||'{"weights":{},"lifts":{},"measurements":{},"notes":{}}');
-      if(!tdSeed.weights[3]) tdSeed.weights[3] = 102.0;
-      if(!tdSeed.weights[4]) tdSeed.weights[4] = 101.0;
-      if(!tdSeed.weights[5]) tdSeed.weights[5] = 99.2;
-      if(!tdSeed.weights[6]) tdSeed.weights[6] = 97.7;
-      if(!tdSeed.weights[7]) tdSeed.weights[7] = 98.7;
-      localStorage.setItem(TRK_KEY, JSON.stringify(tdSeed));
-    }catch(e){}
-    localStorage.setItem(CHECKIN_KEY, JSON.stringify(seedForStorage));
-  }
   renderCheckinBanner();
 }
