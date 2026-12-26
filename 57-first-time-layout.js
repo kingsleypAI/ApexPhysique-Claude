@@ -89,7 +89,7 @@
   if(plan&&!document.getElementById('forgeStrengthPlanDrawer')){
    var drawer=el('details','forge-strength-plan-drawer');
    drawer.id='forgeStrengthPlanDrawer';
-   drawer.appendChild(el('summary','','<span>8-WEEK STRENGTH FOCUS</span><small>Progression, main lifts and Zone 2 guidance</small>'));
+   drawer.appendChild(el('summary','','<span>STRENGTH FOCUS</span><small>Progression, main lifts and Zone 2 guidance</small>'));
    plan.parentNode.insertBefore(drawer,plan);drawer.appendChild(plan);drawer.open=false;
   }
   // Keep the current phase visible as one compact chip; retain all phase cards
@@ -98,8 +98,8 @@
   if(phases.length&&!document.getElementById('forgeProgrammePhases')){
    var week=(document.getElementById('todayWeekBig')||{}).textContent||'';
    var weekMatch=week.match(/\d+/),weekNumber=weekMatch?parseInt(weekMatch[0],10):null;
-   var cycleWeek=weekNumber?((weekNumber-1)%8)+1:null;
-   var phaseRanges=[{name:'Foundation',start:1,end:2},{name:'Strength',start:3,end:6},{name:'Definition',start:7,end:8}];
+   var cycleWeek=weekNumber?((weekNumber-1)%6)+1:null;
+   var phaseRanges=[{name:'Foundation',start:1,end:2},{name:'Strength',start:3,end:4},{name:'Definition',start:5,end:6}];
    var activeRange=cycleWeek?phaseRanges.find(function(range){return cycleWeek>=range.start&&cycleWeek<=range.end;}):null;
    if(activeRange){
     phases.forEach(function(phase,index){

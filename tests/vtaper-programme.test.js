@@ -30,5 +30,18 @@ test('new programme script is loaded and precached; release version is bumped',(
  assert.match(html,/63-vtaper-programme\.js/);
  assert.match(sw,/forge-static-v99/);
  assert.match(sw,/\.\/63-vtaper-programme\.js/);
- assert.match(release,/APP_VERSION:'1\.2\.2'/);
+ assert.match(release,/APP_VERSION:'1\.2\.3'/);
+});
+
+test('phase labels and workout timing share the repeating six-week cycle', () => {
+ const layout=read('57-first-time-layout.js');
+ const main=read('02-main-features.js');
+ const enhancements=read('31-forge-enhancements.js');
+ assert.match(layout, /\(weekNumber-1\)%6/);
+ assert.match(layout, /start:3,end:4/);
+ assert.match(layout, /start:5,end:6/);
+ assert.match(enhancements, /· Foundation/);
+ assert.match(enhancements, /· Strength/);
+ assert.match(main, /getCurrentPhase\(week\)/);
+ assert.doesNotMatch(layout, /%8\)\+1/);
 });
