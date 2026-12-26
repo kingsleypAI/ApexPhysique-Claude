@@ -11,7 +11,7 @@ test('release data has one current version and concise historical entries',()=>{
  const data=window.FORGE_RELEASES;
  assert.equal(window.APP_VERSION,data.APP_VERSION);
  assert.equal(data.CHANGELOG[0].version,data.APP_VERSION);
- assert.equal(data.APP_VERSION,'1.2.3');
+ assert.equal(data.APP_VERSION,'1.2.4');
  for(const release of data.CHANGELOG){
   assert.ok(release.version&&release.date&&release.title);
   assert.ok(release.bullets.length>=2&&release.bullets.length<=4);
