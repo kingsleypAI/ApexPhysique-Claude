@@ -30,7 +30,7 @@ test('new programme script is loaded and precached; release version is bumped',(
  assert.match(html,/63-vtaper-programme\.js/);
  assert.match(sw,/forge-static-v99/);
  assert.match(sw,/\.\/63-vtaper-programme\.js/);
- assert.match(release,/APP_VERSION:'1\.2\.3'/);
+ assert.match(release,/APP_VERSION:'1\.2\.4'/);
 });
 
 test('phase labels and workout timing share the repeating six-week cycle', () => {
