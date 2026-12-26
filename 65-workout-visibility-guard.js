@@ -1,5 +1,6 @@
 /* FORGE workout visibility guard.
-   Full Programme must show both A/B variants; Today Only must never render an empty session. */
+   Full Programme shows every A/B exercise; Today Only explicitly restores the
+   matching session cards so a stray visible cardio card cannot mask a blank day. */
 (function(){
  'use strict';
  var DAYS=['push','pull','legs'];
@@ -14,17 +15,31 @@
  function showAllCards(){
   allCards().forEach(function(card){card.style.display='';});
  }
- function visible(card){return window.getComputedStyle(card).display!=='none';}
+ function isExerciseCard(card){
+  var name=card.querySelector('.wname');
+  return !name||!/post-session cardio/i.test(name.textContent||'');
+ }
  function restoreTodayCards(){
-  var active=DAYS.map(function(id){return document.getElementById(id);}).filter(function(section){return section&&window.getComputedStyle(section).display!=='none';});
+  var variant=typeof window.getABVariant==='function'?window.getABVariant():'a';
+  var active=DAYS.map(function(id){return document.getElementById(id);}).filter(function(section){
+   return section&&window.getComputedStyle(section).display!=='none';
+  });
   active.forEach(function(section){
    var cards=Array.prototype.slice.call(section.querySelectorAll('.wcard'));
-   if(!cards.length)return;
-   if(!cards.some(visible)){
-    var variant=typeof window.getABVariant==='function'?window.getABVariant():'a';
-    var matches=cards.filter(function(card){var v=card.getAttribute('data-variant');return !v||v==='both'||v===variant;});
-    (matches.length?matches:cards).forEach(function(card){card.style.display='';});
-   }
+   var exerciseCards=cards.filter(isExerciseCard);
+   if(!exerciseCards.length)return;
+   var matches=exerciseCards.filter(function(card){
+    var value=card.getAttribute('data-variant');
+    return !value||value==='both'||value===variant;
+   });
+   // If markup ever drifts from the A/B registry, prefer showing the session
+   // over hiding every exercise. Otherwise enforce the complete matching set.
+   var visibleTargets=matches.length?matches:exerciseCards;
+   exerciseCards.forEach(function(card){
+    card.style.display=visibleTargets.indexOf(card)!==-1?'':'none';
+   });
+   // Cardio is supplementary and should not decide whether the workout is empty.
+   cards.filter(function(card){return !isExerciseCard(card);}).forEach(function(card){card.style.display='';});
   });
  }
  function sync(){
