@@ -48,6 +48,8 @@ function setWorkoutView(mode){
 
 function applyWorkoutView(mode){
   var todayType = getTodayWorkout();
+  var scheduleEntry = typeof window.getWorkoutScheduleEntry==='function' ? window.getWorkoutScheduleEntry(new Date()) : null;
+  if(scheduleEntry && scheduleEntry.type) todayType = scheduleEntry.type;
   var pushDiv = document.getElementById('push');
   var pullDiv = document.getElementById('pull');
   var legsDiv = document.getElementById('legs');
@@ -60,8 +62,11 @@ function applyWorkoutView(mode){
 
   // Failsafe: on rest day, show tomorrow's workout type instead of nothing
   var displayType = todayType;
+  var displayVariant = scheduleEntry && scheduleEntry.variant ? scheduleEntry.variant : (typeof window.getWorkoutVariantForDate==='function' ? window.getWorkoutVariantForDate(new Date()) : 'a');
   if(todayType === 'rest'){
-    displayType = getNextWorkoutScheduleEntry(new Date()).type || 'push';
+    var nextEntry = getNextWorkoutScheduleEntry(new Date());
+    displayType = nextEntry.type || 'push';
+    displayVariant = nextEntry.variant || displayVariant;
   }
 
   if(mode === 'today'){
@@ -118,11 +123,26 @@ function applyWorkoutView(mode){
     if(header) header.textContent = 'TRAINING PLAN';
     if(card) card.innerHTML = '';
   }
-  try{applyABVariant();}catch(e){}
+  // Apply card visibility here, after section visibility, as one authoritative state.
+  // Full Programme always exposes every A/B card; Today Only shows the scheduled variant.
+  document.querySelectorAll('#tab-program .wcard').forEach(function(exerciseCard){
+    var section=exerciseCard.closest('#push,#pull,#legs');
+    var active=mode==='full' || !!(section && section.id===displayType);
+    var variant=exerciseCard.getAttribute('data-variant');
+    exerciseCard.style.display=!active ? 'none' : (mode==='full' || !variant || variant==='both' || variant===displayVariant ? '' : 'none');
+  });
   try{updateWorkoutBanners();}catch(e){}
 }
 
 function initWorkoutView(){
   var saved = localStorage.getItem('apx_workout_view') || 'today';
-  setWorkoutView(saved);
+  setWorkoutView(saved === 'full' ? 'full' : 'today');
 }
+
+// Initialise once after every workout module and the programme markup are ready.
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initWorkoutView,{once:true});
+else initWorkoutView();
+window.addEventListener('pageshow',function(){
+  var saved=localStorage.getItem('apx_workout_view')||'today';
+  applyWorkoutView(saved==='full'?'full':'today');
+});
