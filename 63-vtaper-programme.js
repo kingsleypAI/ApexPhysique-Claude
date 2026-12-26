@@ -57,16 +57,52 @@
   var target=card.querySelector('.ex-prog-target');
   if(target)target.textContent=text+' · rest 2–3 min · 1–2 reps in reserve';
  }
+ function sessionHeading(day,variant){
+  var days={push:{a:'MONDAY',b:'FRIDAY'},pull:{a:'TUESDAY',b:'SATURDAY'},legs:{a:'WEDNESDAY',b:'SUNDAY'}};
+  var titles={push:'PUSH',pull:'PULL',legs:'LEGS'};
+  var names=PLANS[day][variant];
+  var el=document.createElement('div');
+  el.className='forge-session-heading';
+  el.setAttribute('data-forge-session',variant);
+  el.style.cssText='padding:11px 12px 9px;margin:12px 0 7px;border:1px solid var(--border2);border-left:3px solid var(--accent);border-radius:8px;background:var(--surface);';
+  var title=document.createElement('div');
+  title.style.cssText='font-size:10px;font-weight:900;letter-spacing:.09em;color:var(--accent-text);';
+  title.textContent=days[day][variant]+' · '+titles[day]+' '+variant.toUpperCase();
+  var list=document.createElement('div');
+  list.style.cssText='font-size:10px;line-height:1.55;color:var(--mid);margin-top:5px;';
+  list.textContent=names.join(' · ');
+  el.appendChild(title);el.appendChild(list);
+  return el;
+ }
+ function sharedHeading(){
+  var el=document.createElement('div');
+  el.className='forge-session-heading';
+  el.setAttribute('data-forge-session','both');
+  el.style.cssText='padding:7px 12px;margin:9px 0 6px;border:1px solid var(--border);border-radius:7px;background:var(--card);font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--grey);';
+  el.textContent='SHARED EXERCISES · INCLUDED IN BOTH SESSIONS';
+  return el;
+ }
  function reorder(section,day,variant){
+  section.querySelectorAll('.forge-session-heading').forEach(function(el){el.remove();});
   var cards=getCards(section);if(!cards.length)return;
-  var names=PLANS[day][variant],ordered=[];
-  names.forEach(function(name){var card=findCard(section,name);if(card&&ordered.indexOf(card)<0)ordered.push(card);});
+  var ordered=[];
+  PLANS[day].a.concat(PLANS[day].b).forEach(function(name){
+   var card=findCard(section,name);if(card&&ordered.indexOf(card)<0)ordered.push(card);
+  });
   var cardio=cards.filter(function(card){return /post-session cardio/i.test(cardName(card));});
   cardio.forEach(function(card){if(ordered.indexOf(card)<0)ordered.push(card);});
   cards.forEach(function(card){if(ordered.indexOf(card)<0)ordered.push(card);});
-  var anchor=cards[cards.length-1].nextSibling,fragment=document.createDocumentFragment();
+  var anchor=cards[cards.length-1].nextSibling,fragment=document.createDocumentFragment(),parent=cards[0].parentNode;
   ordered.forEach(function(card){fragment.appendChild(card);});
-  cards[0].parentNode.insertBefore(fragment,anchor);
+  parent.insertBefore(fragment,anchor);
+  var firstA=findCard(section,PLANS[day].a[0]);
+  var sharedName=PLANS[day].a.find(function(name){return VARIANTS[day][name]==='both';});
+  var firstShared=sharedName&&findCard(section,sharedName);
+  var firstB=PLANS[day].b.find(function(name){return VARIANTS[day][name]==='b';});
+  var firstBCard=firstB&&findCard(section,firstB);
+  if(firstA)parent.insertBefore(sessionHeading(day,'a'),firstA);
+  if(firstShared){var shared=sharedHeading();parent.insertBefore(shared,firstShared);}
+  if(firstBCard)parent.insertBefore(sessionHeading(day,'b'),firstBCard);
  }
  function updateCardVariants(){
   Object.keys(VARIANTS).forEach(function(day){
