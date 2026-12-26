@@ -664,17 +664,18 @@ function highlightDeload(){
 // ── WORKOUT TIME ESTIMATES ────────────────────────────────────────────────────
 function calcWorkoutTime(){
   const week = getCurrentWeek();
-  // Phase determines rest periods
+  // Use the same repeating six-week phase cycle as the programme dashboard.
+  const phase = typeof getCurrentPhase==='function' ? getCurrentPhase(week) : {num:1};
   let restSecs, setsPerExercise, label;
-  if(week <= 4){
+  if(phase.num===1){
     restSecs = 90; setsPerExercise = 4;
-    label = 'Phase 1 · 90s rest between sets';
-  } else if(week <= 8){
-    restSecs = 150; setsPerExercise = 5;
-    label = 'Phase 2 · 2.5 min rest between sets';
+    label = 'Foundation · 90s rest between sets';
+  } else if(phase.num===2){
+    restSecs = 150; setsPerExercise = 4;
+    label = 'Strength · 2.5 min rest between sets';
   } else {
-    restSecs = 60; setsPerExercise = 4;
-    label = 'Phase 3 · 60s rest · cut phase';
+    restSecs = 90; setsPerExercise = 4;
+    label = 'Definition · 90s rest between sets';
   }
 
   const setTimeSecs = 45; // avg time to perform a set
