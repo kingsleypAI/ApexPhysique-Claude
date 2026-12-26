@@ -77,7 +77,7 @@ test('body-fat-only entries remain supported when weight is blank', () => {
 
 test('check-in update advances the service-worker cache', () => {
   const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
-  assert.match(sw, /const CACHE_NAME='forge-static-v101'/);
+  assert.match(sw, /const CACHE_NAME='forge-static-v102'/);
   assert.match(sw, /await fetch\(req\)/);
   assert.match(sw, /return cached \|\| response/);
 });
