@@ -45,3 +45,17 @@ test('phase labels and workout timing share the repeating six-week cycle', () =>
  assert.match(main, /getCurrentPhase\(week\)/);
  assert.doesNotMatch(layout, /%8\)\+1/);
 });
+
+test('each A/B session is explicitly listed and the full view exposes both session headings',()=>{
+ const programme=read('63-vtaper-programme.js'),renderer=read('65-canonical-workout-ui-fix.js');
+ for(const label of ['MONDAY','FRIDAY','TUESDAY','SATURDAY','WEDNESDAY','SUNDAY'])assert.ok(programme.includes(label),label);
+ assert.match(programme,/PLANS\[day\]\.a\.concat\(PLANS\[day\]\.b\)/);
+ assert.match(programme,/SHARED EXERCISES · INCLUDED IN BOTH SESSIONS/);
+ assert.match(renderer,/\.forge-session-heading/);
+ assert.match(renderer,/full\|\|\(section&&section.id===p.section&&\(!variant\|\|variant==='both'\|\|variant===p.variant\)\)/);
+});
+test('home gym schedule uses the confirmed 6pm training time',()=>{
+ const html=read('index.html');
+ assert.match(html,/>6:00pm<\/div>/);
+ assert.doesNotMatch(html,/>6:00am<\/div>/);
+});
