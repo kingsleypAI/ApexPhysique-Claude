@@ -1,6 +1,6 @@
-/* FORGE workout visibility guard.
-   Full Programme shows every A/B exercise; Today Only explicitly restores the
-   matching session cards so a stray visible cardio card cannot mask a blank day. */
+/* FORGE Today Only visibility guard.
+   Select the session from the authoritative weekly schedule, then explicitly
+   render its section and A/B variant. Do not infer the session from CSS state. */
 (function(){
  'use strict';
  var DAYS=['push','pull','legs'];
@@ -15,45 +15,55 @@
  function showAllCards(){
   allCards().forEach(function(card){card.style.display='';});
  }
- function isExerciseCard(card){
-  var name=card.querySelector('.wname');
-  return !name||!/post-session cardio/i.test(name.textContent||'');
+ function getTodaySession(){
+  var now=new Date(),entry=null;
+  if(typeof window.getWorkoutScheduleEntry==='function'){
+   entry=window.getWorkoutScheduleEntry(now);
+   if(entry&&entry.type==='rest'&&typeof window.getNextWorkoutScheduleEntry==='function'){
+    entry=window.getNextWorkoutScheduleEntry(now);
+   }
+  }
+  if(!entry||DAYS.indexOf(entry.type)===-1){
+   var type=typeof window.getWorkoutForDate==='function'?window.getWorkoutForDate(now):'push';
+   if(type==='rest'&&typeof window.getNextWorkoutScheduleEntry==='function'){
+    entry=window.getNextWorkoutScheduleEntry(now);
+   }else{
+    entry={type:type,variant:typeof window.getWorkoutVariantForDate==='function'?window.getWorkoutVariantForDate(now):'a'};
+   }
+  }
+  var sessionType=entry&&DAYS.indexOf(entry.type)!==-1?entry.type:'push';
+  var variant=entry&&entry.variant==='b'?'b':'a';
+  return {type:sessionType,variant:variant};
  }
- function restoreTodayCards(){
-  var variant=typeof window.getABVariant==='function'?window.getABVariant():'a';
-  var active=DAYS.map(function(id){return document.getElementById(id);}).filter(function(section){
-   return section&&window.getComputedStyle(section).display!=='none';
-  });
-  active.forEach(function(section){
-   var cards=Array.prototype.slice.call(section.querySelectorAll('.wcard'));
-   var exerciseCards=cards.filter(isExerciseCard);
-   if(!exerciseCards.length)return;
-   var matches=exerciseCards.filter(function(card){
+ function restoreTodaySession(){
+  var session=getTodaySession();
+  DAYS.forEach(function(day){
+   var section=document.getElementById(day);
+   if(!section)return;
+   var active=day===session.type;
+   section.style.display=active?'block':'none';
+   if(!active)return;
+   Array.prototype.forEach.call(section.querySelectorAll('.wcard'),function(card){
+    var name=card.querySelector('.wname');
+    var isCardio=name&&/post-session cardio/i.test(name.textContent||'');
+    if(isCardio){card.style.display='';return;}
     var value=card.getAttribute('data-variant');
-    return !value||value==='both'||value===variant;
+    var matches=!value||value==='both'||value===session.variant;
+    card.style.display=matches?'':'none';
    });
-   // If markup ever drifts from the A/B registry, prefer showing the session
-   // over hiding every exercise. Otherwise enforce the complete matching set.
-   var visibleTargets=matches.length?matches:exerciseCards;
-   exerciseCards.forEach(function(card){
-    card.style.display=visibleTargets.indexOf(card)!==-1?'':'none';
-   });
-   // Cardio is supplementary and should not decide whether the workout is empty.
-   cards.filter(function(card){return !isExerciseCard(card);}).forEach(function(card){card.style.display='';});
   });
  }
  function sync(){
   var mode=localStorage.getItem('apx_workout_view')||'today';
   if(mode==='full')showAllCards();
-  else restoreTodayCards();
+  else restoreTodaySession();
  }
  var original=window.applyABVariant;
  if(typeof original==='function'&&!original.__forgeVisibilityGuard){
   var wrapped=function(){
    var mode=localStorage.getItem('apx_workout_view')||'today';
    if(mode==='full'){showAllCards();return;}
-   original.apply(this,arguments);
-   restoreTodayCards();
+   restoreTodaySession();
   };
   wrapped.__forgeVisibilityGuard=true;
   window.applyABVariant=wrapped;
