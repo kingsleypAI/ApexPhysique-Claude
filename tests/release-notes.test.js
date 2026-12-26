@@ -46,5 +46,5 @@ test('release data, UI and stylesheet are loaded and precached',()=>{
   assert.ok(html.includes(asset),'index.html must load '+asset);
   assert.ok(sw.includes('./'+asset),'service worker must precache '+asset);
  }
- assert.match(sw,/forge-static-v97/);
+ assert.match(sw,/forge-static-v98/);
 });
