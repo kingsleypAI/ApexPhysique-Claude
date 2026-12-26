@@ -31,6 +31,6 @@ test('Home briefing is consolidated and saved profile form remains populated and
 test('new UI assets are loaded and cached without changing backup compatibility',()=>{
  const html=read('index.html'),sw=read('sw.js'),backup=read('06-backup-restore.js');
  assert.match(html,/65-canonical-workout-ui-fix\.js/);assert.match(html,/forge-canonical-ui-fix\.css/);
- assert.match(sw,/forge-static-v102/);assert.match(sw,/65-canonical-workout-ui-fix\.js/);
+ assert.match(sw,/forge-static-v103/);assert.match(sw,/65-canonical-workout-ui-fix\.js/);
  assert.match(backup,/exportData/);assert.match(backup,/importData/);
 });
