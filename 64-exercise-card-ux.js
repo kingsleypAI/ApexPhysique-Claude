@@ -45,9 +45,10 @@
   head.querySelectorAll('.forge-ex-demo').forEach(function(b){b.remove();});
   head.querySelectorAll('.forge-superset-badge').forEach(function(b){b.remove();});
   body.querySelectorAll('[onclick*="openYT("]').forEach(function(el){el.remove();});
-  var demo=document.createElement('button');demo.type='button';demo.className='forge-ex-demo';demo.textContent='DEMO';
-  demo.setAttribute('aria-label','Open exercise demonstration for '+name.textContent.trim());
-  demo.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(typeof window.openYT==='function')window.openYT('',name.textContent.trim());});
+  var demo=document.createElement('a');demo.className='forge-ex-demo';demo.textContent='DEMO';
+  demo.href='https://www.youtube.com/results?search_query='+encodeURIComponent(name.textContent.trim()+' exercise tutorial');
+  demo.target='_blank';demo.rel='noopener noreferrer';
+  demo.setAttribute('aria-label','Open exercise demonstration for '+name.textContent.trim()+' on YouTube');
   head.insertBefore(demo,tick||null);
   if(tick)tick.style.marginLeft='auto';
  }

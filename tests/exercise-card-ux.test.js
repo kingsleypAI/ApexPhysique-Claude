@@ -35,3 +35,12 @@ test('next exercise dock sits above timer and advances through visible exercises
  const js=read('64-exercise-card-ux.js'),css=read('forge-exercise-card.css');
  assert.match(js,/NEXT EXERCISE →/);assert.match(js,/next\.scrollIntoView/);assert.match(css,/forge-next-dock/);
 });
+
+test('exercise demo controls are native YouTube links and do not depend on popup JavaScript',()=>{
+ const js=read('64-exercise-card-ux.js');
+ assert.match(js,/document\.createElement\('a'\)/);
+ assert.match(js,/demo\.href='https:\/\/www\.youtube\.com\/results\?search_query='/);
+ assert.match(js,/demo\.target='_blank'/);
+ assert.match(js,/demo\.rel='noopener noreferrer'/);
+ assert.doesNotMatch(js,/window\.openYT\('',name\.textContent\.trim\(\)\)/);
+});
