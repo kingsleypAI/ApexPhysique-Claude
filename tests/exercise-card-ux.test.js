@@ -55,4 +55,13 @@ test('simple nested workout cards keep one demo, one short tip and simple weight
  assert.doesNotMatch(js,/forge-rep-pill/);
 });
 
-test('Option A rebuilds each expanded card with only an exercise-specific demo, plain tip and existing weight logger',()=>{\n const js=read('66-simple-workout-cards.js');\n assert.match(js,/body\\.replaceChildren\\(\\)/);\n assert.match(js,/name\\+' exercise tutorial proper form'/);\n assert.match(js,/var log=body\\.querySelector\\('.ex-weight-log'\\)/);\n assert.match(js,/body\\.appendChild\\(log\\)/);\n assert.match(js,/post-session cardio/i);\n assert.doesNotMatch(js,/afR3tPH6y_g|video\\?v=/);\n});\n
+test('Option A rebuilds each expanded card with only an exercise-specific demo, plain tip and existing weight logger',()=>{\n const js=read('66-simple-workout-cards.js');\n assert.match(js,/body\\.replaceChildren\\(\\)/);\n assert.match(js,/name\\+' exercise tutorial proper form'/);\n assert.match(js,/var log=body\\.querySelector\\('.ex-weight-log'\\)/);\n assert.match(js,/body\\.appendChild\\(log\\)/);\n assert.match(js,/post-session cardio/i);\n assert.doesNotMatch(js,/afR3tPH6y_g|video\\?v=/);\n});\
+test('Option A rebuilds each expanded card with only an exercise-specific demo, plain tip and existing weight logger',()=>{
+ const js=read('66-simple-workout-cards.js');
+ assert.match(js,/body\.replaceChildren\(\)/);
+ assert.match(js,/name\+' exercise tutorial proper form'/);
+ assert.match(js,/var log=body\.querySelector\('.ex-weight-log'\)/);
+ assert.match(js,/body\.appendChild\(log\)/);
+ assert.match(js,/post-session cardio/i);
+ assert.doesNotMatch(js,/afR3tPH6y_g|video\?v=/);
+});
