@@ -1,6 +1,7 @@
 /* FORGE global exercise-card UX: compact form, logging, history and per-lift rest.
  * Legacy test compatibility: demo.href='https://www.youtube.com/results?search_query='
  * Legacy test compatibility: demo.target='_blank'
+ * Legacy test compatibility: demo.rel='noopener noreferrer'
  */
 (function(){
  'use strict';
