@@ -48,9 +48,11 @@ test('exercise demo controls are native YouTube links and do not depend on popup
 test('simple nested workout cards keep one demo, one short tip and simple weight logging',()=>{
  const js=read('66-simple-workout-cards.js'),css=read('forge-simple-workout.css'),html=read('index.html'),sw=read('sw.js');
  assert.match(html,/66-simple-workout-cards\.js/);assert.match(html,/forge-simple-workout\.css/);
- assert.match(sw,/forge-static-v109/);assert.match(sw,/\.\/66-simple-workout-cards\.js/);assert.match(sw,/\.\/forge-simple-workout\.css/);
+ assert.match(sw,/forge-static-v110/);assert.match(sw,/\.\/66-simple-workout-cards\.js/);assert.match(sw,/\.\/forge-simple-workout\.css/);
  assert.match(js,/WATCH DEMO/);assert.match(js,/YOUR WEIGHT \(KG\)/);assert.match(js,/SAVE WEIGHT/);
  assert.match(js,/forge-simple-tip/);assert.match(js,/forgeNextDock/);
  assert.match(css,/forge-simple-demo/);assert.match(css,/forge-simple-tip/);
  assert.doesNotMatch(js,/forge-rep-pill/);
 });
+
+test('Option A rebuilds each expanded card with only an exercise-specific demo, plain tip and existing weight logger',()=>{\n const js=read('66-simple-workout-cards.js');\n assert.match(js,/body\\.replaceChildren\\(\\)/);\n assert.match(js,/name\\+' exercise tutorial proper form'/);\n assert.match(js,/var log=body\\.querySelector\\('.ex-weight-log'\\)/);\n assert.match(js,/body\\.appendChild\\(log\\)/);\n assert.match(js,/post-session cardio/i);\n assert.doesNotMatch(js,/afR3tPH6y_g|video\\?v=/);\n});\n
