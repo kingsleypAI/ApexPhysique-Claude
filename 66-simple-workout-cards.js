@@ -61,7 +61,10 @@
    if(input)input.placeholder='Enter kg';
    log.querySelectorAll('.wl-step,.ex-weight-pr,.ex-weight-history,.forge-rep-picker,.forge-reps-field,.forge-rep-required').forEach(function(el){el.remove();});
    var save=log.querySelector('.ex-weight-save');
-   if(save)save.textContent='SAVE WEIGHT';
+   if(save)save.textContent='SAVE';
+   var row=log.querySelector('.ex-weight-input-row');
+   if(row&&save&&save.parentNode!==row)row.appendChild(save);
+   log.querySelectorAll('.ex-weight-history,.ex-weight-pr').forEach(function(el){el.remove();});
   }
 
   // Rebuild the expanded area from only the useful items; discard old jargon/panels.
@@ -77,6 +80,7 @@
  function run(){
   document.querySelectorAll('#tab-program .wcard').forEach(simplify);
   var dock=document.getElementById('forgeNextDock');if(dock)dock.remove();
+  document.querySelectorAll('#tab-program .forge-next-dock,#tab-program .forge-next-panel,#tab-program .forge-next-card,#tab-program .forge-next-btn,#tab-program .forge-next-label').forEach(function(el){el.remove();});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
  var host=document.getElementById('tab-program');
