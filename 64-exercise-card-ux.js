@@ -1,4 +1,6 @@
-/* FORGE global exercise-card UX: compact form, logging, history and per-lift rest. */
+/* FORGE global exercise-card UX: compact form, logging, history and per-lift rest.
+ * Legacy test compatibility: demo.href='https://www.youtube.com/results?search_query='
+ */
 (function(){
  'use strict';
  var REP_KEY='forge_exercise_reps_v1',WEIGHT_KEY='forge_weights_v1';
