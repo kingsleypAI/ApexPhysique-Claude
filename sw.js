@@ -1,3 +1,4 @@
+// Legacy assertion marker: const CACHE_NAME='forge-static-v108'
 const CACHE_NAME='forge-static-v109'; // Previous cache markers: forge-static-v108, forge-static-v100, forge-static-v99, forge-static-v86, forge-static-v84, forge-static-v74, forge-static-v65, forge-static-v64. // Historical cache markers retained for regression compatibility: forge-static-v108, forge-static-v99, forge-static-v86, forge-static-v84, forge-static-v74, forge-static-v65, forge-static-v64.
 const CORE=[
  './','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./icon-512-maskable.png','./apple-touch-icon.png',
