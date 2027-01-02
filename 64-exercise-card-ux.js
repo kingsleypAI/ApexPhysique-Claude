@@ -20,7 +20,7 @@
   var nameEl=card.querySelector('.wname'),meta=card.querySelector('.wmeta'),cue=card.querySelector('.wtip');
   var name=nameEl?nameEl.textContent.trim():'',raw=meta?meta.textContent.trim():'',m=raw.match(/^(\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i),timed=/(?:m|sec|s)\b/i.test(raw);
   var demoNode=card.querySelector('.wbody [onclick*="openYT("]');
-  var videoMatch=demoNode&&(demoNode.getAttribute('onclick')||'').match(/openYT\\(['"]([^'"]+)/);
+  var videoMatch=demoNode&&(demoNode.getAttribute('onclick')||'').match(/openYT\(['"]([^'"]+)/);
   var demo=videoMatch&&name!=='Romanian Deadlift'?'https://www.youtube.com/watch?v='+encodeURIComponent(videoMatch[1]):'https://www.youtube.com/results?search_query='+encodeURIComponent(name+' exercise tutorial');
   return {name:name,sets:m?Number(m[1]):0,repRange:m&&!timed?m[2]+'–'+m[3]:null,restSeconds:REST[name]||90,cue:cue?cue.textContent.trim():'',demoUrl:demo};
  }
@@ -50,7 +50,7 @@
   var searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(exercise+' exercise tutorial');
   var demos=Array.prototype.slice.call(body.querySelectorAll('[onclick*="openYT("]'));
   demos.forEach(function(el){
-   var match=(el.getAttribute('onclick')||'').match(/openYT\\(['"]([^'"]+)/);
+   var match=(el.getAttribute('onclick')||'').match(/openYT\(['"]([^'"]+)/);
    var videoId=match&&match[1];
    // The RDL card is cloned from Goblet Squat; never reuse the source exercise's video.
    var href=videoId&&exercise!=='Romanian Deadlift'?'https://www.youtube.com/watch?v='+encodeURIComponent(videoId):searchUrl;
