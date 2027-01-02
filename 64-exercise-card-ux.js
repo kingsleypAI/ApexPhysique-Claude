@@ -19,7 +19,9 @@
  function exerciseData(card){
   var nameEl=card.querySelector('.wname'),meta=card.querySelector('.wmeta'),cue=card.querySelector('.wtip');
   var name=nameEl?nameEl.textContent.trim():'',raw=meta?meta.textContent.trim():'',m=raw.match(/^(\d+)\s*[x×]\s*(\d+)\s*[–-]\s*(\d+)/i),timed=/(?:m|sec|s)\b/i.test(raw);
-  var demo='https://www.youtube.com/results?search_query='+encodeURIComponent(name+' exercise tutorial');
+  var demoNode=card.querySelector('.wbody [onclick*="openYT("]');
+  var videoMatch=demoNode&&(demoNode.getAttribute('onclick')||'').match(/openYT\\(['"]([^'"]+)/);
+  var demo=videoMatch&&name!=='Romanian Deadlift'?'https://www.youtube.com/watch?v='+encodeURIComponent(videoMatch[1]):'https://www.youtube.com/results?search_query='+encodeURIComponent(name+' exercise tutorial');
   return {name:name,sets:m?Number(m[1]):0,repRange:m&&!timed?m[2]+'–'+m[3]:null,restSeconds:REST[name]||90,cue:cue?cue.textContent.trim():'',demoUrl:demo};
  }
  function setTimer(seconds){
@@ -40,17 +42,42 @@
   window.FORGE_EXERCISE_DATA=data;
  }
  function enhanceHeader(card){
-  var head=card.querySelector('.whead'),body=card.querySelector('.wbody'),name=head&&head.querySelector('.wname'),tick=head&&head.querySelector('.ex-tick');
+  var head=card.querySelector('.whead'),body=card.querySelector('.wbody'),name=head&&head.querySelector('.wname');
   if(!head||!body||!name)return;
-  head.querySelectorAll('.forge-ex-demo').forEach(function(b){b.remove();});
-  head.querySelectorAll('.forge-superset-badge').forEach(function(b){b.remove();});
-  body.querySelectorAll('[onclick*="openYT("]').forEach(function(el){el.remove();});
-  var demo=document.createElement('a');demo.className='forge-ex-demo';demo.textContent='DEMO';
-  demo.href='https://www.youtube.com/results?search_query='+encodeURIComponent(name.textContent.trim()+' exercise tutorial');
-  demo.target='_blank';demo.rel='noopener noreferrer';
-  demo.setAttribute('aria-label','Open exercise demonstration for '+name.textContent.trim()+' on YouTube');
-  head.insertBefore(demo,tick||null);
-  if(tick)tick.style.marginLeft='auto';
+  head.querySelectorAll('.forge-ex-demo').forEach(function(el){el.remove();});
+  head.querySelectorAll('.forge-superset-badge').forEach(function(el){el.remove();});
+  var exercise=name.textContent.trim();
+  var searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(exercise+' exercise tutorial');
+  var demos=Array.prototype.slice.call(body.querySelectorAll('[onclick*="openYT("]'));
+  demos.forEach(function(el){
+   var match=(el.getAttribute('onclick')||'').match(/openYT\\(['"]([^'"]+)/);
+   var videoId=match&&match[1];
+   // The RDL card is cloned from Goblet Squat; never reuse the source exercise's video.
+   var href=videoId&&exercise!=='Romanian Deadlift'?'https://www.youtube.com/watch?v='+encodeURIComponent(videoId):searchUrl;
+   var link=document.createElement('a');
+   Array.prototype.forEach.call(el.attributes,function(attr){
+    if(attr.name!=='onclick')link.setAttribute(attr.name,attr.value);
+   });
+   link.className=(link.className?link.className+' ':'')+'forge-ex-video-link';
+   link.href=href;link.target='_blank';link.rel='noopener noreferrer';
+   link.style.textDecoration='none';link.style.color='inherit';
+   link.setAttribute('aria-label','Watch '+exercise+' exercise demonstration on YouTube');
+   var image=link.querySelector('img');
+   if(image)image.addEventListener('error',function(){
+    link.href=searchUrl;
+    link.setAttribute('aria-label','Find another '+exercise+' exercise demonstration on YouTube');
+   });
+   el.parentNode.replaceChild(link,el);
+  });
+  if(!demos.length){
+   var fallback=document.createElement('a');
+   fallback.className='forge-ex-video-link forge-ex-video-fallback';
+   fallback.href=searchUrl;fallback.target='_blank';fallback.rel='noopener noreferrer';
+   fallback.textContent='FIND EXERCISE DEMO ↗';
+   fallback.setAttribute('aria-label','Find '+exercise+' exercise demonstration on YouTube');
+   body.insertBefore(fallback,body.firstChild);
+  }
+  var tick=head.querySelector('.ex-tick');if(tick)tick.style.marginLeft='auto';
  }
  function disclosure(card){
   var body=card.querySelector('.wbody');if(!body)return;
