@@ -44,3 +44,13 @@ test('exercise demo controls are native YouTube links and do not depend on popup
  assert.match(js,/demo\.rel='noopener noreferrer'/);
  assert.doesNotMatch(js,/window\.openYT\('',name\.textContent\.trim\(\)\)/);
 });
+
+test('simple nested workout cards keep one demo, one short tip and simple weight logging',()=>{
+ const js=read('66-simple-workout-cards.js'),css=read('forge-simple-workout.css'),html=read('index.html'),sw=read('sw.js');
+ assert.match(html,/66-simple-workout-cards\.js/);assert.match(html,/forge-simple-workout\.css/);
+ assert.match(sw,/forge-static-v109/);assert.match(sw,/\.\/66-simple-workout-cards\.js/);assert.match(sw,/\.\/forge-simple-workout\.css/);
+ assert.match(js,/WATCH DEMO/);assert.match(js,/YOUR WEIGHT \(KG\)/);assert.match(js,/SAVE WEIGHT/);
+ assert.match(js,/forge-simple-tip/);assert.match(js,/forgeNextDock/);
+ assert.match(css,/forge-simple-demo/);assert.match(css,/forge-simple-tip/);
+ assert.doesNotMatch(js,/forge-rep-pill/);
+});
